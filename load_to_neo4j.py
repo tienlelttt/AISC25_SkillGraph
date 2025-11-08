@@ -22,26 +22,22 @@ FILE_PATHS = {
 # --- 2. HÀM ĐỌC VÀ CHUẨN HÓA DỮ LIỆU ---
 
 def normalize_skill_name(skill_series):
-    """Chuẩn hóa tên kỹ năng: xóa cách và viết hoa chữ đầu (Title Case)."""
     if pd.api.types.is_string_dtype(skill_series):
         return skill_series.str.strip().str.title()
     return skill_series
 
 def read_and_normalize_data():
-    """Đọc 7 file CSV, chuẩn hóa dữ liệu và trả về DataFrames."""
     print("Đang đọc 7 file CSV...")
     try:
         data = {name: pd.read_csv(path) for name, path in FILE_PATHS.items()}
     except FileNotFoundError as e:
-        print(f"LỖI: Không tìm thấy file {e.filename}. Hãy đảm bảo 7 file CSV nằm cùng thư mục.")
+        print(f"LỖI: Không tìm thấy file {e.filename}.")
         return None
     except Exception as e:
         print(f"LỖI khi đọc file: {e}")
         return None
         
     print("Đọc file thành công. Bắt đầu chuẩn hóa dữ liệu...")
-
-    # <<< BƯỚC CHUẨN HÓA DỮ LIỆU >>>
 
     try:
         # 1. Chuẩn hóa People
@@ -59,15 +55,13 @@ def read_and_normalize_data():
         df_projects['domain'] = df_projects['domain'].str.strip()
         df_projects['status'] = df_projects['status'].str.strip()
 
-        # 3. Chuẩn hóa Skills (CỰC KỲ QUAN TRỌNG)
-        # Chuẩn hóa skill_name ở TẤT CẢ các file dùng nó
+        # 3. Chuẩn hóa Skills
         data["skills"]["skill_name"] = normalize_skill_name(data["skills"]["skill_name"])
         data["has_skill"]["skill_name"] = normalize_skill_name(data["has_skill"]["skill_name"])
         data["requires"]["skill_name"] = normalize_skill_name(data["requires"]["skill_name"])
         data["equivalent"]["skill_name_1"] = normalize_skill_name(data["equivalent"]["skill_name_1"])
         data["equivalent"]["skill_name_2"] = normalize_skill_name(data["equivalent"]["skill_name_2"])
         
-        # Chuẩn hóa các cột khác của Skill
         data["skills"]["skill_type"] = data["skills"]["skill_type"].str.strip()
         data["skills"]["detail_category"] = data["skills"]["detail_category"].str.strip()
 
@@ -78,9 +72,8 @@ def read_and_normalize_data():
         data["worked_on"]["personId"] = data["worked_on"]["personId"].str.strip()
         data["worked_on"]["projectId"] = data["worked_on"]["projectId"].str.strip()
         
-        # 5. Biến đổi NaN (Not a Number) thành None (NULL trong Neo4j)
         for df in data.values():
-            df.fillna(value=pd.NA, inplace=True) # Dùng NA của pandas
+            df.fillna(value=pd.NA, inplace=True)
             
         print("Chuẩn hóa dữ liệu thành công.")
         return data
@@ -92,7 +85,6 @@ def read_and_normalize_data():
 # --- 3. HÀM TẢI LÊN NEO4J ---
 
 def create_constraints(driver):
-    """Tạo các ràng buộc UNIQUE để tối ưu tốc độ và tránh trùng lặp."""
     print("Đang tạo constraints (ràng buộc)...")
     with driver.session() as session:
         session.run("CREATE CONSTRAINT IF NOT EXISTS FOR (p:Person) REQUIRE p.personId IS UNIQUE")
@@ -101,11 +93,8 @@ def create_constraints(driver):
     print("Tạo constraints thành công.")
 
 def load_nodes(driver, data):
-    """Tải 3 loại Node (Person, Project, Skill)."""
     print("Đang tải các Nodes...")
     
-    # Chuyển DataFrames thành list of dictionaries để gửi đi
-    # .replace({pd.NA: None}) để Neo4j hiểu được giá trị NULL
     people_rows = data["people"].replace({pd.NA: None}).to_dict('records')
     project_rows = data["projects"].replace({pd.NA: None}).to_dict('records')
     skill_rows = data["skills"].replace({pd.NA: None}).to_dict('records')
@@ -120,8 +109,8 @@ def load_nodes(driver, data):
             p.competencyLevels = row.competencyLevels,
             p.experienceYears = row.experienceYears,
             p.costPerHour = row.costPerHour,
-            p.department = row.department,
-            p.available = row.available
+            p.department = row.department
+            // <<< ĐÃ XÓA: p.available = row.available >>>
         """, rows=people_rows)
         
         # Tải Project Nodes
@@ -148,7 +137,6 @@ def load_nodes(driver, data):
     print(f"Tải thành công: {len(people_rows)} Persons, {len(project_rows)} Projects, {len(skill_rows)} Skills.")
 
 def load_relationships(driver, data):
-    """Tải 4 loại quan hệ."""
     print("Đang tải các Relationships...")
     
     has_skill_rows = data["has_skill"].replace({pd.NA: None}).to_dict('records')
@@ -201,7 +189,6 @@ def load_relationships(driver, data):
 # --- 4. HÀM CHÍNH ĐỂ CHẠY ---
 
 def main():
-    # <<< ĐÃ SỬA: Gọi hàm mới >>>
     data = read_and_normalize_data() 
     if data is None:
         return
@@ -212,17 +199,22 @@ def main():
         driver.verify_connectivity()
         print("\nKết nối Neo4j thành công!")
         
+        # <<< QUAN TRỌNG: Xóa CSDL cũ trước khi nạp >>>
+        print("Đang xóa dữ liệu cũ (DETACH DELETE)...")
+        with driver.session() as session:
+            session.run("MATCH (n) DETACH DELETE n")
+        print("Đã xóa dữ liệu cũ.")
+        # <<< HẾT PHẦN XÓA >>>
+        
         create_constraints(driver)
         load_nodes(driver, data)
         load_relationships(driver, data)
         
         print("\n--- HOÀN THÀNH! ---")
-        print("Dữ liệu demo cho SkillGraph đã được nạp (và chuẩn hóa) thành công vào Neo4j.")
+        print("Dữ liệu demo (đã cập nhật logic) đã được nạp thành công vào Neo4j.")
         
     except Exception as e:
-        print(f"\nLỖI: Không thể kết nối hoặc tải dữ liệu lên Neo4j.")
-        print(f"Chi tiết lỗi: {e}")
-        print("Hãy kiểm tra lại URI, USER, PASSWORD và đảm bảo CSDL Neo4j đang chạy.")
+        print(f"\nLỖI: {e}")
         
     finally:
         if driver:
