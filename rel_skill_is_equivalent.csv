@@ -1,0 +1,12 @@
+﻿skill_name_1,skill_name_2,equivalenceScore
+React,Vue.js,0.8
+Vue.js,React,0.8
+TensorFlow,PyTorch,0.9
+PyTorch,TensorFlow,0.9
+AWS,Azure,0.75
+Azure,AWS,0.75
+AWS,GCP,0.7
+GCP,AWS,0.7
+Agile,Scrum,0.85
+Scrum,Agile,0.85
+Selenium,Cypress,0.7

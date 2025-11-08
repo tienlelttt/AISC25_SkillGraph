@@ -1,0 +1,116 @@
+﻿projectId,skill_name,requiredLevel,priority
+P001,Git,4,High
+P001,Pandas,2,Medium
+P001,Project Management,3,High
+P001,Scrum,5,Low
+P001,Node.js,4,High
+P001,JavaScript,3,Low
+P001,Kafka,5,Low
+P002,React,2,Medium
+P002,Spring Boot,5,Medium
+P002,Rust,3,Medium
+P002,Scrum,3,Low
+P002,PostgreSQL,2,Medium
+P002,Azure,4,Low
+P002,Project Management,2,High
+P003,Python,2,High
+P003,MongoDB,5,Medium
+P004,Project Management,2,Low
+P004,MongoDB,5,High
+P005,Kubernetes,2,High
+P005,TypeScript,2,Medium
+P005,Tableau,3,Medium
+P005,React,3,Low
+P006,Tableau,3,High
+P006,Django,5,High
+P006,Kubernetes,3,Low
+P006,Jira,2,Medium
+P007,UI/UX Design,2,Low
+P007,Jira,4,Medium
+P007,Project Management,3,Medium
+P007,Pandas,3,High
+P008,Pandas,4,Low
+P008,TensorFlow,2,Low
+P008,Vue.js,3,Low
+P008,Airflow,4,Medium
+P008,Scrum,5,High
+P008,Power BI,2,High
+P009,Node.js,3,High
+P009,Project Management,3,Low
+P010,Angular,2,Low
+P010,Spring Boot,5,Low
+P010,Vue.js,2,Medium
+P010,TypeScript,2,Medium
+P010,SQL,4,High
+P010,Power BI,2,Low
+P010,Kubernetes,2,High
+P011,Airflow,4,Medium
+P011,PyTorch,2,Low
+P011,Selenium,2,Medium
+P012,TypeScript,2,Medium
+P012,PostgreSQL,3,Low
+P012,Kafka,3,High
+P012,Cypress,4,Low
+P013,Microservices,5,Medium
+P013,Scikit-learn,3,Medium
+P013,JavaScript,4,High
+P014,Tableau,4,Low
+P014,PostgreSQL,3,Medium
+P014,React,2,Medium
+P015,Microservices,5,Low
+P015,Spring Boot,4,Low
+P015,Angular,3,Medium
+P015,React,3,Medium
+P015,Azure,4,High
+P016,GCP,3,Medium
+P016,Agile,3,High
+P016,Tableau,3,High
+P016,Azure,4,High
+P016,Node.js,3,Medium
+P017,Project Management,4,Medium
+P017,Spring Boot,2,Low
+P017,SQL,3,Medium
+P017,PyTorch,2,Medium
+P018,Microservices,4,Medium
+P018,Project Management,5,High
+P018,GCP,2,Medium
+P018,Selenium,2,High
+P019,Selenium,3,Low
+P019,Microservices,4,Low
+P019,Java,5,Medium
+P019,Django,5,High
+P019,UI/UX Design,4,High
+P019,Node.js,4,High
+P019,Tableau,5,Low
+P019,System Design,4,Medium
+P020,Airflow,4,Low
+P020,Pandas,4,Medium
+P020,Scrum,4,Medium
+P020,Kafka,2,Low
+P020,Selenium,4,Low
+P020,Docker,2,High
+P021,Pandas,4,Medium
+P021,PyTorch,5,Medium
+P021,TypeScript,4,High
+P021,Agile,3,Low
+P021,Java,3,Medium
+P021,Git,4,Medium
+P021,PostgreSQL,5,High
+P022,Java,5,Medium
+P022,Scrum,4,Low
+P023,Scikit-learn,4,Medium
+P023,Agile,3,Medium
+P023,JavaScript,4,Medium
+P023,PyTorch,3,Medium
+P024,Docker,3,Low
+P024,Scrum,3,High
+P024,Kafka,4,Low
+P024,Spring Boot,2,Medium
+P025,Airflow,3,Medium
+P025,Docker,4,Low
+P025,Rust,2,High
+P025,Kafka,2,Medium
+P025,Angular,4,High
+P025,Java,4,High
+P025,Neo4j,2,Low
+P025,PostgreSQL,3,Low

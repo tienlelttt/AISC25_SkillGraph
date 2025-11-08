@@ -1,0 +1,41 @@
+﻿skill_name,skill_type,detail_category
+Python,Language,Backend
+Java,Language,Backend
+JavaScript,Language,Frontend
+TypeScript,Language,Frontend
+React,Framework,Frontend
+Vue.js,Framework,Frontend
+Angular,Framework,Frontend
+Node.js,Framework,Backend
+Spring Boot,Framework,Backend
+Django,Framework,Backend
+SQL,Language,Data
+PostgreSQL,Database,Data
+MongoDB,Database,Data
+Neo4j,Database,Data
+Pandas,Library,Data Science
+TensorFlow,Library,Data Science
+PyTorch,Library,Data Science
+Scikit-learn,Library,Data Science
+Docker,Tool,DevOps
+Kubernetes,Tool,DevOps
+AWS,Cloud,DevOps
+Azure,Cloud,DevOps
+GCP,Cloud,DevOps
+Git,Tool,Common
+Jira,Tool,Management
+Figma,Tool,Design
+UI/UX Design,Skill,Design
+Agile,Methodology,Management
+Scrum,Methodology,Management
+Project Management,Skill,Management
+Selenium,Tool,QA
+Cypress,Tool,QA
+System Design,Skill,Backend
+Microservices,Architecture,Backend
+Kafka,Tool,Data Engineering
+Airflow,Tool,Data Engineering
+Power BI,Tool,Data Science
+Tableau,Tool,Data Science
+GoLang,Language,Backend
+Rust,Language,Backend
