@@ -1,81 +1,81 @@
-﻿personId,personName,position,competencyLevels,experienceYears,costPerHour,department
-E0001,Nguyễn Hoàng Tâm,Software Engineer,Expert,8,69,Backend Team
-E0002,Đặng Gia Bảo,QA Engineer,Senior,6,40,Platform Engineering
-E0003,Phạm Hoàng Nam,QA Engineer,Senior,5,63,Management
-E0004,Trần Quốc Bảo,Software Engineer,Middle,4,31,QA
-E0005,Trần Minh Khoa,QA Engineer,Senior,7,64,Frontend Team
-E0006,Nguyễn Anh Tuấn,Software Engineer,Senior,5,48,QA
-E0007,Nguyễn Trọng Nghĩa,Software Engineer,Junior,2,23,Backend Team
-E0008,Phạm Thanh Long,DevOps Engineer,Fresher,0,9,Management
-E0009,Nguyễn Quang Huy,UI/UX Designer,Expert,9,91,Management
-E0010,Nguyễn Hữu Tài,DevOps Engineer,Senior,5,51,Data Science
-E0011,Trần Văn Lâm,Project Manager,Middle,3,32,QA
-E0012,Nguyễn Thảo Nhi,Data Scientist,Expert,8,82,QA
-E0013,Bùi Ngọc Sơn,Software Engineer,Junior,1,18,Backend Team
-E0014,Nguyễn Khánh Chi,Data Scientist,Expert,11,84,Frontend Team
-E0015,Lê Hữu Phước,UI/UX Designer,Expert,11,70,Data Science
-E0016,Lê Văn Đức,Project Manager,Intern,0,7,QA
-E0017,Trần Ngọc Ánh,UI/UX Designer,Senior,5,62,Frontend Team
-E0018,Nguyễn Thanh Vy,Data Scientist,Senior,7,62,Platform Engineering
-E0019,Phạm Ngọc Mai,UI/UX Designer,Principal,8,81,Data Science
-E0020,Nguyễn Minh Tuấn,DevOps Engineer,Junior,2,15,QA
-E0021,Đặng Hữu Phúc,DevOps Engineer,Principal,9,66,Platform Engineering
-E0022,Nguyễn Duy Khang,DevOps Engineer,Fresher,0,13,Frontend Team
-E0023,Bùi Văn Tùng,Data Scientist,Middle,4,34,Management
-E0024,Trần Minh Thư,UI/UX Designer,Intern,0,5,Platform Engineering
-E0025,Nguyễn Thị Lan,Data Scientist,Middle,3,31,Data Science
-E0026,Lê Quốc Huy,UI/UX Designer,Expert,11,66,Backend Team
-E0027,Lê Minh Đức,Data Scientist,Middle,4,27,Frontend Team
-E0028,Trần Gia Hưng,Software Engineer,Principal,9,100,Management
-E0029,Bùi Thanh Hà,QA Engineer,Expert,12,65,Data Science
-E0030,Phạm Kim Ngân,Software Engineer,Intern,0,11,Backend Team
-E0031,Bùi Hữu Dũng,Project Manager,Principal,9,82,Backend Team
-E0032,Nguyễn Hải Nam,Software Engineer,Junior,2,16,Data Science
-E0033,Đặng Đức An,QA Engineer,Fresher,0,13,Backend Team
-E0034,Lý Gia Khánh,QA Engineer,Middle,4,32,QA
-E0035,Nguyễn Anh Dũng,Software Engineer,Principal,11,86,Platform Engineering
-E0036,Lê Hồng Nhung,DevOps Engineer,Principal,9,65,QA
-E0037,Phạm Thu Trang,DevOps Engineer,Principal,11,88,Backend Team
-E0038,Trần Bảo Ngọc,Project Manager,Expert,11,92,Management
-E0039,Nguyễn Đức Huy,UI/UX Designer,Senior,7,59,QA
-E0040,Nguyễn Hoài An,UI/UX Designer,Middle,3,33,QA
-E0041,Nguyễn Ngọc Phú,Software Engineer,Expert,11,74,QA
-E0042,Phạm Anh Kiệt,Software Engineer,Senior,6,63,QA
-E0043,Trần Thị Hồng,QA Engineer,Fresher,0,7,Frontend Team
-E0044,Trần Anh Tuấn,Software Engineer,Middle,3,40,QA
-E0045,Lê Thảo Nguyên,QA Engineer,Senior,7,47,Platform Engineering
-E0046,Phạm Quốc Cường,UI/UX Designer,Senior,5,40,Frontend Team
-E0047,Trần Quốc Khánh,QA Engineer,Principal,10,81,Management
-E0048,Lê Đức Phát,DevOps Engineer,Senior,6,64,Platform Engineering
-E0049,Nguyễn Minh Anh,Software Engineer,Middle,4,36,Frontend Team
-E0050,Lê Nhật Minh,DevOps Engineer,Junior,2,23,Backend Team
-E0051,Nguyễn Hữu Nhân,DevOps Engineer,Expert,12,88,Management
-E0052,Nguyễn Tấn Tài,Data Scientist,Junior,2,18,Backend Team
-E0053,Trần Hoàng Khang,Project Manager,Junior,2,21,QA
-E0054,Đỗ Tuấn Kiệt,Data Scientist,Senior,6,52,Management
-E0055,Nguyễn Hoàng Anh,Software Engineer,Middle,4,25,Data Science
-E0056,Nguyễn Thành Trung,DevOps Engineer,Expert,10,99,Data Science
-E0057,Phan Tấn Lộc,DevOps Engineer,Senior,7,59,Data Science
-E0058,Trần Hữu Lộc,DevOps Engineer,Principal,9,90,QA
-E0059,Phạm Thanh Phong,Data Scientist,Senior,7,49,Data Science
-E0060,Nguyễn Hoàng Long,Project Manager,Expert,10,78,Data Science
-E0061,Đặng Thu Hà,Data Scientist,Middle,3,29,QA
-E0062,Nguyễn Thanh Hòa,Project Manager,Junior,1,22,Backend Team
-E0063,Đỗ Minh Quân,DevOps Engineer,Middle,3,31,QA
-E0064,Nguyễn Văn Quang,Project Manager,Junior,1,25,QA
-E0065,Phạm Trung Hiếu,UI/UX Designer,Middle,3,32,Data Science
-E0066,Nguyễn Duy Phong,Project Manager,Middle,3,34,Platform Engineering
-E0067,Trần Quang Vinh,DevOps Engineer,Junior,2,25,Platform Engineering
-E0068,Nguyễn Văn Minh,UI/UX Designer,Principal,11,65,QA
-E0069,Vũ Hoàng Minh,UI/UX Designer,Principal,11,96,Management
-E0070,Trần Minh Nhật,QA Engineer,Principal,9,92,Platform Engineering
-E0071,Lê Hữu Nghĩa,Project Manager,Middle,3,32,Platform Engineering
-E0072,Lê Quang Duy,QA Engineer,Junior,2,21,Platform Engineering
-E0073,Đỗ Minh Châu,DevOps Engineer,Middle,4,30,Data Science
-E0074,Nguyễn Thành Nam,QA Engineer,Senior,6,61,Backend Team
-E0075,Võ Minh Trí,Data Scientist,Expert,8,75,Platform Engineering
-E0076,Đỗ Đức Thắng,Software Engineer,Middle,4,40,Data Science
-E0077,Lê Ngọc Diệp,Data Scientist,Expert,8,78,QA
-E0078,Phan Minh Khang,Data Scientist,Junior,1,15,Platform Engineering
-E0079,Lê Hoàng Phúc,Software Engineer,Senior,5,65,Management
-E0080,Lê Mỹ Linh,QA Engineer,Fresher,0,14,QA
+﻿personId,personName,position,competencyLevels,experienceYears,costPerHour,department,available
+E0001,Đặng Gia Bảo,DevOps Engineer,Intern,0,8,Data Science,
+E0002,Nguyễn Đức Huy,Data Scientist,Principal,8,79,Management,
+E0003,Đỗ Đức Thắng,DevOps Engineer,Senior,7,42,Management,
+E0004,Trần Quang Vinh,QA Engineer,Expert,8,86,Backend Team,
+E0005,Phạm Kim Ngân,Software Engineer,Expert,11,78,Backend Team,
+E0006,Nguyễn Thị Lan,Software Engineer,Senior,6,45,Backend Team,
+E0007,Phạm Hoàng Nam,Data Scientist,Middle,4,27,Frontend Team,
+E0008,Nguyễn Duy Phong,Project Manager,Expert,10,88,Backend Team,
+E0009,Nguyễn Minh Tuấn,Project Manager,Middle,4,29,Management,
+E0010,Nguyễn Minh Anh,QA Engineer,Principal,8,82,Data Science,
+E0011,Trần Minh Thư,Project Manager,Expert,12,86,Platform Engineering,
+E0012,Phạm Thanh Phong,DevOps Engineer,Intern,0,5,Frontend Team,
+E0013,Lê Quốc Huy,QA Engineer,Junior,2,20,Data Science,
+E0014,Nguyễn Thanh Hòa,UI/UX Designer,Principal,10,90,Frontend Team,
+E0015,Đỗ Minh Quân,DevOps Engineer,Expert,9,65,Management,
+E0016,Trần Quốc Khánh,Project Manager,Senior,7,49,Backend Team,
+E0017,Nguyễn Hữu Nhân,UI/UX Designer,Junior,2,23,QA,
+E0018,Nguyễn Hữu Tài,QA Engineer,Intern,0,7,QA,
+E0019,Vũ Hoàng Minh,Data Scientist,Expert,8,96,Management,
+E0020,Nguyễn Trọng Nghĩa,Project Manager,Expert,8,76,Platform Engineering,
+E0021,Đặng Đức An,Software Engineer,Senior,7,62,Data Science,
+E0022,Lê Văn Đức,Software Engineer,Intern,0,15,Backend Team,
+E0023,Nguyễn Anh Tuấn,DevOps Engineer,Junior,2,22,Backend Team,
+E0024,Lý Gia Khánh,DevOps Engineer,Intern,0,13,Frontend Team,
+E0025,Phạm Thanh Long,Data Scientist,Middle,3,33,Platform Engineering,
+E0026,Trần Thị Hồng,DevOps Engineer,Middle,4,33,Platform Engineering,
+E0027,Phan Tấn Lộc,UI/UX Designer,Expert,12,82,Platform Engineering,
+E0028,Đỗ Minh Châu,QA Engineer,Expert,9,98,Backend Team,
+E0029,Đặng Thu Hà,UI/UX Designer,Junior,1,24,Platform Engineering,
+E0030,Trần Hữu Lộc,DevOps Engineer,Principal,8,65,Management,
+E0031,Nguyễn Thảo Nhi,QA Engineer,Expert,9,70,QA,
+E0032,Nguyễn Thành Nam,QA Engineer,Fresher,0,8,Management,
+E0033,Lê Đức Phát,DevOps Engineer,Middle,4,38,Backend Team,
+E0034,Nguyễn Văn Quang,Data Scientist,Senior,6,55,Data Science,
+E0035,Trần Ngọc Ánh,DevOps Engineer,Expert,10,89,Platform Engineering,
+E0036,Lê Thảo Nguyên,QA Engineer,Junior,1,18,QA,
+E0037,Nguyễn Duy Khang,Project Manager,Middle,3,39,QA,
+E0038,Nguyễn Thanh Vy,Data Scientist,Junior,2,20,Platform Engineering,
+E0039,Đặng Hữu Phúc,Data Scientist,Junior,2,15,QA,
+E0040,Lê Hoàng Phúc,QA Engineer,Expert,11,85,Frontend Team,
+E0041,Bùi Ngọc Sơn,Data Scientist,Expert,12,81,Management,
+E0042,Trần Quốc Bảo,Data Scientist,Middle,3,31,Frontend Team,
+E0043,Trần Văn Lâm,QA Engineer,Principal,8,74,Backend Team,
+E0044,Bùi Văn Tùng,Data Scientist,Expert,12,66,QA,
+E0045,Lê Hữu Phước,Project Manager,Senior,7,58,Platform Engineering,
+E0046,Phạm Quốc Cường,QA Engineer,Expert,9,74,Management,
+E0047,Bùi Hữu Dũng,QA Engineer,Principal,11,74,Management,
+E0048,Lê Ngọc Diệp,Project Manager,Senior,6,49,Platform Engineering,
+E0049,Lê Hồng Nhung,DevOps Engineer,Principal,11,83,Backend Team,
+E0050,Nguyễn Khánh Chi,Project Manager,Senior,6,64,Data Science,
+E0051,Trần Gia Hưng,DevOps Engineer,Expert,10,77,QA,
+E0052,Nguyễn Anh Dũng,Data Scientist,Intern,0,10,Platform Engineering,
+E0053,Nguyễn Hoàng Tâm,UI/UX Designer,Junior,1,20,Backend Team,
+E0054,Trần Hoàng Khang,UI/UX Designer,Middle,4,40,Frontend Team,
+E0055,Phạm Thu Trang,QA Engineer,Principal,9,81,Backend Team,
+E0056,Lê Quang Duy,Software Engineer,Senior,6,48,Frontend Team,
+E0057,Trần Minh Nhật,Software Engineer,Expert,10,91,Management,
+E0058,Phan Minh Khang,QA Engineer,Senior,6,49,Frontend Team,
+E0059,Nguyễn Tấn Tài,Software Engineer,Expert,10,97,Frontend Team,
+E0060,Đỗ Tuấn Kiệt,UI/UX Designer,Junior,2,16,Backend Team,
+E0061,Trần Anh Tuấn,Software Engineer,Senior,5,58,Platform Engineering,
+E0062,Lê Nhật Minh,DevOps Engineer,Junior,1,20,Management,
+E0063,Phạm Ngọc Mai,Project Manager,Principal,10,98,QA,
+E0064,Nguyễn Ngọc Phú,Data Scientist,Expert,9,89,Data Science,
+E0065,Nguyễn Thành Trung,UI/UX Designer,Principal,8,72,Frontend Team,
+E0066,Nguyễn Văn Minh,QA Engineer,Junior,1,21,Frontend Team,
+E0067,Trần Minh Khoa,Project Manager,Senior,5,63,QA,
+E0068,Phạm Trung Hiếu,Project Manager,Middle,4,26,Frontend Team,
+E0069,Phạm Anh Kiệt,QA Engineer,Senior,6,40,Data Science,
+E0070,Bùi Thanh Hà,Software Engineer,Junior,2,15,Frontend Team,
+E0071,Lê Hữu Nghĩa,QA Engineer,Principal,11,76,Management,
+E0072,Trần Bảo Ngọc,Project Manager,Principal,8,70,Frontend Team,
+E0073,Lê Minh Đức,Project Manager,Senior,5,53,Data Science,
+E0074,Nguyễn Hoàng Anh,DevOps Engineer,Senior,6,59,Data Science,
+E0075,Nguyễn Quang Huy,Project Manager,Junior,2,17,Frontend Team,
+E0076,Lê Mỹ Linh,Data Scientist,Senior,6,49,Platform Engineering,
+E0077,Nguyễn Hoàng Long,UI/UX Designer,Expert,11,98,Platform Engineering,
+E0078,Nguyễn Hoài An,Project Manager,Middle,3,31,Platform Engineering,
+E0079,Nguyễn Hải Nam,QA Engineer,Principal,12,82,Backend Team,
+E0080,Võ Minh Trí,Data Scientist,Senior,5,65,Frontend Team,
