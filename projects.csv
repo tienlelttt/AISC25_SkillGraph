@@ -1,26 +1,26 @@
-﻿projectId,projectName,domain,startDate,endDate,status,minTeamSize,budget
-P001,Target Killer Systems,E-commerce,2024-03-07,2024-07-03,Completed,5,893578
-P002,Enable Cross-Platform Convergence,AI,2021-06-11,2023-04-08,Completed,5,318983
-P003,Evolve Integrated Info-Mediaries,Internal Tool,2023-10-26,2025-08-15,Planning,7,380018
-P004,Envisioneer Synergistic Web-Readiness,AI,2024-03-30,2025-02-10,Completed,4,126901
-P005,Brand Scalable Action-Items,AI,2021-02-07,2021-05-28,Planning,3,808883
-P006,Enable Integrated Synergies,Martech,2021-10-12,2026-10-10,In-Progress,10,168066
-P007,Expedite Enterprise Schemas,Internal Tool,2021-07-13,2026-06-13,In-Progress,7,769019
-P008,Streamline Intuitive Vortals,E-commerce,2022-11-02,2025-12-07,In-Progress,4,600483
-P009,Seize Strategic Models,AI,2021-07-31,2022-11-10,Completed,9,557926
-P010,Morph Transparent Solutions,Internal Tool,2021-07-10,2026-04-19,In-Progress,4,360574
-P011,Facilitate Vertical Applications,Logistics,2022-02-21,2023-07-15,Planning,8,304011
-P012,Strategize B2C Initiatives,Logistics,2022-05-15,2026-04-08,In-Progress,9,956066
-P013,Benchmark Sticky Info-Mediaries,Internal Tool,2021-10-11,2022-05-26,Completed,6,288107
-P014,Re-Contextualize Scalable Relationships,AI,2023-03-14,2026-02-20,In-Progress,4,423491
-P015,Cultivate Cross-Platform Partnerships,Fintech,2023-09-11,2026-05-20,In-Progress,6,646652
-P016,Iterate Leading-Edge E-Services,Martech,2022-03-22,2026-09-06,In-Progress,8,351459
-P017,Seize Next-Generation Partnerships,Fintech,2023-01-25,2026-05-10,In-Progress,4,336191
-P018,Incentivize Global Web-Readiness,Martech,2021-12-21,2022-04-01,Planning,8,378758
-P019,Brand Cross-Platform Functionalities,Logistics,2024-08-01,2025-06-03,Planning,4,79617
-P020,Deploy 24/7 Info-Mediaries,Internal Tool,2021-02-20,2021-06-08,Completed,9,122404
-P021,Disintermediate Plug-And-Play Convergence,AI,2023-08-21,2024-02-25,Planning,5,883978
-P022,Whiteboard Collaborative Models,Logistics,2022-10-10,2024-09-08,Planning,5,668698
-P023,Innovate Value-Added Systems,Logistics,2024-02-21,2026-07-02,In-Progress,10,823835
-P024,Engage Strategic Interfaces,Internal Tool,2024-11-21,2025-12-29,Planning,3,265336
-P025,Expedite Sticky Users,Internal Tool,2023-02-21,2024-05-08,Completed,6,334798
+﻿projectId,projectName,domain,pStartDate,pEndDate
+P001,Enterprise-Wide Directional Complexity (P001),Logistics,2023-12-28,2024-04-03
+P002,Face-To-Face Client-Driven Software (P002),Logistics,2023-10-09,2024-02-05
+P003,Adaptive Context-Sensitive Internet Solution (P003),E-commerce,2023-05-18,2023-12-15
+P004,Organic Fault-Tolerant Hub (P004),Fintech,2023-12-17,2025-02-11
+P005,Switchable Human-Resource Methodology (P005),Fintech,2023-04-01,2024-06-24
+P006,Multi-Tiered 3Rdgeneration Monitoring (P006),Fintech,2023-04-30,2024-07-17
+P007,Distributed User-Facing Synergy (P007),Fintech,2023-09-06,2024-06-04
+P008,Persistent Next Generation Synergy (P008),E-commerce,2023-10-17,2025-01-19
+P009,Profound Next Generation Archive (P009),Fintech,2023-07-09,2024-11-15
+P010,Re-Contextualized Global Methodology (P010),Martech,2023-07-26,2024-11-24
+P011,Integrated Didactic Matrices (P011),AI,2023-06-12,2024-04-19
+P012,Visionary Tangible Architecture (P012),AI,2023-10-26,2024-12-20
+P013,Extended Encompassing Methodology (P013),Fintech,2023-11-26,2024-06-08
+P014,Focused Client-Server Artificial Intelligence (P014),Logistics,2023-10-08,2024-12-07
+P015,Optional Leadingedge Throughput (P015),Fintech,2023-06-09,2024-06-01
+P016,Managed Clear-Thinking Adapter (P016),Martech,2023-05-03,2024-07-03
+P017,Synergized Demand-Driven Hub (P017),AI,2023-11-13,2024-11-22
+P018,Customer-Focused Bi-Directional Benchmark (P018),Fintech,2023-02-13,2024-01-26
+P019,Profit-Focused 24Hour Approach (P019),E-commerce,2023-09-21,2024-11-11
+P020,Profound Actuating Forecast (P020),AI,2023-10-17,2024-11-11
+P021,Cross-Platform Object-Oriented Ability (P021),Internal Tool,2023-04-08,2024-04-10
+P022,Object-Based Background Infrastructure (P022),Martech,2023-09-23,2024-08-12
+P023,Public-Key Asymmetric Conglomeration (P023),E-commerce,2023-09-23,2024-08-05
+P024,Networked Fresh-Thinking Application (P024),Logistics,2023-12-04,2024-12-21
+P025,User-Centric Coherent Superstructure (P025),Fintech,2023-06-07,2024-03-28
