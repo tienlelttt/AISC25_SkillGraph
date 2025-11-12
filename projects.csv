@@ -1,26 +1,26 @@
-﻿projectId,projectName,domain,pStartDate,pEndDate
-P001,Enterprise-Wide Directional Complexity (P001),Logistics,2023-12-28,2024-04-03
-P002,Face-To-Face Client-Driven Software (P002),Logistics,2023-10-09,2024-02-05
-P003,Adaptive Context-Sensitive Internet Solution (P003),E-commerce,2023-05-18,2023-12-15
-P004,Organic Fault-Tolerant Hub (P004),Fintech,2023-12-17,2025-02-11
-P005,Switchable Human-Resource Methodology (P005),Fintech,2023-04-01,2024-06-24
-P006,Multi-Tiered 3Rdgeneration Monitoring (P006),Fintech,2023-04-30,2024-07-17
-P007,Distributed User-Facing Synergy (P007),Fintech,2023-09-06,2024-06-04
-P008,Persistent Next Generation Synergy (P008),E-commerce,2023-10-17,2025-01-19
-P009,Profound Next Generation Archive (P009),Fintech,2023-07-09,2024-11-15
-P010,Re-Contextualized Global Methodology (P010),Martech,2023-07-26,2024-11-24
-P011,Integrated Didactic Matrices (P011),AI,2023-06-12,2024-04-19
-P012,Visionary Tangible Architecture (P012),AI,2023-10-26,2024-12-20
-P013,Extended Encompassing Methodology (P013),Fintech,2023-11-26,2024-06-08
-P014,Focused Client-Server Artificial Intelligence (P014),Logistics,2023-10-08,2024-12-07
-P015,Optional Leadingedge Throughput (P015),Fintech,2023-06-09,2024-06-01
-P016,Managed Clear-Thinking Adapter (P016),Martech,2023-05-03,2024-07-03
-P017,Synergized Demand-Driven Hub (P017),AI,2023-11-13,2024-11-22
-P018,Customer-Focused Bi-Directional Benchmark (P018),Fintech,2023-02-13,2024-01-26
-P019,Profit-Focused 24Hour Approach (P019),E-commerce,2023-09-21,2024-11-11
-P020,Profound Actuating Forecast (P020),AI,2023-10-17,2024-11-11
-P021,Cross-Platform Object-Oriented Ability (P021),Internal Tool,2023-04-08,2024-04-10
-P022,Object-Based Background Infrastructure (P022),Martech,2023-09-23,2024-08-12
-P023,Public-Key Asymmetric Conglomeration (P023),E-commerce,2023-09-23,2024-08-05
-P024,Networked Fresh-Thinking Application (P024),Logistics,2023-12-04,2024-12-21
-P025,User-Centric Coherent Superstructure (P025),Fintech,2023-06-07,2024-03-28
+﻿projectId,projectName,domain,pStartDate,pEndDate,budget
+P001,Ameliorated Fault-Tolerant Success (P001),ERP,2023-03-19,2024-04-24,124253.7
+P002,Enterprise-Wide Explicit Open System (P002),HealthTech,2023-10-22,2024-03-27,173034.01
+P003,Advanced Non-Volatile Initiative (P003),AI & Data Analytics,2023-01-08,2023-05-20,72176.65
+P004,Seamless Optimizing Paradigm (P004),EduTech,2023-08-20,2024-09-11,151742.06
+P005,Upgradable Foreground Framework (P005),TravelTech,2023-04-09,2023-10-22,103722.42
+P006,Monitored Tertiary Architecture (P006),E-Commerce,2023-04-13,2023-09-24,70318.97
+P007,Decentralized Explicit Benchmark (P007),HRTech,2023-01-11,2023-07-09,70251.77
+P008,Public-Key Real-Time Migration (P008),HealthTech,2023-12-26,2024-09-24,111084.03
+P009,Horizontal Cohesive Collaboration (P009),TravelTech,2023-06-15,2024-02-22,90354.39
+P010,Exclusive Bifurcated Capability (P010),ERP,2023-04-18,2023-10-28,86923.63
+P011,Robust 3Rdgeneration Hardware (P011),HRTech,2023-06-10,2023-10-22,33360.3
+P012,Expanded Context-Sensitive Conglomeration (P012),PropTech,2023-02-17,2024-01-24,82604.38
+P013,Horizontal Leadingedge Hardware (P013),FinTech,2023-05-08,2024-04-27,144045.88
+P014,Synchronized Maximized Contingency (P014),FinTech,2023-10-22,2024-03-24,76170.2
+P015,User-Friendly High-Level Application (P015),FinTech,2023-11-02,2024-04-06,27424.65
+P016,Universal Tertiary Firmware (P016),HealthTech,2023-01-03,2023-09-17,123018.35
+P017,Synergized Systemic Superstructure (P017),E-Commerce,2023-11-22,2024-09-23,119809.12
+P018,Assimilated Multi-Tasking Emulation (P018),Logistics,2023-06-19,2024-02-01,82948.25
+P019,Customizable 24Hour Product (P019),HRTech,2023-08-14,2024-07-31,126696.52
+P020,Synchronized Empowering Project (P020),E-Commerce,2023-05-31,2024-02-27,113506.19
+P021,Re-Engineered Didactic Functionalities (P021),AI & Data Analytics,2023-10-27,2024-09-18,92750.7
+P022,Function-Based Maximized Initiative (P022),ERP,2023-07-31,2024-05-04,82698.23
+P023,Distributed Mobile Archive (P023),Logistics,2023-07-12,2024-07-05,148659.72
+P024,Down-Sized Stable Info-Mediaries (P024),E-Commerce,2023-12-05,2024-08-03,111311.64
+P025,De-Engineered Demand-Driven Definition (P025),Logistics,2023-08-21,2023-11-22,67848.69
