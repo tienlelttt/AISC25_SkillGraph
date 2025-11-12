@@ -1,442 +1,468 @@
 ﻿taskId,skill_name,requiredLevel,priority
-T00001,Azure,3.4,2
-T00002,Spring Boot,2.3,0
-T00002,UI/UX Design,4.6,2
-T00003,Project Management,2.3,1
-T00003,MongoDB,4.7,0
-T00004,Figma,2.3,3
-T00005,TypeScript,3.9,2
-T00005,UI/UX Design,4.4,2
-T00005,GoLang,4.1,3
-T00006,Django,2.0,2
-T00006,Figma,4.6,3
-T00007,Scrum,3.0,2
-T00007,TensorFlow,2.6,2
-T00007,Figma,2.6,1
-T00007,Angular,4.3,3
-T00008,Git,2.2,1
-T00008,Spring Boot,3.7,2
-T00008,Scikit-learn,3.5,0
-T00008,Selenium,2.8,2
-T00009,GoLang,2.4,0
-T00009,Python,4.1,0
-T00009,Vue.js,4.3,0
-T00010,Tableau,2.2,2
-T00010,Docker,2.7,1
-T00010,Git,2.7,2
-T00010,React,5.0,1
-T00011,Selenium,4.3,0
-T00011,Jira,4.4,2
-T00011,AWS,2.1,0
-T00011,Neo4j,2.2,3
-T00012,Kafka,3.8,3
-T00012,Agile,4.5,0
-T00013,GoLang,4.0,3
-T00014,Rust,4.3,1
-T00015,Cypress,4.0,2
-T00016,PostgreSQL,4.4,2
-T00016,Neo4j,4.4,3
-T00017,Power BI,4.7,3
-T00017,React,4.4,2
-T00017,Node.js,2.6,3
-T00018,Selenium,3.5,1
-T00019,AWS,3.5,1
-T00019,Django,4.4,0
-T00020,PostgreSQL,2.1,3
-T00020,Django,2.1,2
-T00020,Scikit-learn,2.9,0
-T00020,Microservices,4.8,2
-T00021,Figma,3.4,2
-T00021,Docker,2.7,0
-T00022,GCP,3.7,1
-T00022,GoLang,2.9,0
-T00022,Project Management,3.2,3
-T00023,Angular,3.0,1
-T00023,Jira,3.7,1
-T00024,Cypress,2.2,3
-T00024,Project Management,3.9,2
-T00024,Tableau,2.4,3
-T00024,Node.js,2.9,1
-T00025,Jira,3.1,1
-T00025,UI/UX Design,2.8,1
+T00001,Neo4j,2.2,1
+T00001,Node.js,3.9,0
+T00002,Vue.js,3.7,3
+T00002,Docker,4.0,3
+T00003,Scrum,2.8,1
+T00003,Angular,3.6,0
+T00003,Pandas,3.3,0
+T00003,UI/UX Design,2.3,1
+T00004,Spring Boot,4.4,2
+T00004,UI/UX Design,4.9,3
+T00005,Tableau,3.8,2
+T00006,Microservices,2.7,0
+T00006,JavaScript,4.4,0
+T00007,Agile,4.9,1
+T00007,Figma,2.0,0
+T00007,React,4.3,1
+T00008,Microservices,2.6,3
+T00009,JavaScript,2.1,2
+T00010,Kafka,3.2,3
+T00011,Kafka,2.8,0
+T00011,TensorFlow,3.4,3
+T00012,JavaScript,4.0,0
+T00012,Node.js,3.5,3
+T00012,MongoDB,3.9,1
+T00013,MongoDB,4.0,2
+T00013,Node.js,2.6,0
+T00013,Scikit-learn,3.7,3
+T00014,TensorFlow,2.4,3
+T00014,Microservices,4.7,2
+T00015,Tableau,2.4,2
+T00015,GCP,3.7,2
+T00015,Airflow,4.8,0
+T00016,GCP,2.3,3
+T00016,Spring Boot,2.2,2
+T00016,Docker,3.1,3
+T00017,AWS,3.6,0
+T00017,Scikit-learn,4.9,0
+T00017,Tableau,3.7,0
+T00017,Figma,2.8,3
+T00018,Python,2.6,0
+T00019,SQL,4.9,2
+T00019,AWS,2.1,2
+T00019,UI/UX Design,4.6,0
+T00019,Neo4j,4.4,1
+T00020,Scikit-learn,2.6,3
+T00020,Neo4j,2.4,0
+T00020,Angular,3.9,2
+T00020,Rust,4.8,3
+T00021,Git,3.4,3
+T00021,Tableau,3.9,0
+T00022,TypeScript,3.0,0
+T00023,TypeScript,4.8,0
+T00023,PostgreSQL,4.5,2
+T00024,Neo4j,3.9,0
+T00024,UI/UX Design,4.3,0
+T00024,GoLang,3.3,1
 T00025,Kafka,4.3,1
-T00025,MongoDB,4.0,2
-T00026,GoLang,2.4,1
-T00026,GCP,4.9,1
-T00027,TensorFlow,3.4,3
-T00027,SQL,4.3,1
-T00027,Project Management,3.8,1
-T00028,Angular,2.4,0
-T00029,Power BI,4.9,2
-T00029,Kafka,2.4,2
-T00029,Project Management,2.3,2
-T00030,Python,4.2,1
-T00031,Vue.js,3.7,2
-T00031,Neo4j,3.3,1
-T00032,Microservices,2.4,0
-T00032,Selenium,3.1,0
-T00032,Azure,3.5,3
-T00033,Azure,4.7,1
-T00033,Cypress,4.1,3
-T00034,GCP,5.0,2
-T00034,GoLang,2.5,1
-T00035,Cypress,2.8,0
-T00035,UI/UX Design,4.7,2
-T00035,Agile,2.3,1
-T00036,Microservices,4.7,1
-T00037,UI/UX Design,3.5,3
-T00037,Airflow,4.3,1
-T00038,Node.js,4.5,2
-T00038,Scikit-learn,2.2,3
-T00038,TensorFlow,4.0,3
-T00038,Agile,4.7,3
-T00039,Agile,4.4,0
-T00039,Pandas,3.0,1
-T00039,React,3.0,3
-T00040,React,3.1,2
-T00040,Figma,4.4,2
-T00040,Azure,2.8,1
-T00040,Pandas,2.9,1
-T00041,Cypress,4.1,1
-T00041,React,3.2,3
-T00042,Kubernetes,4.7,3
-T00042,Figma,3.1,1
-T00042,Selenium,4.3,1
-T00042,Java,2.8,1
-T00043,Agile,4.3,3
-T00043,Cypress,3.4,1
-T00044,Git,4.3,0
-T00044,Pandas,3.1,1
-T00044,Neo4j,3.3,0
-T00044,Scrum,3.2,2
-T00045,Scrum,2.2,1
-T00045,Python,2.3,3
-T00045,Scikit-learn,4.4,3
-T00045,React,3.2,1
-T00046,JavaScript,2.3,0
-T00046,Agile,3.6,1
-T00046,Kubernetes,2.3,3
-T00047,GoLang,2.4,3
-T00047,Pandas,4.0,0
-T00048,Vue.js,3.5,2
-T00048,Kubernetes,3.6,1
-T00048,Agile,2.8,1
-T00049,PyTorch,4.0,2
-T00049,Spring Boot,3.4,0
-T00049,Kubernetes,4.3,1
-T00049,Figma,4.1,3
-T00050,JavaScript,3.6,0
-T00050,Cypress,3.0,0
-T00050,Vue.js,2.9,2
-T00050,Microservices,3.5,1
-T00051,Figma,4.8,2
-T00051,Scikit-learn,4.5,0
-T00051,Rust,3.5,0
-T00052,Kubernetes,3.9,1
-T00052,Node.js,3.2,0
-T00053,Scrum,4.6,2
-T00053,Pandas,4.3,3
-T00053,TensorFlow,2.0,2
-T00053,React,2.9,1
-T00054,Jira,3.9,1
-T00054,Airflow,2.8,3
-T00054,Pandas,3.0,0
-T00054,SQL,4.7,3
-T00055,GCP,3.7,1
-T00055,Spring Boot,3.5,2
-T00055,Angular,4.6,1
-T00056,Docker,2.9,0
-T00057,PostgreSQL,3.6,0
-T00057,React,2.2,0
-T00057,Cypress,3.2,3
-T00058,Docker,4.6,3
-T00058,Scikit-learn,2.3,2
-T00058,SQL,4.1,1
-T00058,Kafka,4.2,0
-T00059,Kubernetes,4.3,1
-T00059,Kafka,2.0,2
-T00060,Node.js,2.9,3
-T00060,Kafka,3.0,2
-T00060,Agile,3.3,3
-T00061,Agile,3.0,0
-T00062,TypeScript,4.3,1
-T00062,Cypress,2.8,1
-T00062,MongoDB,2.5,3
-T00063,Microservices,4.9,1
-T00063,AWS,3.3,2
-T00063,Selenium,2.6,3
-T00064,Project Management,4.4,0
-T00064,Airflow,4.8,2
-T00065,TypeScript,2.1,2
-T00065,Kafka,3.0,1
-T00065,Jira,5.0,0
-T00065,Java,3.4,2
-T00066,TensorFlow,2.9,3
-T00067,AWS,3.1,2
-T00068,GoLang,2.3,1
-T00069,TensorFlow,4.8,1
-T00070,PostgreSQL,3.5,2
-T00070,Angular,2.1,1
-T00071,SQL,4.5,1
-T00071,MongoDB,2.3,2
-T00071,Cypress,2.4,2
-T00071,Jira,3.8,3
-T00072,Jira,3.1,3
-T00072,Git,2.1,0
-T00072,MongoDB,3.7,0
-T00073,Spring Boot,3.6,0
-T00073,Git,2.6,0
-T00073,PostgreSQL,2.6,3
-T00073,Scrum,3.8,1
-T00074,Tableau,3.8,2
-T00074,Power BI,4.7,0
-T00075,GoLang,3.6,0
-T00075,Figma,4.6,1
-T00075,Docker,3.7,3
-T00075,JavaScript,3.5,1
-T00076,Kafka,4.1,3
-T00077,Pandas,4.7,0
-T00077,Project Management,2.5,0
-T00077,PyTorch,3.3,0
-T00077,AWS,3.8,0
-T00078,PyTorch,2.1,3
-T00078,TypeScript,4.8,2
-T00078,Node.js,3.4,0
-T00079,SQL,3.8,1
-T00079,Rust,3.2,2
-T00080,Pandas,2.5,3
-T00081,AWS,2.2,1
-T00081,UI/UX Design,2.1,0
-T00082,Figma,4.6,1
-T00083,MongoDB,2.1,3
-T00083,Neo4j,2.1,0
-T00084,Power BI,5.0,3
-T00084,Airflow,3.5,3
-T00084,Spring Boot,3.8,3
-T00084,Figma,4.7,3
-T00085,Azure,2.8,1
-T00085,PyTorch,4.6,0
-T00085,Project Management,4.5,1
-T00085,Django,3.3,0
-T00086,Node.js,4.9,3
-T00086,Java,3.0,1
-T00086,PyTorch,2.3,2
-T00086,Kafka,4.2,0
-T00087,Figma,3.2,3
-T00087,Microservices,4.6,3
-T00087,GoLang,2.3,1
-T00087,Pandas,2.3,3
-T00088,UI/UX Design,2.3,0
-T00088,Scrum,4.4,3
-T00089,Kubernetes,2.4,0
-T00090,MongoDB,2.5,1
-T00090,Scikit-learn,3.4,1
-T00091,Angular,3.0,2
-T00091,UI/UX Design,2.7,2
-T00092,Power BI,2.4,0
-T00092,GCP,3.4,2
-T00092,Scikit-learn,3.3,3
-T00092,Django,3.3,2
-T00093,PyTorch,3.6,3
-T00093,Java,3.5,0
-T00094,SQL,2.0,2
-T00094,Kubernetes,2.1,1
-T00094,PyTorch,3.0,2
-T00094,Docker,4.7,3
-T00095,GCP,4.2,1
-T00095,Django,4.2,0
-T00096,Power BI,2.4,1
-T00097,TypeScript,3.4,1
-T00097,Angular,2.4,3
-T00097,PyTorch,4.3,2
-T00097,Docker,4.7,2
-T00098,Kafka,4.9,2
-T00099,AWS,4.3,1
-T00100,Angular,3.0,1
-T00101,Power BI,2.0,3
-T00102,Kafka,4.2,2
-T00103,Power BI,3.1,1
-T00103,System Design,3.2,3
-T00104,Jira,3.8,2
-T00104,Docker,4.2,3
-T00104,Cypress,3.7,1
-T00104,Kafka,3.6,0
-T00105,React,2.6,1
-T00106,Azure,4.8,3
-T00107,Kafka,4.1,3
-T00107,Airflow,2.8,3
-T00107,Cypress,2.9,0
-T00107,SQL,4.1,2
-T00108,Scrum,3.9,0
-T00109,Kafka,3.1,1
-T00110,TypeScript,3.3,0
-T00110,SQL,4.1,0
-T00110,Kafka,5.0,3
-T00110,Node.js,2.7,1
-T00111,Azure,4.7,2
-T00112,Airflow,2.2,3
-T00113,Microservices,2.8,3
-T00113,Neo4j,4.7,3
-T00114,JavaScript,2.8,3
-T00115,Jira,4.1,2
-T00115,React,3.3,1
-T00115,Java,2.6,0
-T00116,Microservices,2.2,1
-T00116,Git,4.0,3
-T00117,Vue.js,3.1,1
-T00117,Spring Boot,4.4,1
-T00117,Cypress,2.7,3
-T00118,JavaScript,4.9,2
-T00119,Agile,2.8,2
-T00119,Kubernetes,4.4,3
-T00120,Scikit-learn,3.2,3
-T00120,TensorFlow,3.8,3
-T00121,Docker,2.3,0
-T00121,Spring Boot,2.9,0
-T00121,Selenium,3.9,3
-T00121,Pandas,3.2,3
-T00122,Rust,3.0,0
-T00123,AWS,3.5,3
-T00123,Spring Boot,2.1,2
-T00123,Node.js,3.8,3
-T00124,Figma,2.4,0
-T00124,Azure,4.3,3
-T00124,Scikit-learn,2.8,2
-T00124,React,2.3,3
-T00125,Figma,2.9,0
-T00125,Docker,4.7,1
-T00125,GoLang,3.5,2
-T00126,PostgreSQL,3.6,1
-T00127,Scikit-learn,3.4,2
-T00128,Git,2.9,1
-T00128,Kafka,2.8,0
-T00129,Airflow,3.0,2
-T00129,Angular,4.5,3
-T00129,Vue.js,4.0,1
-T00130,Kubernetes,2.2,1
-T00130,GoLang,3.5,2
-T00130,Scrum,3.2,1
-T00130,Microservices,2.8,2
-T00131,Docker,4.7,3
-T00131,PyTorch,3.2,0
-T00132,Scrum,4.2,0
-T00132,SQL,5.0,2
-T00132,Airflow,2.3,3
-T00132,Angular,3.6,1
-T00133,Angular,3.6,0
-T00133,JavaScript,4.9,2
-T00133,Neo4j,2.8,1
-T00134,Microservices,4.4,3
-T00134,Figma,2.9,1
-T00134,GoLang,4.8,2
-T00134,GCP,2.2,0
-T00135,Microservices,2.9,3
-T00135,Selenium,2.1,3
-T00135,Project Management,3.8,1
-T00135,Angular,2.5,0
-T00136,Docker,5.0,2
-T00136,Node.js,4.9,3
-T00137,Spring Boot,2.1,0
-T00137,Angular,3.7,2
-T00138,Docker,3.2,0
-T00138,GoLang,3.2,2
-T00138,Jira,4.7,2
-T00139,Scrum,4.6,2
-T00139,GCP,4.8,2
-T00139,Cypress,3.3,2
-T00139,Microservices,5.0,3
-T00140,Git,4.0,2
-T00140,Python,2.8,3
-T00140,Kubernetes,3.5,0
-T00140,Jira,4.8,3
-T00141,JavaScript,4.0,2
-T00141,Agile,4.7,3
-T00142,Airflow,3.5,2
-T00142,Git,3.3,1
-T00142,Rust,3.2,1
-T00143,TensorFlow,2.8,2
-T00144,React,3.1,3
-T00145,PostgreSQL,4.1,3
-T00145,Selenium,3.1,3
-T00145,Cypress,2.3,3
-T00146,Azure,2.5,1
-T00146,Pandas,3.3,2
-T00147,Pandas,3.2,1
-T00147,SQL,2.8,0
-T00148,AWS,3.6,1
-T00149,Scikit-learn,2.4,0
-T00149,Node.js,2.9,2
-T00149,Python,2.4,1
-T00150,AWS,4.5,2
-T00151,GoLang,3.5,1
-T00151,Scrum,3.2,2
-T00152,Cypress,4.4,0
-T00152,Microservices,2.9,0
-T00152,Spring Boot,4.7,0
-T00153,Power BI,4.0,2
-T00153,MongoDB,4.4,1
-T00153,Spring Boot,2.9,0
-T00153,Pandas,4.5,3
-T00154,PyTorch,2.6,1
-T00154,Scikit-learn,2.1,3
-T00154,SQL,2.1,2
-T00155,Tableau,4.4,1
-T00155,Jira,3.3,0
-T00155,React,4.6,3
-T00155,Rust,2.4,2
-T00156,Agile,4.2,3
-T00156,Vue.js,4.8,0
-T00156,Angular,2.9,3
-T00157,Java,3.0,0
-T00158,Scikit-learn,3.6,2
-T00159,Power BI,4.0,0
-T00159,Neo4j,3.6,0
-T00159,Java,3.9,3
-T00160,TypeScript,3.6,2
-T00160,PyTorch,3.9,3
-T00160,GoLang,3.2,0
-T00160,UI/UX Design,3.6,2
-T00161,TensorFlow,3.4,2
-T00162,Jira,4.7,3
-T00162,UI/UX Design,2.3,2
-T00162,GCP,4.2,0
-T00163,Tableau,4.3,2
-T00163,Kubernetes,2.8,0
-T00163,Figma,2.8,2
-T00164,Airflow,2.9,3
-T00164,Django,4.8,3
-T00164,Azure,4.7,0
-T00164,UI/UX Design,2.5,0
-T00165,Selenium,4.5,3
-T00165,PyTorch,4.2,1
-T00166,Jira,4.5,3
-T00167,Kafka,3.0,1
-T00167,Azure,2.2,3
-T00167,Java,4.9,2
-T00167,GoLang,4.1,1
-T00168,Kafka,2.1,1
-T00168,Neo4j,2.8,1
-T00168,Jira,3.7,0
-T00168,GoLang,4.3,3
-T00169,React,2.6,3
-T00169,Docker,4.9,0
-T00170,Scikit-learn,3.8,0
-T00171,Docker,2.2,1
-T00171,TypeScript,3.6,0
-T00172,TypeScript,4.0,1
-T00172,Vue.js,2.9,1
-T00173,Azure,4.4,1
-T00174,Scikit-learn,2.9,0
-T00175,Selenium,2.5,1
-T00175,Neo4j,4.0,2
-T00175,Figma,2.2,2
-T00176,Node.js,3.8,3
-T00177,Vue.js,3.5,1
-T00177,Power BI,3.7,3
-T00178,Spring Boot,2.3,0
-T00179,UI/UX Design,3.0,0
-T00179,GoLang,2.5,1
-T00180,MongoDB,2.3,0
-T00180,Java,3.2,1
-T00180,Pandas,2.4,2
-T00181,React,3.0,2
+T00026,TensorFlow,3.6,3
+T00026,Microservices,4.8,0
+T00026,Cypress,3.5,1
+T00026,Spring Boot,4.2,0
+T00027,AWS,4.2,3
+T00027,SQL,4.3,0
+T00028,Azure,4.7,3
+T00028,React,2.2,1
+T00029,Jira,2.5,2
+T00029,AWS,4.6,0
+T00029,Scrum,2.0,2
+T00029,Django,2.4,1
+T00030,Vue.js,3.4,1
+T00030,Python,5.0,2
+T00030,TypeScript,2.1,2
+T00030,Docker,3.8,2
+T00031,Java,3.1,2
+T00032,Azure,3.5,0
+T00033,Django,4.0,0
+T00034,Figma,3.0,3
+T00035,Agile,3.0,0
+T00035,Scrum,2.5,3
+T00035,Figma,3.0,3
+T00035,AWS,2.9,1
+T00036,Kafka,2.5,0
+T00036,SQL,4.9,0
+T00037,UI/UX Design,4.2,1
+T00037,Azure,2.9,1
+T00037,Scrum,2.2,2
+T00037,Airflow,3.6,0
+T00038,GoLang,3.5,0
+T00038,GCP,2.5,2
+T00039,React,4.9,3
+T00039,SQL,2.3,1
+T00039,Project Management,3.1,0
+T00040,SQL,3.9,2
+T00040,Azure,2.2,3
+T00041,MongoDB,3.4,2
+T00041,PyTorch,3.2,0
+T00042,Pandas,4.8,2
+T00042,TypeScript,4.0,3
+T00042,Project Management,3.6,1
+T00042,JavaScript,2.3,3
+T00043,GCP,4.7,1
+T00043,Airflow,2.4,2
+T00043,PostgreSQL,3.7,3
+T00044,Figma,2.8,0
+T00044,TypeScript,5.0,1
+T00045,Docker,4.2,1
+T00045,PyTorch,2.4,0
+T00046,System Design,3.1,3
+T00046,Angular,4.8,3
+T00046,Kubernetes,2.1,1
+T00047,System Design,3.7,1
+T00047,Selenium,2.0,2
+T00048,PyTorch,4.2,3
+T00048,Selenium,2.4,2
+T00048,PostgreSQL,3.7,2
+T00048,Java,2.5,3
+T00049,Vue.js,3.5,1
+T00049,Neo4j,3.3,0
+T00049,System Design,4.8,2
+T00050,Airflow,3.6,3
+T00050,JavaScript,2.5,0
+T00050,Node.js,2.3,3
+T00050,Java,4.6,2
+T00051,Node.js,3.9,2
+T00051,Project Management,4.2,1
+T00052,Angular,2.9,3
+T00052,Scikit-learn,5.0,3
+T00053,Microservices,2.1,1
+T00053,Figma,2.4,2
+T00053,Cypress,4.8,1
+T00054,Kafka,4.3,1
+T00054,GoLang,2.3,0
+T00054,Vue.js,2.1,2
+T00054,Agile,3.0,2
+T00055,Pandas,2.4,0
+T00055,Kubernetes,4.0,2
+T00055,Java,2.4,1
+T00056,UI/UX Design,4.9,0
+T00056,Azure,2.7,3
+T00056,GCP,3.3,0
+T00056,Figma,4.8,1
+T00057,JavaScript,3.8,2
+T00057,Git,2.5,3
+T00057,Power BI,4.4,3
+T00057,Selenium,4.1,2
+T00058,GoLang,3.1,3
+T00059,TypeScript,2.2,3
+T00059,Selenium,4.1,1
+T00059,Microservices,2.7,3
+T00059,JavaScript,3.6,2
+T00060,Spring Boot,2.7,1
+T00060,Jira,2.8,2
+T00060,Git,3.7,0
+T00061,Docker,4.1,0
+T00062,React,2.1,1
+T00062,Pandas,3.0,3
+T00062,Jira,4.9,3
+T00063,Microservices,2.8,3
+T00063,PyTorch,2.3,1
+T00064,Angular,3.4,0
+T00064,GoLang,4.2,2
+T00064,Cypress,3.2,0
+T00065,PostgreSQL,4.8,1
+T00065,TypeScript,2.4,0
+T00065,SQL,2.7,2
+T00065,UI/UX Design,3.6,3
+T00066,React,3.3,3
+T00067,Django,3.4,0
+T00067,UI/UX Design,4.5,1
+T00067,PostgreSQL,4.6,3
+T00067,TypeScript,2.2,3
+T00068,AWS,3.1,1
+T00068,Airflow,2.3,2
+T00069,Agile,4.0,1
+T00069,Rust,3.9,3
+T00070,Spring Boot,3.7,3
+T00070,Git,3.7,1
+T00070,System Design,4.8,3
+T00070,Docker,3.2,1
+T00071,Power BI,2.0,0
+T00071,Airflow,3.7,3
+T00071,JavaScript,2.3,3
+T00072,Git,4.3,2
+T00072,SQL,3.1,3
+T00072,Selenium,2.3,2
+T00073,Scikit-learn,3.2,0
+T00074,MongoDB,2.3,3
+T00074,Docker,3.3,1
+T00074,Selenium,3.7,2
+T00074,Power BI,2.2,2
+T00075,Django,3.0,1
+T00075,Angular,2.0,0
+T00075,Python,2.0,0
+T00076,Spring Boot,3.8,3
+T00077,Microservices,2.2,0
+T00077,PyTorch,2.1,1
+T00078,Angular,4.4,0
+T00078,System Design,4.0,3
+T00078,GCP,2.7,3
+T00078,Node.js,4.4,0
+T00079,Microservices,4.0,0
+T00079,System Design,4.9,1
+T00079,Rust,3.4,3
+T00080,MongoDB,3.5,0
+T00080,Spring Boot,4.3,0
+T00080,Scikit-learn,2.7,2
+T00081,Microservices,4.4,0
+T00081,Kubernetes,3.4,3
+T00082,Docker,2.9,3
+T00083,JavaScript,2.2,2
+T00083,Azure,2.4,1
+T00083,MongoDB,4.6,0
+T00084,PostgreSQL,2.5,2
+T00084,Angular,4.1,3
+T00084,Node.js,4.7,0
+T00084,Java,2.2,3
+T00085,Git,4.9,0
+T00085,TensorFlow,3.6,3
+T00085,SQL,2.1,1
+T00086,Neo4j,4.8,1
+T00086,Rust,2.5,0
+T00087,TensorFlow,2.6,2
+T00087,SQL,3.9,0
+T00087,React,4.5,0
+T00088,TypeScript,3.7,2
+T00088,Airflow,3.5,2
+T00088,Agile,4.4,0
+T00089,Scikit-learn,2.9,1
+T00089,PyTorch,3.0,1
+T00089,Azure,2.2,1
+T00090,System Design,4.7,2
+T00090,TypeScript,2.5,2
+T00090,AWS,3.5,3
+T00091,Scikit-learn,3.6,0
+T00091,MongoDB,3.6,0
+T00091,Kafka,3.6,1
+T00091,Azure,2.8,3
+T00092,Selenium,4.3,3
+T00092,Airflow,4.4,0
+T00093,Docker,4.1,1
+T00093,TypeScript,3.8,0
+T00093,Spring Boot,3.6,2
+T00093,TensorFlow,3.0,1
+T00094,AWS,2.5,3
+T00094,SQL,2.1,3
+T00094,Git,3.3,2
+T00095,Node.js,4.2,3
+T00096,TensorFlow,2.8,3
+T00096,AWS,2.1,2
+T00096,Docker,2.9,2
+T00097,Vue.js,4.8,0
+T00097,Project Management,3.0,3
+T00098,React,4.6,2
+T00098,GCP,3.7,2
+T00099,Python,3.4,3
+T00099,Microservices,2.7,3
+T00099,Spring Boot,4.3,0
+T00100,PostgreSQL,2.7,1
+T00100,Cypress,4.3,3
+T00100,React,3.6,0
+T00100,Vue.js,3.9,1
+T00101,TensorFlow,4.5,2
+T00101,Tableau,2.4,3
+T00102,Spring Boot,3.7,3
+T00102,System Design,3.6,3
+T00103,Kubernetes,4.8,1
+T00103,Rust,2.4,0
+T00103,React,3.0,3
+T00103,Jira,3.3,0
+T00104,Kafka,2.7,2
+T00104,Tableau,4.1,3
+T00104,SQL,4.8,2
+T00105,Cypress,2.1,0
+T00105,PostgreSQL,4.5,3
+T00105,Project Management,3.9,3
+T00105,UI/UX Design,3.3,1
+T00106,AWS,4.2,2
+T00106,Docker,3.8,3
+T00106,TensorFlow,2.4,3
+T00106,React,3.1,2
+T00107,Kubernetes,2.5,3
+T00107,React,3.1,3
+T00107,Git,2.6,2
+T00108,Spring Boot,3.4,1
+T00108,Django,3.0,2
+T00108,Python,3.1,0
+T00109,Pandas,3.7,3
+T00109,AWS,3.1,0
+T00109,Django,2.9,3
+T00110,Agile,4.9,3
+T00111,Power BI,3.3,2
+T00111,Java,2.9,3
+T00111,Python,2.2,1
+T00112,Kubernetes,3.8,3
+T00112,Node.js,3.3,2
+T00112,Pandas,4.8,2
+T00112,PyTorch,2.3,3
+T00113,Spring Boot,4.3,2
+T00114,Angular,2.4,2
+T00114,SQL,4.8,3
+T00114,UI/UX Design,4.8,3
+T00114,AWS,4.3,2
+T00115,Docker,2.7,2
+T00115,Scikit-learn,3.2,0
+T00116,AWS,3.0,1
+T00117,SQL,4.4,2
+T00117,Python,4.9,2
+T00117,Selenium,2.6,2
+T00117,Angular,4.9,0
+T00118,PyTorch,2.6,0
+T00118,PostgreSQL,2.0,2
+T00118,TensorFlow,2.3,0
+T00119,UI/UX Design,3.3,3
+T00119,Pandas,3.2,2
+T00119,Airflow,3.0,0
+T00119,Power BI,3.8,0
+T00120,Django,3.1,0
+T00121,Neo4j,3.4,1
+T00121,Kafka,2.5,3
+T00122,Node.js,3.9,2
+T00123,TensorFlow,4.0,2
+T00123,Scikit-learn,4.2,1
+T00124,React,4.7,3
+T00125,AWS,4.6,3
+T00126,Tableau,2.4,0
+T00127,Python,3.8,3
+T00128,Selenium,3.3,2
+T00128,JavaScript,4.8,2
+T00129,PyTorch,2.9,2
+T00130,System Design,3.7,0
+T00130,Power BI,4.5,3
+T00130,Node.js,2.7,3
+T00131,TypeScript,4.8,2
+T00132,Git,4.5,2
+T00132,System Design,3.7,3
+T00132,Node.js,3.1,1
+T00132,Selenium,2.2,0
+T00133,Spring Boot,4.6,3
+T00134,Rust,3.2,3
+T00134,Docker,4.1,0
+T00134,TypeScript,4.3,1
+T00135,Rust,3.1,0
+T00135,GCP,2.4,3
+T00135,Power BI,2.3,1
+T00135,Django,3.0,1
+T00136,Spring Boot,4.6,0
+T00136,Kafka,2.7,2
+T00136,React,2.5,0
+T00137,Jira,4.7,1
+T00137,GoLang,2.9,3
+T00138,Rust,3.0,3
+T00138,Jira,2.3,2
+T00139,AWS,2.5,1
+T00139,Kafka,3.1,2
+T00139,Scrum,4.6,3
+T00139,Scikit-learn,2.9,1
+T00140,Rust,2.3,1
+T00140,Tableau,3.7,1
+T00140,System Design,2.5,3
+T00140,MongoDB,3.0,3
+T00141,Azure,3.4,1
+T00141,Kubernetes,2.9,3
+T00141,Angular,3.3,1
+T00142,Selenium,2.5,1
+T00142,Project Management,3.9,2
+T00142,Figma,3.0,0
+T00142,AWS,3.4,3
+T00143,Python,4.8,2
+T00143,GoLang,3.8,2
+T00143,Project Management,3.9,2
+T00144,TypeScript,3.2,1
+T00144,Power BI,4.9,2
+T00144,Project Management,4.6,1
+T00144,Jira,3.8,2
+T00145,Docker,3.7,0
+T00145,Git,2.1,0
+T00146,Angular,3.8,2
+T00147,Java,2.7,1
+T00147,Django,4.5,3
+T00147,Scikit-learn,2.2,3
+T00148,TensorFlow,2.9,3
+T00149,Rust,2.7,1
+T00150,Microservices,2.9,2
+T00151,Java,3.8,3
+T00152,Scrum,4.1,0
+T00153,Airflow,4.3,3
+T00154,TypeScript,4.3,2
+T00155,Pandas,4.9,1
+T00156,Project Management,3.6,2
+T00156,Vue.js,2.6,0
+T00157,TypeScript,4.7,3
+T00158,Django,4.5,3
+T00158,SQL,2.7,1
+T00159,Rust,4.3,2
+T00159,Pandas,4.2,3
+T00159,PyTorch,3.0,1
+T00160,System Design,2.1,3
+T00161,Spring Boot,3.0,0
+T00161,AWS,2.9,2
+T00161,Selenium,2.8,0
+T00161,Neo4j,4.3,1
+T00162,Java,4.1,0
+T00162,Node.js,2.5,1
+T00162,GoLang,3.0,3
+T00163,Kubernetes,2.5,0
+T00163,Python,3.1,3
+T00163,Power BI,4.1,0
+T00164,Java,4.2,0
+T00164,UI/UX Design,3.1,0
+T00164,GoLang,3.8,3
+T00165,PostgreSQL,3.5,1
+T00165,Django,2.4,2
+T00166,Spring Boot,4.3,1
+T00166,Node.js,4.0,3
+T00166,Scrum,3.1,0
+T00166,Jira,4.7,0
+T00167,Docker,2.8,1
+T00168,GCP,4.8,3
+T00168,Figma,3.0,3
+T00168,Git,4.0,0
+T00168,Django,3.4,2
+T00169,Selenium,3.9,1
+T00169,System Design,2.6,1
+T00170,Tableau,4.8,2
+T00170,Docker,4.5,1
+T00170,Power BI,4.8,3
+T00170,GCP,4.3,2
+T00171,TensorFlow,3.3,0
+T00171,PostgreSQL,4.8,1
+T00171,Java,4.7,0
+T00171,Figma,3.0,0
+T00172,Angular,2.3,3
+T00172,Project Management,2.9,2
+T00173,TensorFlow,2.3,0
+T00173,System Design,3.3,3
+T00173,Docker,3.8,1
+T00173,Power BI,3.0,3
+T00174,Vue.js,3.2,2
+T00174,Power BI,2.0,3
+T00175,Git,3.3,2
+T00175,Python,2.3,1
+T00175,Angular,3.6,3
+T00176,UI/UX Design,3.6,3
+T00176,Java,4.0,2
+T00177,Project Management,4.8,1
+T00177,Python,4.4,1
+T00177,System Design,3.7,2
+T00177,Java,2.9,1
+T00178,TypeScript,3.9,0
+T00178,MongoDB,4.6,1
+T00178,PyTorch,4.1,1
+T00178,React,4.2,1
+T00179,Scrum,3.1,0
+T00179,PyTorch,4.0,2
+T00180,Scrum,4.5,1
+T00180,Python,4.7,1
+T00180,Microservices,4.2,3
+T00181,SQL,2.1,2
+T00181,Git,2.8,2
+T00182,Project Management,3.8,1
+T00182,Spring Boot,5.0,2
+T00183,PyTorch,3.4,2
+T00183,React,3.5,3
+T00183,Node.js,3.6,1
+T00183,Azure,3.0,1
+T00184,Rust,3.2,2
+T00184,Vue.js,4.8,2

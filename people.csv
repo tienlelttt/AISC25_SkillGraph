@@ -1,81 +1,81 @@
-﻿personId,personName,position,competencyLevels,experienceYears,costPerHour,department,available
-E0001,Đặng Gia Bảo,DevOps Engineer,Intern,0,8,Data Science,
-E0002,Nguyễn Đức Huy,Data Scientist,Principal,8,79,Management,
-E0003,Đỗ Đức Thắng,DevOps Engineer,Senior,7,42,Management,
-E0004,Trần Quang Vinh,QA Engineer,Expert,8,86,Backend Team,
-E0005,Phạm Kim Ngân,Software Engineer,Expert,11,78,Backend Team,
-E0006,Nguyễn Thị Lan,Software Engineer,Senior,6,45,Backend Team,
-E0007,Phạm Hoàng Nam,Data Scientist,Middle,4,27,Frontend Team,
-E0008,Nguyễn Duy Phong,Project Manager,Expert,10,88,Backend Team,
-E0009,Nguyễn Minh Tuấn,Project Manager,Middle,4,29,Management,
-E0010,Nguyễn Minh Anh,QA Engineer,Principal,8,82,Data Science,
-E0011,Trần Minh Thư,Project Manager,Expert,12,86,Platform Engineering,
-E0012,Phạm Thanh Phong,DevOps Engineer,Intern,0,5,Frontend Team,
-E0013,Lê Quốc Huy,QA Engineer,Junior,2,20,Data Science,
-E0014,Nguyễn Thanh Hòa,UI/UX Designer,Principal,10,90,Frontend Team,
-E0015,Đỗ Minh Quân,DevOps Engineer,Expert,9,65,Management,
-E0016,Trần Quốc Khánh,Project Manager,Senior,7,49,Backend Team,
-E0017,Nguyễn Hữu Nhân,UI/UX Designer,Junior,2,23,QA,
-E0018,Nguyễn Hữu Tài,QA Engineer,Intern,0,7,QA,
-E0019,Vũ Hoàng Minh,Data Scientist,Expert,8,96,Management,
-E0020,Nguyễn Trọng Nghĩa,Project Manager,Expert,8,76,Platform Engineering,
-E0021,Đặng Đức An,Software Engineer,Senior,7,62,Data Science,
-E0022,Lê Văn Đức,Software Engineer,Intern,0,15,Backend Team,
-E0023,Nguyễn Anh Tuấn,DevOps Engineer,Junior,2,22,Backend Team,
-E0024,Lý Gia Khánh,DevOps Engineer,Intern,0,13,Frontend Team,
-E0025,Phạm Thanh Long,Data Scientist,Middle,3,33,Platform Engineering,
-E0026,Trần Thị Hồng,DevOps Engineer,Middle,4,33,Platform Engineering,
-E0027,Phan Tấn Lộc,UI/UX Designer,Expert,12,82,Platform Engineering,
-E0028,Đỗ Minh Châu,QA Engineer,Expert,9,98,Backend Team,
-E0029,Đặng Thu Hà,UI/UX Designer,Junior,1,24,Platform Engineering,
-E0030,Trần Hữu Lộc,DevOps Engineer,Principal,8,65,Management,
-E0031,Nguyễn Thảo Nhi,QA Engineer,Expert,9,70,QA,
-E0032,Nguyễn Thành Nam,QA Engineer,Fresher,0,8,Management,
-E0033,Lê Đức Phát,DevOps Engineer,Middle,4,38,Backend Team,
-E0034,Nguyễn Văn Quang,Data Scientist,Senior,6,55,Data Science,
-E0035,Trần Ngọc Ánh,DevOps Engineer,Expert,10,89,Platform Engineering,
-E0036,Lê Thảo Nguyên,QA Engineer,Junior,1,18,QA,
-E0037,Nguyễn Duy Khang,Project Manager,Middle,3,39,QA,
-E0038,Nguyễn Thanh Vy,Data Scientist,Junior,2,20,Platform Engineering,
-E0039,Đặng Hữu Phúc,Data Scientist,Junior,2,15,QA,
-E0040,Lê Hoàng Phúc,QA Engineer,Expert,11,85,Frontend Team,
-E0041,Bùi Ngọc Sơn,Data Scientist,Expert,12,81,Management,
-E0042,Trần Quốc Bảo,Data Scientist,Middle,3,31,Frontend Team,
-E0043,Trần Văn Lâm,QA Engineer,Principal,8,74,Backend Team,
-E0044,Bùi Văn Tùng,Data Scientist,Expert,12,66,QA,
-E0045,Lê Hữu Phước,Project Manager,Senior,7,58,Platform Engineering,
-E0046,Phạm Quốc Cường,QA Engineer,Expert,9,74,Management,
-E0047,Bùi Hữu Dũng,QA Engineer,Principal,11,74,Management,
-E0048,Lê Ngọc Diệp,Project Manager,Senior,6,49,Platform Engineering,
-E0049,Lê Hồng Nhung,DevOps Engineer,Principal,11,83,Backend Team,
-E0050,Nguyễn Khánh Chi,Project Manager,Senior,6,64,Data Science,
-E0051,Trần Gia Hưng,DevOps Engineer,Expert,10,77,QA,
-E0052,Nguyễn Anh Dũng,Data Scientist,Intern,0,10,Platform Engineering,
-E0053,Nguyễn Hoàng Tâm,UI/UX Designer,Junior,1,20,Backend Team,
-E0054,Trần Hoàng Khang,UI/UX Designer,Middle,4,40,Frontend Team,
-E0055,Phạm Thu Trang,QA Engineer,Principal,9,81,Backend Team,
-E0056,Lê Quang Duy,Software Engineer,Senior,6,48,Frontend Team,
-E0057,Trần Minh Nhật,Software Engineer,Expert,10,91,Management,
-E0058,Phan Minh Khang,QA Engineer,Senior,6,49,Frontend Team,
-E0059,Nguyễn Tấn Tài,Software Engineer,Expert,10,97,Frontend Team,
-E0060,Đỗ Tuấn Kiệt,UI/UX Designer,Junior,2,16,Backend Team,
-E0061,Trần Anh Tuấn,Software Engineer,Senior,5,58,Platform Engineering,
-E0062,Lê Nhật Minh,DevOps Engineer,Junior,1,20,Management,
-E0063,Phạm Ngọc Mai,Project Manager,Principal,10,98,QA,
-E0064,Nguyễn Ngọc Phú,Data Scientist,Expert,9,89,Data Science,
-E0065,Nguyễn Thành Trung,UI/UX Designer,Principal,8,72,Frontend Team,
-E0066,Nguyễn Văn Minh,QA Engineer,Junior,1,21,Frontend Team,
-E0067,Trần Minh Khoa,Project Manager,Senior,5,63,QA,
-E0068,Phạm Trung Hiếu,Project Manager,Middle,4,26,Frontend Team,
-E0069,Phạm Anh Kiệt,QA Engineer,Senior,6,40,Data Science,
-E0070,Bùi Thanh Hà,Software Engineer,Junior,2,15,Frontend Team,
-E0071,Lê Hữu Nghĩa,QA Engineer,Principal,11,76,Management,
-E0072,Trần Bảo Ngọc,Project Manager,Principal,8,70,Frontend Team,
-E0073,Lê Minh Đức,Project Manager,Senior,5,53,Data Science,
-E0074,Nguyễn Hoàng Anh,DevOps Engineer,Senior,6,59,Data Science,
-E0075,Nguyễn Quang Huy,Project Manager,Junior,2,17,Frontend Team,
-E0076,Lê Mỹ Linh,Data Scientist,Senior,6,49,Platform Engineering,
-E0077,Nguyễn Hoàng Long,UI/UX Designer,Expert,11,98,Platform Engineering,
-E0078,Nguyễn Hoài An,Project Manager,Middle,3,31,Platform Engineering,
-E0079,Nguyễn Hải Nam,QA Engineer,Principal,12,82,Backend Team,
-E0080,Võ Minh Trí,Data Scientist,Senior,5,65,Frontend Team,
+﻿personId,personName,gmail,position,competencyLevels,experienceYears,costPerHour,department,available,capacity
+E0001,Nguyễn Minh Anh,anhn22@skillgraph.vn,QA Engineer,Middle,4,40,Frontend Team,,40.0
+E0002,Đỗ Tuấn Kiệt,kietd63@skillgraph.vn,DevOps Engineer,Junior,1,24,Data Science,,40.0
+E0003,Lê Hữu Nghĩa,nghial83@skillgraph.vn,QA Engineer,Principal,8,109,QA,,40.0
+E0004,Nguyễn Hoàng Anh,anhn20@skillgraph.vn,DevOps Engineer,Principal,12,102,Platform Engineering,,40.0
+E0005,Bùi Ngọc Sơn,sonb99@skillgraph.vn,UI/UX Designer,Senior,6,65,Management,,40.0
+E0006,Lê Hữu Phước,phuocl5@skillgraph.vn,Data Scientist,Junior,2,18,Platform Engineering,,40.0
+E0007,Nguyễn Anh Dũng,dungn89@skillgraph.vn,QA Engineer,Middle,4,33,Management,,40.0
+E0008,Nguyễn Duy Khang,khangn39@skillgraph.vn,QA Engineer,Expert,11,93,Platform Engineering,,40.0
+E0009,Nguyễn Hoàng Long,longn65@skillgraph.vn,Project Manager,Senior,6,60,Frontend Team,,40.0
+E0010,Bùi Hữu Dũng,dungb68@skillgraph.vn,Software Engineer,Expert,9,79,Management,,40.0
+E0011,Đặng Hữu Phúc,phucd78@skillgraph.vn,QA Engineer,Senior,7,51,Frontend Team,,40.0
+E0012,Nguyễn Trọng Nghĩa,nghian90@skillgraph.vn,UI/UX Designer,Senior,5,66,QA,,40.0
+E0013,Nguyễn Hải Nam,namn82@skillgraph.vn,DevOps Engineer,Junior,2,21,QA,,40.0
+E0014,Bùi Thanh Hà,hab48@skillgraph.vn,Software Engineer,Junior,1,28,Frontend Team,,40.0
+E0015,Lê Ngọc Diệp,diepl16@skillgraph.vn,Software Engineer,Fresher,0,12,Platform Engineering,,40.0
+E0016,Nguyễn Văn Quang,quangn35@skillgraph.vn,Software Engineer,Junior,1,25,QA,,40.0
+E0017,Nguyễn Anh Tuấn,tuann79@skillgraph.vn,DevOps Engineer,Senior,5,62,QA,,40.0
+E0018,Trần Thị Hồng,hongt1@skillgraph.vn,DevOps Engineer,Expert,11,83,QA,,40.0
+E0019,Lê Hồng Nhung,nhungl24@skillgraph.vn,Data Scientist,Principal,9,100,Management,,40.0
+E0020,Trần Bảo Ngọc,ngoct15@skillgraph.vn,Data Scientist,Expert,8,102,Platform Engineering,,40.0
+E0021,Đỗ Minh Quân,quand24@skillgraph.vn,DevOps Engineer,Expert,12,93,Backend Team,,40.0
+E0022,Trần Quang Vinh,vinht86@skillgraph.vn,DevOps Engineer,Senior,5,54,Frontend Team,,40.0
+E0023,Trần Minh Thư,thut8@skillgraph.vn,UI/UX Designer,Principal,9,82,Platform Engineering,,40.0
+E0024,Trần Quốc Khánh,khanht46@skillgraph.vn,Data Scientist,Middle,4,39,Management,,40.0
+E0025,Phạm Thanh Long,longp96@skillgraph.vn,Data Scientist,Principal,8,101,Platform Engineering,,40.0
+E0026,Nguyễn Đức Huy,huyn5@skillgraph.vn,Software Engineer,Junior,1,19,QA,,40.0
+E0027,Đặng Đức An,and26@skillgraph.vn,UI/UX Designer,Junior,1,29,Platform Engineering,,40.0
+E0028,Phạm Anh Kiệt,kietp28@skillgraph.vn,DevOps Engineer,Senior,6,67,QA,,40.0
+E0029,Nguyễn Thành Nam,namn90@skillgraph.vn,Software Engineer,Senior,7,69,Backend Team,,40.0
+E0030,Lê Đức Phát,phatl48@skillgraph.vn,Software Engineer,Senior,5,59,Management,,40.0
+E0031,Nguyễn Thanh Vy,vyn40@skillgraph.vn,Software Engineer,Junior,1,24,Frontend Team,,40.0
+E0032,Trần Hoàng Khang,khangt66@skillgraph.vn,QA Engineer,Senior,6,65,Management,,40.0
+E0033,Nguyễn Văn Minh,minhn91@skillgraph.vn,QA Engineer,Senior,5,61,Data Science,,40.0
+E0034,Lê Quang Duy,duyl97@skillgraph.vn,Project Manager,Intern,0,9,Data Science,,40.0
+E0035,Lê Minh Đức,ducl66@skillgraph.vn,Project Manager,Intern,0,14,Management,,40.0
+E0036,Trần Minh Nhật,nhatt40@skillgraph.vn,Project Manager,Principal,8,107,Backend Team,,40.0
+E0037,Phạm Quốc Cường,cuongp45@skillgraph.vn,Data Scientist,Expert,9,87,Data Science,,40.0
+E0038,Lê Mỹ Linh,linhl68@skillgraph.vn,UI/UX Designer,Principal,12,77,Backend Team,,40.0
+E0039,Trần Anh Tuấn,tuant27@skillgraph.vn,DevOps Engineer,Middle,3,44,Platform Engineering,,40.0
+E0040,Phan Tấn Lộc,locp41@skillgraph.vn,Project Manager,Junior,1,28,QA,,40.0
+E0041,Đặng Thu Hà,had2@skillgraph.vn,Data Scientist,Expert,9,96,Frontend Team,,40.0
+E0042,Phạm Kim Ngân,nganp41@skillgraph.vn,QA Engineer,Intern,0,12,Management,,40.0
+E0043,Nguyễn Hữu Nhân,nhann47@skillgraph.vn,DevOps Engineer,Senior,5,70,Frontend Team,,40.0
+E0044,Nguyễn Thành Trung,trungn88@skillgraph.vn,Software Engineer,Junior,2,30,Management,,40.0
+E0045,Đặng Gia Bảo,baod28@skillgraph.vn,Project Manager,Fresher,0,10,Frontend Team,,40.0
+E0046,Trần Minh Khoa,khoat48@skillgraph.vn,Project Manager,Principal,11,94,QA,,40.0
+E0047,Nguyễn Minh Tuấn,tuann67@skillgraph.vn,Project Manager,Junior,2,24,Data Science,,40.0
+E0048,Đỗ Minh Châu,chaud34@skillgraph.vn,Data Scientist,Expert,8,84,Platform Engineering,,40.0
+E0049,Bùi Văn Tùng,tungb36@skillgraph.vn,Project Manager,Principal,12,87,QA,,40.0
+E0050,Trần Gia Hưng,hungt21@skillgraph.vn,UI/UX Designer,Junior,2,30,Frontend Team,,40.0
+E0051,Nguyễn Hữu Tài,tain2@skillgraph.vn,UI/UX Designer,Expert,8,109,QA,,40.0
+E0052,Nguyễn Hoàng Tâm,tamn38@skillgraph.vn,DevOps Engineer,Principal,9,99,QA,,40.0
+E0053,Nguyễn Thanh Hòa,hoan5@skillgraph.vn,QA Engineer,Senior,5,51,Frontend Team,,40.0
+E0054,Nguyễn Hoài An,ann45@skillgraph.vn,Data Scientist,Senior,7,50,Frontend Team,,40.0
+E0055,Nguyễn Thị Lan,lann80@skillgraph.vn,QA Engineer,Expert,12,102,Platform Engineering,,40.0
+E0056,Lê Văn Đức,ducl1@skillgraph.vn,Software Engineer,Middle,3,38,Management,,40.0
+E0057,Lê Quốc Huy,huyl73@skillgraph.vn,Project Manager,Senior,5,68,Management,,40.0
+E0058,Nguyễn Ngọc Phú,phun86@skillgraph.vn,DevOps Engineer,Intern,0,13,Management,,40.0
+E0059,Nguyễn Khánh Chi,chin55@skillgraph.vn,Data Scientist,Junior,2,28,Management,,40.0
+E0060,Lê Nhật Minh,minhl35@skillgraph.vn,Software Engineer,Junior,1,23,Platform Engineering,,40.0
+E0061,Phạm Thanh Phong,phongp59@skillgraph.vn,QA Engineer,Senior,5,50,Platform Engineering,,40.0
+E0062,Lê Hoàng Phúc,phucl56@skillgraph.vn,Data Scientist,Senior,6,67,Backend Team,,40.0
+E0063,Trần Ngọc Ánh,anht75@skillgraph.vn,DevOps Engineer,Principal,8,81,Frontend Team,,40.0
+E0064,Nguyễn Thảo Nhi,nhin53@skillgraph.vn,UI/UX Designer,Senior,5,49,Platform Engineering,,40.0
+E0065,Trần Hữu Lộc,loct81@skillgraph.vn,Software Engineer,Principal,10,96,QA,,40.0
+E0066,Vũ Hoàng Minh,minhv69@skillgraph.vn,QA Engineer,Senior,6,68,Management,,40.0
+E0067,Phạm Ngọc Mai,maip19@skillgraph.vn,DevOps Engineer,Senior,6,53,Frontend Team,,40.0
+E0068,Trần Quốc Bảo,baot22@skillgraph.vn,Data Scientist,Senior,6,68,Frontend Team,,40.0
+E0069,Trần Văn Lâm,lamt53@skillgraph.vn,Project Manager,Expert,9,83,Platform Engineering,,40.0
+E0070,Nguyễn Quang Huy,huyn16@skillgraph.vn,Project Manager,Principal,9,76,Management,,40.0
+E0071,Đỗ Đức Thắng,thangd13@skillgraph.vn,DevOps Engineer,Middle,4,40,Platform Engineering,,40.0
+E0072,Lý Gia Khánh,khanhl87@skillgraph.vn,Software Engineer,Senior,7,57,QA,,40.0
+E0073,Võ Minh Trí,triv27@skillgraph.vn,Data Scientist,Principal,10,104,Platform Engineering,,40.0
+E0074,Phạm Trung Hiếu,hieup64@skillgraph.vn,DevOps Engineer,Principal,10,84,Management,,40.0
+E0075,Phan Minh Khang,khangp44@skillgraph.vn,Project Manager,Senior,5,67,Platform Engineering,,40.0
+E0076,Lê Thảo Nguyên,nguyenl26@skillgraph.vn,DevOps Engineer,Fresher,0,8,Frontend Team,,40.0
+E0077,Phạm Thu Trang,trangp25@skillgraph.vn,Software Engineer,Junior,1,21,Management,,40.0
+E0078,Nguyễn Duy Phong,phongn64@skillgraph.vn,DevOps Engineer,Senior,7,49,Backend Team,,40.0
+E0079,Nguyễn Tấn Tài,tain63@skillgraph.vn,Data Scientist,Junior,1,19,Management,,40.0
+E0080,Phạm Hoàng Nam,namp82@skillgraph.vn,DevOps Engineer,Principal,8,100,Management,,40.0
