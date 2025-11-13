@@ -1,0 +1,116 @@
+[
+    {
+      "projectId": "P009",
+      "projectName": "Horizontal Cohesive Collaboration (P009)",
+      "recommended_teams": [
+        {
+          "rank": 1,
+          "team_name": "Team 1 (Optimal Match)",
+          "assignments": [
+            {
+              "personId": "E0034",
+              "taskId": "T00002"
+            },
+            {
+              "personId": "E0057",
+              "taskId": "T00105"
+            },
+            {
+              "personId": "E0076",
+              "taskId": "T00039"
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "team_name": "Team 2 (Balanced)",
+          "assignments": [
+            {
+              "personId": "E0056",
+              "taskId": "T00002"
+            },
+            {
+              "personId": "E0030",
+              "taskId": "T00105"
+            },
+            {
+              "personId": "E0072",
+              "taskId": "T00039"
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "team_name": "Team 3 (Skill Focus)",
+          "assignments": [
+            {
+              "personId": "E0007",
+              "taskId": "T00002"
+            },
+            {
+              "personId": "E0017",
+              "taskId": "T00105"
+            },
+            {
+              "personId": "E0008",
+              "taskId": "T00039"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "projectId": "P013",
+      "projectName": "Horizontal Leadingedge Hardware (P013)",
+      "recommended_teams": [
+        {
+          "rank": 1,
+          "team_name": "Team 1 (Best Match)",
+          "assignments": [
+            {
+              "personId": "E0078",
+              "taskId": "T00104"
+            },
+            {
+              "personId": "E0056",
+              "taskId": "T00128"
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "team_name": "Team 2 (Cost Focus)",
+          "assignments": [
+            {
+              "personId": "E0034",
+              "taskId": "T00104"
+            },
+            {
+              "personId": "E0072",
+              "taskId": "T00128"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "projectId": "P006",
+      "projectName": "Monitored Tertiary Architecture (P006)",
+      "recommended_teams": [
+        {
+          "rank": 1,
+          "team_name": "Team 1 (Single Team)",
+          "assignments": [
+            {
+              "personId": "E0007",
+              "taskId": "T00167"
+            },
+            {
+              "personId": "E0030",
+              "taskId": "T00034"
+            }
+          ]
+        }
+      ]
+    }
+  ]

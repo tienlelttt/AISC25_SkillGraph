@@ -1,0 +1,282 @@
+{
+    "Agile": {
+      "1": "AGILE 101: Introduction to Agile (LMS)",
+      "2": "AGILE 201: Agile Frameworks (Scrum/Kanban) (LMS)",
+      "3": "AGILE 301: User Stories & Sprints (LMS)",
+      "4": "AGILE 401: Agile Metrics & Reporting (LMS)",
+      "5": "AGILE 501: Agile Coaching (LMS)"
+    },
+    "Airflow": {
+      "1": "Introduction to Airflow (Datacamp)",
+      "2": "Building Data Pipelines with Airflow (Datacamp)",
+      "3": "Advanced Airflow: DAGs & Operators (Datacamp)",
+      "4": "Managing Airflow in Production (Datacamp)",
+      "5": "Airflow Best Practices (Datacamp)"
+    },
+    "Angular": {
+      "1": "Angular - The Complete Guide (Udemy)",
+      "2": "Intermediate Angular: Services & Routing (Udemy)",
+      "3": "Advanced Angular: State Management (NgRx) (Udemy)",
+      "4_": "Angular Performance Optimization (Udemy)",
+      "5": "Angular Security & Best Practices (Udemy)"
+    },
+    "Aws": {
+      "1": "AWS Cloud Practitioner Essentials (Pluralsight)",
+      "2": "AWS Solutions Architect Associate (Pluralsight)",
+      "3": "AWS Developer Associate (Pluralsight)",
+      "4": "AWS SysOps Administrator (Pluralsight)",
+      "5": "AWS Certified DevOps Engineer Professional (Pluralsight)"
+    },
+    "Azure": {
+      "1": "Azure Fundamentals (AZ-900) (Pluralsight)",
+      "2": "Azure Administrator (AZ-104) (Pluralsight)",
+      "3": "Azure Developer Associate (AZ-204) (Pluralsight)",
+      "4": "Azure Solutions Architect (AZ-305) (Pluralsight)",
+      "5": "Azure DevOps Engineer (AZ-400) (Pluralsight)"
+    },
+    "Cypress": {
+      "1": "Cypress: Web Automation Testing (Udemy)",
+      "2": "Intermediate Cypress Testing (Udemy)",
+      "3": "Advanced Cypress: CI/CD Integration (Udemy)",
+      "4": "Cypress Component Testing (Udemy)",
+      "5": "Mastering Cypress Frameworks (Udemy)"
+    },
+    "Django": {
+      "1": "Django for Beginners (Udemy)",
+      "2": "Intermediate Django (Udemy)",
+      "3": "Django REST Framework (Udemy)",
+      "4": "Advanced Django: Performance (Udemy)",
+      "5": "Full-stack Django Projects (Udemy)"
+    },
+    "Docker": {
+      "1": "Docker: The Big Picture (Pluralsight)",
+      "2": "Docker Essentials & Swarm (Pluralsight)",
+      "3": "Docker Compose in Depth (Pluralsight)",
+      "4": "Docker Networking (Pluralsight)",
+      "5": "Advanced Docker (Pluralsight)"
+    },
+    "Figma": {
+      "1": "Figma for UI/UX: Foundation (Coursera)",
+      "2": "Intermediate Figma: Components (Coursera)",
+      "3": "Advanced Prototyping in Figma (Coursera)",
+      "4": "Figma Design Systems (Coursera)",
+      "5": "Figma UI/UX Design Capstone (Coursera)"
+    },
+    "Gcp": {
+      "1": "Google Cloud Digital Leader (Pluralsight)",
+      "2": "Associate Cloud Engineer (Pluralsight)",
+      "3": "Professional Cloud Architect (Pluralsight)",
+      "4": "Data Engineering on GCP (Pluralsight)",
+      "5": "ML Engineering on GCP (Pluralsight)"
+    },
+    "Git": {
+      "1": "GIT 101: Git Fundamentals (LMS)",
+      "2": "GIT 201: Branching & Merging (LMS)",
+      "3": "GIT 301: Git Workflow for Teams (LMS)",
+      "4": "GIT 401: Rebasing & Cherry-Picking (LMS)",
+      "5": "GIT 501: Git Internals (LMS)"
+    },
+    "Golang": {
+      "1": "Go (Golang) Fundamentals (Pluralsight)",
+      "2": "Intermediate Go (Pluralsight)",
+      "3": "Concurrency in Go (Pluralsight)",
+      "4": "Building Microservices with Go (Pluralsight)",
+      "5": "Advanced Go: Performance (Pluralsight)"
+    },
+    "Java": {
+      "1": "JAVA 101: Java Fundamentals (LMS)",
+      "2": "JAVA 201: Object-Oriented Java (LMS)",
+      "3": "JAVA 301: Java Collections & Streams (LMS)",
+      "4": "JAVA 401: Concurrency (LMS)",
+      "5": "JAVA 501: JVM Internals (LMS)"
+    },
+    "Javascript": {
+      "1": "JavaScript Fundamentals (Pluralsight)",
+      "2": "Intermediate JavaScript (Pluralsight)",
+      "3": "Asynchronous JavaScript (Pluralsight)",
+      "4": "JavaScript: The Hard Parts (Pluralsight)",
+      "5": "JavaScript Performance (Pluralsight)"
+    },
+    "Jira": {
+      "1": "JIRA 101: Jira for Beginners (LMS)",
+      "2": "JIRA 201: Jira for Agile Teams (LMS)",
+      "3": "JIRA 301: Advanced JQL (LMS)",
+      "4": "JIRA 401: Jira Administration (LMS)",
+      "5": "JIRA 501: Jira Align (LMS)"
+    },
+    "Kafka": {
+      "1": "Apache Kafka Fundamentals (Udemy)",
+      "2": "Kafka Connect & Schema Registry (Udemy)",
+      "3": "Kafka Streams (Udemy)",
+      "4": "Kafka Performance Tuning (Udemy)",
+      "5": "Kafka Administration (Udemy)"
+    },
+    "Kubernetes": {
+      "1": "Kubernetes: The Big Picture (Pluralsight)",
+      "2": "Kubernetes for Developers (Pluralsight)",
+      "3": "Certified Kubernetes Administrator (CKA) (Pluralsight)",
+      "4": "Kubernetes Networking (Pluralsight)",
+      "5": "Advanced Kubernetes (Pluralsight)"
+    },
+    "Microservices": {
+      "1": "MICRO 101: Microservices Fundamentals (LMS)",
+      "2": "MICRO 201: API Design & Gateway (LMS)",
+      "3": "MICRO 301: Service Discovery (LMS)",
+      "4": "MICRO 401: Event-Driven Architecture (LMS)",
+      "5": "MICRO 501: Distributed Tracing (LMS)"
+    },
+    "Mongodb": {
+      "1": "MongoDB - The Complete Guide (Udemy)",
+      "2": "MongoDB Aggregation Framework (Udemy)",
+      "3": "MongoDB Data Modeling (Udemy)",
+      "4": "MongoDB Performance & Indexing (Udemy)",
+      "5": "MongoDB Administration (Udemy)"
+    },
+    "Neo4J": {
+      "1": "NEO4J 101: Graph DB Concepts (LMS)",
+      "2": "NEO4J 201: Cypher Query Language (LMS)",
+      "3": "NEO4J 301: Graph Data Modeling (LMS)",
+      "4": "NEO4J 401: Neo4j for Developers (LMS)",
+      "5": "NEO4J 501: Graph Algorithms (LMS)"
+    },
+    "Node.Js": {
+      "1": "Node.js: The Big Picture (Pluralsight)",
+      "2": "Node.js Fundamentals (Pluralsight)",
+      "3": "Building APIs with Node.js (Pluralsight)",
+      "4": "Advanced Node.js (Pluralsight)",
+      "5": "Node.js Performance (Pluralsight)"
+    },
+    "Pandas": {
+      "1": "Data Manipulation with Pandas (Datacamp)",
+      "2": "Data Cleaning with Pandas (Datacamp)",
+      "3": "Intermediate Pandas (Datacamp)",
+      "4": "Advanced Pandas: Time Series (Datacamp)",
+      "5": "Optimizing Pandas Performance (Datacamp)"
+    },
+    "Postgresql": {
+      "1": "PostgreSQL Foundation (Datacamp)",
+      "2": "Intermediate PostgreSQL (Datacamp)",
+      "3": "Advanced Database Design (Datacamp)",
+      "4": "PostgreSQL Performance Tuning (Datacamp)",
+      "5": "PostgreSQL Administration (Datacamp)"
+    },
+    "Power Bi": {
+      "1": "Power BI Fundamentals (Datacamp)",
+      "2": "Data Visualization in Power BI (Datacamp)",
+      "3": "Advanced DAX in Power BI (Datacamp)",
+      "4": "Data Modeling in Power BI (Datacamp)",
+      "5": "Power BI Administration (Datacamp)"
+    },
+    "Project Management": {
+      "1": "PM 101: Project Management Basics (LMS)",
+      "2": "PM 201: Agile & Scrum Framework (LMS)",
+      "3": "PM 301: Risk Management (LMS)",
+      "4": "PM 401: Budget & Stakeholder Mgt (LMS)",
+      "5": "PM 501: PMP Certification Prep (LMS)"
+    },
+    "Python": {
+      "1": "PY 101: Python Fundamentals (LMS)",
+      "2": "PY 201: Object-Oriented Python (LMS)",
+      "3": "PY 301: Advanced Python & APIs (LMS)",
+      "4": "PY 401: Python for Data Science (LMS)",
+      "5": "PY 501: Python Performance (LMS)"
+    },
+    "Pytorch": {
+      "1": "Introduction to PyTorch (Coursera)",
+      "2": "Deep Learning with PyTorch (Coursera)",
+      "3": "Advanced Computer Vision with PyTorch (Coursera)",
+      "4": "Natural Language Processing with PyTorch (Coursera)",
+      "5": "Generative AI with PyTorch (Coursera)"
+    },
+    "React": {
+      "1": "React - The Complete Guide (Udemy)",
+      "2": "Intermediate React & Redux (Udemy)",
+      "3": "Advanced React Hooks & Context (Udemy)",
+      "4": "React Performance Optimization (Udemy)",
+      "5": "React Native Development (Udemy)"
+    },
+    "Rust": {
+      "1": "Rust Fundamentals (Pluralsight)",
+      "2": "Intermediate Rust Programming (Pluralsight)",
+      "3": "Concurrency in Rust (Pluralsight)",
+      "4": "Advanced Rust: Systems Programming (Pluralsight)",
+      "5": "Rust for WebAssembly (Pluralsight)"
+    },
+    "Scikit-Learn": {
+      "1": "Intro to ML with Scikit-Learn (Datacamp)",
+      "2": "Supervised Learning with Scikit-Learn (Datacamp)",
+      "3": "Unsupervised Learning with Scikit-Learn (Datacamp)",
+      "4": "Feature Engineering with Scikit-Learn (Datacamp)",
+      "5": "Advanced Model Tuning (Datacamp)"
+    },
+    "Scrum": {
+      "1": "SCRUM 101: Agile Principles (LMS)",
+      "2": "SCRUM 201: The Scrum Master Role (LMS)",
+      "3": "SCRUM 301: The Product Owner Role (LMS)",
+      "4": "SCRUM 401: Sprint Planning & Review (LMS)",
+      "5": "SCRUM 501: Scaled Agile (SAFe) (LMS)"
+    },
+    "Selenium": {
+      "1": "Selenium WebDriver with Java/Python (Udemy)",
+      "2": "Intermediate Selenium Frameworks (Udemy)",
+      "3": "Advanced Page Object Model (Udemy)",
+      "4s": "Selenium Grid for Parallel Testing (Udemy)",
+      "5": "Selenium with CI/CD (Udemy)"
+    },
+    "Spring Boot": {
+      "1": "SPRING 101: Spring Boot Core (LMS)",
+      "2": "SPRING 201: Spring Data & JPA (LMS)",
+      "3": "SPRING 301: Spring Security (LMS)",
+      "4": "SPRING 401: Microservices (LMS)",
+      "5": "SPRING 501: Spring Cloud (LMS)"
+    },
+    "Sql": {
+      "1": "SQL Fundamentals (Datacamp)",
+      "2": "Intermediate SQL (Datacamp)",
+      "3": "SQL for Business Analysis (Datacamp)",
+      "4": "Advanced SQL: Window Functions (Datacamp)",
+      "5": "SQL Performance Tuning (Datacamp)"
+    },
+    "System Design": {
+      "1": "SYS 101: System Design Fundamentals (LMS)",
+      "2": "SYS 201: Designing Scalable Systems (LMS)",
+      "3": "SYS 301: Caching & Proxies (LMS)",
+      "4": "SYS 401: Databases & Data Replication (LMS)",
+      "5": "SYS 501: System Design Case Studies (LMS)"
+    },
+    "Tableau": {
+      "1": "Tableau Fundamentals (Datacamp)",
+      "2": "Intermediate Tableau (Datacamp)",
+      "3": "Advanced Tableau Dashboards (Datacamp)",
+      "4": "Data Storytelling with Tableau (Datacamp)",
+      "5": "Tableau Server Administration (Datacamp)"
+    },
+    "Tensorflow": {
+      "1": "Intro to TensorFlow (Coursera)",
+      "2": "TensorFlow Developer Certificate (Coursera)",
+      "3": "Advanced CNN with TensorFlow (Coursera)",
+      "4": "NLP with TensorFlow (Coursera)",
+      "5": "Generative AI with TensorFlow (Coursera)"
+    },
+    "Typescript": {
+      "1": "TS 101: TypeScript Basics (LMS)",
+      "2": "TS 201: TS with React/Angular (LMS)",
+      "3": "TS 301: Advanced Types & Generics (LMS)",
+      "4": "TS 401: TypeScript Design Patterns (LMS)",
+      "5": "TS 501: Enterprise TypeScript (LMS)"
+    },
+    "Ui/Ux Design": {
+      "1": "Foundations of UX Design (Coursera)",
+      "2": "User Research & Prototyping (Coursera)",
+      "3": "UI Design & Design Systems (Coursera)",
+      "4": "Usability Testing (Coursera)",
+      "5": "UX Design Capstone (Coursera)"
+    },
+    "Vue.Js": {
+      "1": "Vue.js 3: The Complete Guide (Udemy)",
+      "2": "Intermediate Vue & Vuex (Udemy)",
+      "3": "Advanced Vue: Components & Routing (Udemy)",
+      "4": "Vue Performance & Optimization (Udemy)",
+      "5": "Full-stack Vue with Nuxt.js (Udemy)"
+    }
+  }
