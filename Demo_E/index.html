@@ -1,0 +1,230 @@
+<!-- 
+  VAI TRÒ: File HTML "Vỏ" (Shell) Duy Nhất
+  CHỨC NĂNG:
+  - (ĐÃ CẬP NHẬT) Thêm mục "Certifications" vào Profile.
+  - Đây là file duy nhất bạn cần mở để chạy ứng dụng.
+  - Làm "bộ khung" cho toàn bộ trang web (tải header, sidebar rỗng, content rỗng).
+  - Tải tất cả các file CSS (5 file) và file JavaScript (app.js).
+-->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillGraph - Employee Profile</title>
+    
+    <!-- SỬA: TÁCH FILE CSS -->
+    <!-- 1. Biến, font, và CSS chung -->
+    <link rel="stylesheet" href="base.css">
+    <!-- 2. Bố cục chính (header, sidebar, main) -->
+    <link rel="stylesheet" href="layout.css">
+    <!-- 3. Các thành phần chung (buttons, cards, tags) -->
+    <link rel="stylesheet" href="components.css">
+    <!-- 4. CSS riêng cho Sidebar -->
+    <link rel="stylesheet" href="sidebar.css">
+    <!-- 5. CSS riêng cho Main Content (3 tab) -->
+    <link rel="stylesheet" href="main-content.css">
+    
+    <!-- Import Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Import Icons (Sử dụng Material Symbols) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+<body>
+
+    <!-- ============================================= -->
+    <!-- PHẦN HEADER MỚI (ĐÃ THÊM)                     -->
+    <!-- ============================================= -->
+    <header class="app-header">
+        <div class="header-title">
+            <h1>SkillGraph - Employee Profile</h1>
+            <p>Welcome back, Nguyen Minh Anh</p>
+        </div>
+        <button class="btn logout-btn">Logout</button>
+    </header>
+
+
+    <!-- Bố cục chính của ứng dụng -->
+    <div class="app-container">
+
+        <!-- ============================================= -->
+        <!-- PHẦN SIDEBAR (BÊN TRÁI) - CỐ ĐỊNH            -->
+        <!-- ============================================= -->
+        <aside class="sidebar">
+            <!-- Thông tin cá nhân -->
+            <div class="profile-card card">
+                <div class="profile-avatar">NM</div>
+                <h2>Nguyen Minh Anh</h2>
+                <p class="profile-title">Senior Frontend Developer</p>
+                <span class="status-badge on-project">On Project: E-commerce</span>
+                
+                <hr class="divider">
+                
+                <div class="profile-details">
+                    <div><strong>Employee ID:</strong> E0001</div>
+                    <div><strong>Email:</strong> anhn22@skillgraph.vn</div>
+                    <div><strong>Department:</strong> Software Engineering Dept.</div>
+                    <div><strong>Experience:</strong> 4 years</div>
+
+                    <!-- SỬA MỚI: Thêm Certifications -->
+                    <div class="profile-certifications">
+                        <strong>Certifications:</strong>
+                        <ul>
+                            <li>
+                                <span class="material-symbols-outlined">workspace_premium</span>
+                                AWS Certified Developer - Associate
+                            </li>
+                            <li>
+                                <span class="material-symbols-outlined">workspace_premium</span>
+                                Certified Kubernetes Application Developer (CKAD)
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- HẾT SỬA MỚI -->
+
+                </div>
+                
+                <button class="btn btn-full-width">Update Profile</button>
+            </div>
+
+            <!-- Kỹ năng hiện tại - ĐÃ CẬP NHẬT ĐẦY ĐỦ SKILL -->
+            <div class="skills-card card">
+                <h3>My Current Skills</h3>
+                <p class="subtitle">Trending changes based on actual activities in the last 3 months</p>
+                
+                <!-- Sửa: Đảo vị trí điểm số -->
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>React</span>
+                        <span class="skill-score"><span class="trend positive">+0.5</span> <span>4/5</span></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 80%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>TypeScript</span>
+                        <span class="skill-score"><span class="trend positive">+0.4</span> <span>4/5</span></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 80%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>Tailwind CSS</span>
+                        <span class="skill-score"><span class="trend positive">+0.5</span> <span>4/5</span></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 80%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>Next.js</span>
+                        <span class="skill-score"><span class="trend positive">+0.3</span> <span>3/5</span></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 60%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>Redux Toolkit</span>
+                        <span class="skill-score"><span>3/5</span></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 60%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>TanStack Query</span>
+                        <span class="skill-score"><span>3/5</span></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 60%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info">
+                        <span>Jest & Testing Library</span>
+                        <span class="skill-score"><span class="trend negative">-0.1</span> <span>3/5</span></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 60%;"></div>
+                    </div>
+                </div>
+                 <div class="skill-item">
+                    <div class="skill-info">
+                        <span>Performance Optimization</span>
+                        <span class="skill-score"><span class="trend positive">+0.4</span> <span>3/5</span></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 60%;"></div>
+                    </div>
+                </div>
+                 <div class="skill-item">
+                    <div class="skill-info">
+                        <span>Vite</span>
+                        <span class="skill-score"><span>3/5</span></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 60%;"></div>
+                    </div>
+                </div>
+                 <div class="skill-item">
+                    <div class="skill-info">
+                        <span>Micro Frontends</span>
+                        <span class="skill-score"><span class="trend negative">-0.2</span> <span>2/5</span></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 40%;"></div>
+                    </div>
+                </div>
+                
+                <!-- Sửa: Đổi tên nút -->
+                <button class="btn btn-secondary btn-full-width">+ Suggest Update</button>
+            </div>
+        </aside>
+
+        <!-- ============================================= -->
+        <!-- PHẦN NỘI DUNG CHÍNH (BÊN PHẢI) - THAY ĐỔI    -->
+        <!-- ============================================= -->
+        <main class="main-content">
+            
+            <!-- Thanh Tabs điều hướng -->
+            <nav class="tabs-nav">
+                <!-- 
+                  LƯU Ý: Không dùng href. 
+                  Chúng ta dùng `data-page` để JavaScript biết bấm vào đâu.
+                -->
+                <a class="tab-item active" data-page="opportunities">Project Opportunities</a>
+                <a class="tab-item" data-page="history">Project History</a>
+                <a class="tab-item" data-page="learning">My Learning Path</a>
+            </nav>
+
+            <!-- 
+              Đây là cái "HỘP RỖNG" quan trọng nhất.
+              JavaScript sẽ "đổ" toàn bộ nội dung của các trang vào đây.
+            -->
+            <div id="main-content-container">
+                <!-- app.js sẽ render nội dung trang mặc định vào đây -->
+            </div>
+            
+        </main>
+    </div>
+
+    <!-- 
+      Liên kết đến file JavaScript.
+      Luôn đặt ở cuối cùng của <body>.
+    -->
+    <!-- Sửa: Thêm type="module" để cho phép import/export file JS -->
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>
