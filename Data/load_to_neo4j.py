@@ -1,15 +1,18 @@
 import pandas as pd
 from neo4j import GraphDatabase
 import os
-import numpy as np # Cần thêm numpy để xử lý giá trị NaN (None)
+import numpy as np 
 
 # --- 1. CẤU HÌNH KẾT NỐI VÀ ĐƯỜNG DẪN ---
+
+# VUI LÒNG CẬP NHẬT THÔNG TIN KẾT NỐI NÀY
 URI = "neo4j+s://3186d200.databases.neo4j.io"
 USER = "neo4j"
 PASSWORD = "REMOVED_PASSWORD___________________________" 
+# --- KẾT THÚC CẤU HÌNH ---
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__)) 
-
+# BASE_DIR là thư mục chứa file Python này (ví dụ: D:\SkillGraph_demo)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FILE_PATHS = {
     "people": os.path.join(BASE_DIR, "people.csv"),
     "projects": os.path.join(BASE_DIR, "projects.csv"),
@@ -43,12 +46,13 @@ def read_and_normalize_data():
     print("Đọc file thành công. Bắt đầu chuẩn hóa dữ liệu...")
 
     try:
-        # Chuẩn hóa các cột ID và Skill
+        # Chuẩn hóa ID và tên (strip whitespace)
         for df in data.values():
             for col in df.columns:
                 if 'id' in col.lower() or 'name' in col.lower() or 'status' in col.lower() or 'level' in col.lower() or 'department' in col.lower():
                      df[col] = df[col].astype(str).str.strip()
             
+        # Chuẩn hóa Skill Name
         data["skills"]["skill_name"] = normalize_skill_name(data["skills"]["skill_name"])
         data["has_skill"]["skill_name"] = normalize_skill_name(data["has_skill"]["skill_name"])
         data["requires"]["skill_name"] = normalize_skill_name(data["requires"]["skill_name"])
@@ -66,7 +70,7 @@ def read_and_normalize_data():
         print(f"LỖI trong quá trình chuẩn hóa: {e}")
         return None
 
-# --- 3. HÀM TẢI LÊN NEO4J  ---
+# --- 3. HÀM TẢI LÊN NEO4J (ĐÃ CẬP NHẬT SCHEMA MỚI NHẤT) ---
 def create_constraints(driver):
     print("Đang tạo constraints (ràng buộc)...")
     with driver.session() as session:
@@ -85,6 +89,7 @@ def load_nodes(driver, data):
     skill_rows = data["skills"].to_dict('records')
 
     with driver.session() as session:
+        # 1. Tải Person Nodes (ĐÃ CẬP NHẬT: cost/exp toFloat, thêm gmail, capacity, certification)
         session.run("""
         UNWIND $rows AS row
         MERGE (p:Person {personId: row.personId})
@@ -93,13 +98,14 @@ def load_nodes(driver, data):
             p.position = row.position,
             p.competencyLevels = row.competencyLevels,
             p.experienceYears = toFloat(row.experienceYears),
+            p.certification = row.certification, 
             p.costPerHour = toFloat(row.costPerHour),
             p.department = row.department,
             p.available = row.available, 
             p.capacity = toFloat(row.capacity)
         """, rows=people_rows)
         
-        # Tải Project Nodes 
+        # 2. Tải Project Nodes (ĐÃ CẬP NHẬT: thêm budget)
         session.run("""
         UNWIND $rows AS row
         MERGE (pr:Project {projectId: row.projectId})
@@ -110,7 +116,7 @@ def load_nodes(driver, data):
             pr.budget = toFloat(row.budget)
         """, rows=project_rows)
         
-        # Tải Task Nodes 
+        # 3. Tải Task Nodes (ĐÃ CẬP NHẬT: đổi teamSize, bỏ budget)
         session.run("""
         UNWIND $rows AS row
         MERGE (t:Task {taskId: row.taskId})
@@ -118,11 +124,11 @@ def load_nodes(driver, data):
             t.tStartDate = date(row.tStartDate),
             t.tEndDate = date(row.tEndDate),
             t.status = row.status,
-            t.teamSize = toInteger(row.teamSize), /* ĐÃ SỬA: Đổi minTeamSize thành teamSize */
+            t.teamSize = toInteger(row.teamSize),
             t.workloadHours = toFloat(row.workloadHours)
         """, rows=task_rows)
         
-        # Tải Skill Nodes 
+        # 4. Tải Skill Nodes
         session.run("""
         UNWIND $rows AS row
         MERGE (s:Skill {skill_name: row.skill_name})
@@ -142,14 +148,14 @@ def load_relationships(driver, data):
     equivalent_rows = data["equivalent"].to_dict('records')
 
     with driver.session() as session:
-        # 1. (Person)-[:HAS_SKILL]->(Skill) (SỬA: lastUsedDate dùng date())
+        # 1. (Person)-[:HAS_SKILL]->(Skill)
         session.run("""
         UNWIND $rows AS row
         MATCH (p:Person {personId: row.personId})
         MATCH (s:Skill {skill_name: row.skill_name})
         MERGE (p)-[r:HAS_SKILL]->(s)
         SET r.levelSkill = toFloat(row.levelSkill),
-            r.lastUsedDate = date(row.lastUsedDate) /* ĐÃ SỬA: Dùng date() */
+            r.lastUsedDate = date(row.lastUsedDate)
         """, rows=has_skill_rows)
         
         # 2. (Task)-[:REQUIRES]->(Skill)
@@ -162,7 +168,7 @@ def load_relationships(driver, data):
             r.priority = toInteger(row.priority)
         """, rows=requires_rows)
         
-        # 3. (Person)-[:WORKED_ON]->(Task) 
+        # 3. (Person)-[:WORKED_ON]->(Task) (ĐÃ SỬA: KHÔNG CÓ THUỘC TÍNH)
         session.run("""
         UNWIND $rows AS row
         MATCH (p:Person {personId: row.personId})
@@ -192,6 +198,9 @@ def load_relationships(driver, data):
 # --- 4. HÀM CHÍNH ĐỂ CHẠY ---
 
 def main():
+    # Khởi tạo numpy để đảm bảo giá trị NaN được xử lý đúng
+    # np.seterr(all='ignore') # Tùy chọn: bỏ qua cảnh báo lỗi khi chuyển đổi kiểu dữ liệu
+
     data = read_and_normalize_data() 
     if data is None:
         return
@@ -213,7 +222,7 @@ def main():
         load_relationships(driver, data)
         
         print("\n--- HOÀN THÀNH! ---")
-        print("Dữ liệu demo đã được nạp thành công vào Neo4j. 🎉")
+        print("Dữ liệu demo đã được nạp thành công vào Neo4j")
         
     except Exception as e:
         print(f"\nLỖI: Kết nối Neo4j hoặc quá trình tải lên thất bại: {e}")
