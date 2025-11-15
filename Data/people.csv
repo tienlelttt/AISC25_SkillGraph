@@ -1,0 +1,81 @@
+﻿personId,personName,gmail,position,competencyLevels,experienceYears,certification,costPerHour,department,available,capacity
+E0001,Nguyễn Thành Nam,namn24@skillgraph.vn,Software Engineer,Junior,1,,26,Frontend Team,,40.0
+E0002,Nguyễn Hải Nam,namn58@skillgraph.vn,Data Scientist,Senior,6,AWS Data Analytics Specialty,58,QA,,40.0
+E0003,Nguyễn Văn Quang,quangn89@skillgraph.vn,QA Engineer,Senior,5,,54,Backend Team,,40.0
+E0004,Đặng Gia Bảo,baod84@skillgraph.vn,QA Engineer,Expert,11,Certified ScrumMaster,84,Platform Engineering,,40.0
+E0005,Trần Gia Hưng,hungt57@skillgraph.vn,DevOps Engineer,Middle,4,,43,Management,,40.0
+E0006,Nguyễn Đức Huy,huyn27@skillgraph.vn,Data Scientist,Fresher,0,,14,Data Science,,40.0
+E0007,Phạm Thanh Phong,phongp28@skillgraph.vn,Project Manager,Senior,6,,57,QA,,40.0
+E0008,Võ Minh Trí,triv44@skillgraph.vn,DevOps Engineer,Junior,2,,25,Management,,40.0
+E0009,Phạm Hoàng Nam,namp11@skillgraph.vn,QA Engineer,Senior,7,ISTQB Certified Tester - Advanced Level,48,QA,,40.0
+E0010,Nguyễn Hữu Tài,tain88@skillgraph.vn,Data Scientist,Junior,2,,23,Management,,40.0
+E0011,Nguyễn Anh Dũng,dungn65@skillgraph.vn,Data Scientist,Intern,0,,12,QA,,40.0
+E0012,Phan Tấn Lộc,locp78@skillgraph.vn,QA Engineer,Junior,1,,28,Platform Engineering,,40.0
+E0013,Lê Thảo Nguyên,nguyenl49@skillgraph.vn,Project Manager,Middle,4,Project Management Professional (PMP),32,Backend Team,,40.0
+E0014,Lê Hữu Nghĩa,nghial64@skillgraph.vn,QA Engineer,Senior,6,,55,Backend Team,,40.0
+E0015,Nguyễn Văn Minh,minhn10@skillgraph.vn,Software Engineer,Fresher,0,,14,Data Science,,40.0
+E0016,Trần Quang Vinh,vinht57@skillgraph.vn,Software Engineer,Fresher,0,,12,Backend Team,,40.0
+E0017,Trần Quốc Khánh,khanht99@skillgraph.vn,Software Engineer,Middle,4,"Oracle Certified Professional, AWS Certified Developer - Associate",41,Frontend Team,,40.0
+E0018,Nguyễn Thanh Vy,vyn66@skillgraph.vn,QA Engineer,Senior,7,"Certified ScrumMaster, ISTQB Certified Tester - Advanced Level",64,Management,,40.0
+E0019,Bùi Văn Tùng,tungb11@skillgraph.vn,Data Scientist,Junior,1,,24,QA,,40.0
+E0020,Lê Minh Đức,ducl79@skillgraph.vn,Data Scientist,Middle,3,Certified ScrumMaster,36,Management,,40.0
+E0021,Nguyễn Trọng Nghĩa,nghian55@skillgraph.vn,Project Manager,Expert,11,"Project Management Professional (PMP), Agile Certified Practitioner (ACP)",94,Frontend Team,,40.0
+E0022,Vũ Hoàng Minh,minhv81@skillgraph.vn,Software Engineer,Senior,6,"Certified Kubernetes Administrator (CKA), AWS Certified Developer - Associate",55,QA,,40.0
+E0023,Phạm Thu Trang,trangp51@skillgraph.vn,QA Engineer,Junior,2,,27,QA,,40.0
+E0024,Đỗ Minh Quân,quand5@skillgraph.vn,Data Scientist,Principal,9,"AWS Data Analytics Specialty, Google Cloud Data Engineer",83,Backend Team,,40.0
+E0025,Nguyễn Duy Phong,phongn86@skillgraph.vn,DevOps Engineer,Senior,5,,65,Platform Engineering,,40.0
+E0026,Trần Anh Tuấn,tuant63@skillgraph.vn,QA Engineer,Fresher,0,,10,Frontend Team,,40.0
+E0027,Trần Quốc Bảo,baot47@skillgraph.vn,DevOps Engineer,Expert,11,AWS Certified DevOps Engineer - Professional,101,Data Science,,40.0
+E0028,Lê Đức Phát,phatl38@skillgraph.vn,UI/UX Designer,Senior,7,Design Thinking Certification,58,Data Science,,40.0
+E0029,Phạm Quốc Cường,cuongp58@skillgraph.vn,Data Scientist,Fresher,0,,14,Backend Team,,40.0
+E0030,Nguyễn Ngọc Phú,phun32@skillgraph.vn,Software Engineer,Expert,10,"Certified Kubernetes Administrator (CKA), AWS Certified Developer - Associate",99,Data Science,,40.0
+E0031,Đặng Thu Hà,had72@skillgraph.vn,Data Scientist,Junior,2,,26,Backend Team,,40.0
+E0032,Nguyễn Minh Anh,anhn66@skillgraph.vn,Software Engineer,Expert,8,,85,Backend Team,,40.0
+E0033,Nguyễn Hoàng Tâm,tamn18@skillgraph.vn,UI/UX Designer,Junior,1,,27,Management,,40.0
+E0034,Trần Văn Lâm,lamt99@skillgraph.vn,Project Manager,Middle,4,Project Management Professional (PMP),45,Backend Team,,40.0
+E0035,Lê Ngọc Diệp,diepl86@skillgraph.vn,QA Engineer,Senior,5,"Certified ScrumMaster, ISTQB Certified Tester - Advanced Level",59,Backend Team,,40.0
+E0036,Nguyễn Hoàng Long,longn77@skillgraph.vn,Software Engineer,Principal,10,"Certified Kubernetes Administrator (CKA), AWS Certified Developer - Associate",86,Data Science,,40.0
+E0037,Bùi Ngọc Sơn,sonb89@skillgraph.vn,DevOps Engineer,Senior,6,AWS Certified DevOps Engineer - Professional,49,Data Science,,40.0
+E0038,Đặng Đức An,and78@skillgraph.vn,Software Engineer,Expert,12,"Oracle Certified Professional, Certified Kubernetes Administrator (CKA)",104,Platform Engineering,,40.0
+E0039,Trần Hoàng Khang,khangt1@skillgraph.vn,Software Engineer,Middle,3,Oracle Certified Professional,44,Platform Engineering,,40.0
+E0040,Lê Văn Đức,ducl62@skillgraph.vn,DevOps Engineer,Expert,11,AWS Certified DevOps Engineer - Professional,80,Frontend Team,,40.0
+E0041,Phạm Anh Kiệt,kietp91@skillgraph.vn,Data Scientist,Senior,6,AWS Data Analytics Specialty,48,Platform Engineering,,40.0
+E0042,Đỗ Tuấn Kiệt,kietd25@skillgraph.vn,UI/UX Designer,Senior,6,"Design Thinking Certification, Certified UX Professional (CUP)",52,QA,,40.0
+E0043,Bùi Thanh Hà,hab32@skillgraph.vn,Software Engineer,Junior,2,,18,Platform Engineering,,40.0
+E0044,Nguyễn Minh Tuấn,tuann93@skillgraph.vn,Project Manager,Junior,2,,24,Backend Team,,40.0
+E0045,Trần Minh Khoa,khoat57@skillgraph.vn,QA Engineer,Expert,12,"ISTQB Certified Tester - Advanced Level, Certified ScrumMaster",94,Frontend Team,,40.0
+E0046,Phạm Ngọc Mai,maip31@skillgraph.vn,DevOps Engineer,Middle,4,,34,Management,,40.0
+E0047,Lê Hồng Nhung,nhungl51@skillgraph.vn,Data Scientist,Expert,12,,106,Data Science,,40.0
+E0048,Trần Minh Thư,thut85@skillgraph.vn,UI/UX Designer,Principal,8,"Certified UX Professional (CUP), Design Thinking Certification",103,Management,,40.0
+E0049,Phan Minh Khang,khangp89@skillgraph.vn,DevOps Engineer,Expert,9,CKA,100,Backend Team,,40.0
+E0050,Nguyễn Thị Lan,lann68@skillgraph.vn,UI/UX Designer,Expert,12,,79,Backend Team,,40.0
+E0051,Trần Hữu Lộc,loct44@skillgraph.vn,UI/UX Designer,Senior,5,"Certified UX Professional (CUP), Design Thinking Certification",64,QA,,40.0
+E0052,Nguyễn Hoài An,ann54@skillgraph.vn,UI/UX Designer,Expert,11,"Certified UX Professional (CUP), Design Thinking Certification",103,Platform Engineering,,40.0
+E0053,Phạm Thanh Long,longp94@skillgraph.vn,Project Manager,Senior,7,"Project Management Professional (PMP), Agile Certified Practitioner (ACP)",51,QA,,40.0
+E0054,Nguyễn Quang Huy,huyn92@skillgraph.vn,Software Engineer,Junior,1,,26,QA,,40.0
+E0055,Lê Quang Duy,duyl17@skillgraph.vn,DevOps Engineer,Junior,2,,21,QA,,40.0
+E0056,Nguyễn Khánh Chi,chin21@skillgraph.vn,QA Engineer,Principal,8,"Certified ScrumMaster, ISTQB Certified Tester - Advanced Level",96,Frontend Team,,40.0
+E0057,Nguyễn Hữu Nhân,nhann19@skillgraph.vn,QA Engineer,Principal,12,"Certified ScrumMaster, ISTQB Certified Tester - Advanced Level",90,Frontend Team,,40.0
+E0058,Lê Nhật Minh,minhl85@skillgraph.vn,DevOps Engineer,Expert,9,AWS Certified DevOps Engineer - Professional,106,Data Science,,40.0
+E0059,Trần Thị Hồng,hongt76@skillgraph.vn,DevOps Engineer,Principal,11,CKA,102,Management,,40.0
+E0060,Đỗ Minh Châu,chaud54@skillgraph.vn,Software Engineer,Senior,6,Certified Kubernetes Administrator (CKA),68,Management,,40.0
+E0061,Nguyễn Hoàng Anh,anhn83@skillgraph.vn,UI/UX Designer,Intern,0,,10,QA,,40.0
+E0062,Lê Hoàng Phúc,phucl49@skillgraph.vn,QA Engineer,Middle,3,"Certified ScrumMaster, ISTQB Certified Tester - Advanced Level",37,Management,,40.0
+E0063,Nguyễn Thảo Nhi,nhin96@skillgraph.vn,Software Engineer,Expert,8,,102,Management,,40.0
+E0064,Nguyễn Anh Tuấn,tuann30@skillgraph.vn,DevOps Engineer,Expert,12,AWS Certified DevOps Engineer - Professional,87,Data Science,,40.0
+E0065,Lý Gia Khánh,khanhl7@skillgraph.vn,UI/UX Designer,Senior,6,,49,Frontend Team,,40.0
+E0066,Nguyễn Thành Trung,trungn42@skillgraph.vn,QA Engineer,Intern,0,,13,QA,,40.0
+E0067,Phạm Trung Hiếu,hieup48@skillgraph.vn,DevOps Engineer,Junior,1,,24,Platform Engineering,,40.0
+E0068,Đặng Hữu Phúc,phucd17@skillgraph.vn,Software Engineer,Expert,11,"Certified Kubernetes Administrator (CKA), AWS Certified Developer - Associate",109,Frontend Team,,40.0
+E0069,Phạm Kim Ngân,nganp75@skillgraph.vn,QA Engineer,Fresher,0,,14,Data Science,,40.0
+E0070,Trần Minh Nhật,nhatt47@skillgraph.vn,QA Engineer,Senior,7,,60,Backend Team,,40.0
+E0071,Lê Hữu Phước,phuocl85@skillgraph.vn,QA Engineer,Principal,10,ISTQB Certified Tester - Advanced Level,87,QA,,40.0
+E0072,Bùi Hữu Dũng,dungb37@skillgraph.vn,UI/UX Designer,Senior,7,Certified UX Professional (CUP),58,Platform Engineering,,40.0
+E0073,Trần Bảo Ngọc,ngoct19@skillgraph.vn,Project Manager,Middle,3,,45,Backend Team,,40.0
+E0074,Đỗ Đức Thắng,thangd15@skillgraph.vn,DevOps Engineer,Expert,10,Docker Certified Associate (DCA),76,Data Science,,40.0
+E0075,Trần Ngọc Ánh,anht8@skillgraph.vn,Data Scientist,Expert,11,Certified ScrumMaster,89,Platform Engineering,,40.0
+E0076,Nguyễn Duy Khang,khangn44@skillgraph.vn,UI/UX Designer,Expert,10,"Design Thinking Certification, Certified UX Professional (CUP)",92,Data Science,,40.0
+E0077,Lê Quốc Huy,huyl41@skillgraph.vn,UI/UX Designer,Fresher,0,,9,Data Science,,40.0
+E0078,Nguyễn Tấn Tài,tain80@skillgraph.vn,Project Manager,Expert,12,"Certified ScrumMaster (CSM), Project Management Professional (PMP)",90,Frontend Team,,40.0
+E0079,Lê Mỹ Linh,linhl74@skillgraph.vn,UI/UX Designer,Senior,6,"Design Thinking Certification, Certified UX Professional (CUP)",52,Management,,40.0
+E0080,Nguyễn Thanh Hòa,hoan24@skillgraph.vn,UI/UX Designer,Principal,11,"Certified UX Professional (CUP), Design Thinking Certification",108,Data Science,,40.0
