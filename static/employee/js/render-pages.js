@@ -137,31 +137,12 @@ function renderSidebarSkills(skills) {
         return '<p class="loading-error" style="text-align: center; padding: 20px;">No project history (In-Progress/Completed).</p>';
     }
 
-    // 2. Hàm helper (Neo4j Date - Giữ nguyên)
-    const getYearString = (project) => {
-        // (Logic hàm này giữ nguyên)
-        const startDate = project.pStartDate;
-        const endDate = project.pEndDate;
-        try {
-            let startYear = null;
-            let endYear = null;
-            if (startDate && startDate._Date__year !== undefined) {
-                startYear = startDate._Date__year;
-            }
-            if (endDate && endDate._Date__year !== undefined) {
-                endYear = endDate._Date__year;
-            }
-            if (startYear && endYear) {
-                return startYear === endYear ? `(${startYear})` : `(${startYear} - ${endYear})`;
-            } else if (startYear) {
-                return `(${startYear})`;
-            } else if (endYear) {
-                return `(${endYear})`;
-            }
-        } catch (e) { console.error('Lỗi xử lý Neo4j date:', e); }
-        return '(N/A)';
+    const getYearString = ({ pStartDate, pEndDate }) => {
+        const startYear = /^\d{4}(?=-)/.exec(pStartDate)?.[0];
+        const endYear = /^\d{4}(?=-)/.exec(pEndDate)?.[0];
+        if (startYear && endYear && startYear !== endYear) return `(${startYear} – ${endYear})`;
+        return startYear || endYear ? `(${startYear || endYear})` : '';
     };
-
     // 3. Bắt đầu render HTML
     let html = `<div class="project-list history-list">`;
 
