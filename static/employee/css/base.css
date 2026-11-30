@@ -1,53 +1,31 @@
-/* VAI TRÒ: File "Nền Móng"
-  CHỨC NĂNG:
-  - (ĐÃ CẬP NHẬT) Đổi màu --border-color sang một màu nhạt hơn.
-  - Định nghĩa các biến (variables) màu sắc, font chữ, bóng đổ...
-*/
-
+/* Employee surfaces and component aliases for the shared theme. */
 :root {
-    /* Màu sắc chính từ thiết kế */
-    --primary-color: #004a6c;  /* Màu xanh đậm (nút, tiêu đề) */
-    --primary-light: #e6f0f4;  /* Màu xanh nhạt (nền tag) */
-    --text-color: #333;
-    --text-light: #555;
-    /* SỬA: Đổi màu viền sang nhạt hơn */
-    --border-color: #e5e7eb; /* <-- MÀU MỚI (Từ #dde3e8) */
-    --background-color: #f4f7f9; /* Màu nền chính */
-    
-    /* Màu sắc phụ */
-    --white: #ffffff;
-    --green-dark: #218838;
-    --green-light: #e9f5ec;
-    --red-dark: #dc3545;
-    --red-light: #fdeeee;
-    --orange-dark: #fd7e14;
-    --orange-light: #fff2e8;
-    --yellow-dark: #ffc107;
-    --yellow-light: #fffbeb;
-    
-    /* Kích thước */
-    --border-radius: 8px;
-    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --primary-color: var(--sg-primary);
+    --primary-light: var(--sg-primary-soft);
+    --text-color: var(--sg-ink);
+    --text-light: var(--sg-muted);
+    --border-color: var(--sg-line);
+    --background-color: var(--sg-bg);
+    --white: var(--sg-surface);
+    --green-dark: var(--sg-success);
+    --green-light: var(--sg-success-soft);
+    --red-dark: var(--sg-danger);
+    --red-light: var(--sg-danger-soft);
+    --orange-dark: #9a3412;
+    --orange-light: #fff7ed;
+    --yellow-dark: #854d0e;
+    --yellow-light: #fefce8;
+    --border-radius: var(--sg-radius);
+    --card-shadow: var(--sg-shadow);
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-/* === BỐ CỤC SCROLL MỚI (GIỐNG VIDEO) === */
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background-color: var(--background-color);
+    margin: 0;
+    background: var(--background-color);
     color: var(--text-color);
-    line-height: 1.6;
-    /* Chia body thành 2 phần: header và container */
-    display: flex;
-    flex-direction: column;
-    height: 100vh; /* Cao 100% màn hình */
-    overflow: hidden; /* Cấm toàn bộ trang cuộn */
+    line-height: 1.55;
 }
+h1, h2, h3, p { margin: 0; }
 
 /* Biểu tượng Material Symbols */
 .material-symbols-outlined {
