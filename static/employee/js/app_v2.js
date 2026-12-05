@@ -20,71 +20,41 @@ import {
  * (MỚI) Khởi tạo logic Bật/Tắt cho menu dropdown của Learning Path
  * Dùng cơ chế "event delegation" nên chỉ cần chạy 1 lần.
  */
-function initMenus() {
-    // Track active menu cho mỗi skill card
-    const activeMenus = new Map();
-
-    document.addEventListener('click', (e) => {
-        const menuToggle = e.target.closest('.menu-toggle');
-        const menuItem = e.target.closest('.menu-item');
-
-        // 1. Nếu click vào nút "..." (Toggle)
-        if (menuToggle) {
-            const dropdownMenu = menuToggle.nextElementSibling;
-            const isShowing = dropdownMenu.classList.contains('show');
-
-            // Đóng tất cả menu khác
-            document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
-                if (menu !== dropdownMenu) {
-                    menu.classList.remove('show');
-                }
-            });
-
-            // Toggle menu hiện tại
-            dropdownMenu.classList.toggle('show');
-            return;
-        }
-
-        // 2. Nếu click vào một "Menu Item" (Mentors, LMS...)
-        if (menuItem) {
-            const action = menuItem.dataset.action;
-            const skillCard = menuItem.closest('.skill-card');
-            const dropdownMenu = menuItem.closest('.dropdown-menu');
-            const contentSection = skillCard.querySelector(`.content-section[data-content="${action}"]`);
-
-            // Đóng menu
-            dropdownMenu.classList.remove('show');
-
-            // Lấy ID (tạm) của card
-            const skillCardId = skillCard.dataset.skillId || Math.random().toString(36);
-            skillCard.dataset.skillId = skillCardId;
-            const currentActive = activeMenus.get(skillCardId);
-
-            // Logic Toggle: Nếu click lại chính nó, đóng nó lại
-            if (currentActive === action && contentSection.classList.contains('active')) {
-                contentSection.classList.remove('active');
-                activeMenus.set(skillCardId, null);
-            } else {
-                // Ẩn tất cả section khác trong card này
-                skillCard.querySelectorAll('.content-section.active').forEach(section => {
-                    section.classList.remove('active');
-                });
-
-                // Hiện section được chọn
-                contentSection.classList.add('active');
-                activeMenus.set(skillCardId, action);
-            }
-            return;
-        }
-
-        // 3. Nếu click ra ngoài
-        // Đóng tất cả dropdowns
-        document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
-            menu.classList.remove('show');
-        });
-    });
+function setOptionsOpen(button, open) {
+    button.setAttribute('aria-expanded', String(open));
+    button.nextElementSibling.classList.toggle('show', open);
 }
 
+function initLearningOptions(panel) {
+    document.addEventListener('click', event => {
+        const toggle = event.target.closest('.menu-toggle');
+        const item = event.target.closest('.menu-item');
+        panel.querySelectorAll('.menu-toggle[aria-expanded="true"]').forEach(button => {
+            if (button !== toggle) setOptionsOpen(button, false);
+        });
+        if (toggle && panel.contains(toggle)) {
+            setOptionsOpen(toggle, toggle.getAttribute('aria-expanded') !== 'true');
+        }
+        if (item && panel.contains(item)) {
+            const card = item.closest('.skill-card');
+            const selected = card.querySelector('[data-content="' + item.dataset.action + '"]');
+            const shouldOpen = !selected.classList.contains('active');
+            card.querySelectorAll('.content-section').forEach(section => {
+                section.classList.toggle('active', section === selected && shouldOpen);
+            });
+            card.querySelector('.menu-toggle').focus();
+        }
+    });
+
+    panel.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        const button = event.target.closest('.action-menu')?.querySelector('.menu-toggle[aria-expanded="true"]');
+        if (button) {
+            setOptionsOpen(button, false);
+            button.focus();
+        }
+    });
+}
 
 document.addEventListener('DOMContentLoaded', async () => {
     const tabs = document.querySelectorAll('.tab-item');
@@ -93,7 +63,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.querySelector('.logout-btn')?.addEventListener('click', () => {
         signOut().catch(error => alert(error.message));
     });
-    initMenus();
+    initLearningOptions(content);
 
     let account;
     try {
