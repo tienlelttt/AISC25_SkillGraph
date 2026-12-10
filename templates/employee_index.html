@@ -65,12 +65,12 @@
         </aside>
 
         <main class="main-content" id="employee-main">
-            <nav class="tabs-nav">
-                <div class="tab-item active" data-page="history">Project History</div>
-                <div class="tab-item" data-page="learning">My Learning Path</div>
-            </nav>
+            <div class="tabs-nav" role="tablist" aria-label="Employee workspace">
+                <button type="button" class="tab-item active" id="history-tab" data-page="history" role="tab" aria-controls="main-content-container" aria-selected="true">Project history</button>
+                <button type="button" class="tab-item" id="learning-tab" data-page="learning" role="tab" aria-controls="main-content-container" aria-selected="false" tabindex="-1">My learning path</button>
+            </div>
 
-            <div id="main-content-container">
+            <div id="main-content-container" role="tabpanel" aria-labelledby="history-tab" tabindex="0">
                  <div style="text-align: center; padding: 50px; color: #666;">
                     <span class="material-symbols-outlined" style="font-size: 40px; display:block; margin-bottom:10px;">downloading</span>
                     <p>Loading data...</p>
