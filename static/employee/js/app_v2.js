@@ -1,25 +1,11 @@
 import { apiFetch, getSession, signOut } from '../../common/client.js';
 import {
-    renderSidebarProfile,
-    renderSidebarSkills,
-    renderProjectHistory,
-    renderLearningPath
+    renderSidebarProfile, renderSidebarSkills, renderProjectHistory, renderLearningPath
 } from './render-pages.js';
-
-// 2. Import các hàm "lấy dữ liệu" (Fetch)
 import {
-    fetchEmployeeData,
-    fetchSkillsData,
-    fetchProjectHistory,
-    fetchLearningPath
+    fetchEmployeeData, fetchSkillsData, fetchProjectHistory, fetchLearningPath
 } from './data.js';
 
-// (Ngay bên dưới các dòng import...)
-
-/**
- * (MỚI) Khởi tạo logic Bật/Tắt cho menu dropdown của Learning Path
- * Dùng cơ chế "event delegation" nên chỉ cần chạy 1 lần.
- */
 function setOptionsOpen(button, open) {
     button.setAttribute('aria-expanded', String(open));
     button.nextElementSibling.classList.toggle('show', open);
@@ -57,50 +43,80 @@ function initLearningOptions(panel) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-    const tabs = document.querySelectorAll('.tab-item');
-    const content = document.getElementById('main-content-container');
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const panel = document.getElementById('main-content-container');
 
-    document.querySelector('.logout-btn')?.addEventListener('click', () => {
+    document.querySelector('.logout-btn').addEventListener('click', () => {
         signOut().catch(error => alert(error.message));
     });
-    initLearningOptions(content);
+    initLearningOptions(panel);
 
-    let account;
+    let id, skills;
     try {
-        account = await getSession();
-    } catch (error) {
-        content.textContent = error.message;
-        return;
-    }
-    const id = account.personId;
-    try {
-        const [profile, skills] = await Promise.all([fetchEmployeeData(id), fetchSkillsData(id)]);
+        id = (await getSession()).personId;
+        const [profile, result] = await Promise.all([fetchEmployeeData(id), fetchSkillsData(id)]);
+        skills = result;
         renderSidebarProfile(profile);
         renderSidebarSkills(skills);
-        const owned = skills.map(skill => skill.skill_name);
-        let history, learning;
-        let currentView;
+    } catch (error) {
+        panel.textContent = error.message;
+        return;
+    }
 
-        const showTab = async tab => {
-            const view = tab.dataset.page;
-            currentView = view;
-            for (const item of tabs) item.classList.toggle('active', item === tab);
-            content.textContent = 'Loading...';
-            try {
-                const html = view === 'history'
-                    ? renderProjectHistory(history ??= await fetchProjectHistory(id), owned)
-                    : renderLearningPath(learning ??= await fetchLearningPath(id));
-                if (currentView === view) content.innerHTML = html;
-            } catch (error) {
-                if (currentView === view) content.textContent = error.message;
-            }
-        };
-        tabs.forEach(tab => tab.addEventListener('click', () => showTab(tab)));
-        await showTab(tabs[0]);
+    const owned = skills.map(skill => skill.skill_name);
+    const views = {
+        history: { fetch: fetchProjectHistory, render: data => renderProjectHistory(data, owned) },
+        learning: { fetch: fetchLearningPath, render: renderLearningPath },
+    };
+    const requests = new Map();
+    let currentTab;
+    async function showTab(tab) {
+        currentTab = tab;
+        const page = tab.dataset.page;
+        for (const item of tabs) {
+            const active = item === tab;
+            item.classList.toggle('active', active);
+            item.setAttribute('aria-selected', String(active));
+            item.tabIndex = active ? 0 : -1;
+        }
+        panel.setAttribute('aria-labelledby', tab.id);
+        panel.setAttribute('aria-busy', 'true');
+        panel.textContent = 'Loading…';
+        if (!requests.has(page)) requests.set(page, views[page].fetch(id));
+        try {
+            const data = await requests.get(page);
+            if (currentTab === tab) panel.innerHTML = views[page].render(data);
+        } catch (error) {
+            requests.delete(page);
+            if (currentTab === tab) panel.textContent = error.message;
+        } finally {
+            if (currentTab === tab) panel.setAttribute('aria-busy', 'false');
+        }
+    }
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => showTab(tab));
+        tab.addEventListener('keydown', event => {
+            const actions = {
+                ArrowLeft: (index + tabs.length - 1) % tabs.length,
+                ArrowRight: (index + 1) % tabs.length,
+                Home: 0,
+                End: tabs.length - 1,
+            };
+            if (!Object.hasOwn(actions, event.key)) return;
+            event.preventDefault();
+            const selected = tabs[actions[event.key]];
+            selected.focus();
+            showTab(selected);
+        });
+    });
+
+    await showTab(tabs[0]);
+    try {
         const messages = await apiFetch('/api/notifications/' + encodeURIComponent(id), { method: 'POST' });
         if (messages.length) alert(messages.join('\n\n'));
     } catch (error) {
-        content.textContent = error.message;
+        alert(error.message);
     }
 });
 
