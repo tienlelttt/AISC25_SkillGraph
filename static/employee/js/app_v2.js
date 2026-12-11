@@ -42,13 +42,68 @@ function initLearningOptions(panel) {
     });
 }
 
+function initCertificationForm(feedback) {
+    const opener = document.getElementById('open-certification');
+    const dialog = document.getElementById('updateProfileModal');
+    const form = document.getElementById('certification-form');
+    const errorMessage = document.getElementById('certification-error');
+    const cancel = form.querySelector('.btn-cancel');
+    const submit = form.querySelector('[type="submit"]');
+
+    opener.addEventListener('click', () => dialog.showModal());
+    cancel.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('cancel', event => {
+        if (submit.disabled) event.preventDefault();
+    });
+    dialog.addEventListener('close', () => {
+        form.reset();
+        errorMessage.textContent = '';
+        opener.focus();
+    });
+
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        errorMessage.textContent = '';
+        const body = new FormData(form);
+        const name = body.get('certName').trim();
+        const file = body.get('evidence');
+
+        if (!name || !file?.size) {
+            errorMessage.textContent = 'Enter a certification name and choose a PDF.';
+            return;
+        }
+        if (file.size > 5 * 1024 * 1024 || !file.name.toLowerCase().endsWith('.pdf')) {
+            errorMessage.textContent = 'Choose a PDF of up to 5 MiB.';
+            return;
+        }
+
+        body.set('certName', name);
+        submit.disabled = true;
+        cancel.disabled = true;
+        submit.textContent = 'Uploading…';
+        try {
+            await apiFetch('/api/request-certification', { method: 'POST', body });
+            feedback.textContent = 'Sent for review: ' + name;
+            dialog.close();
+        } catch (error) {
+            errorMessage.textContent = error.message;
+        } finally {
+            submit.disabled = false;
+            cancel.disabled = false;
+            submit.textContent = 'Submit request';
+        }
+    });
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     const tabs = [...document.querySelectorAll('[role="tab"]')];
     const panel = document.getElementById('main-content-container');
+    const feedback = document.getElementById('profile-feedback');
 
     document.querySelector('.logout-btn').addEventListener('click', () => {
-        signOut().catch(error => alert(error.message));
+        signOut().catch(error => { feedback.textContent = error.message; });
     });
+    initCertificationForm(feedback);
     initLearningOptions(panel);
 
     let id, skills;
@@ -114,49 +169,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     await showTab(tabs[0]);
     try {
         const messages = await apiFetch('/api/notifications/' + encodeURIComponent(id), { method: 'POST' });
-        if (messages.length) alert(messages.join('\n\n'));
+        if (messages.length) feedback.textContent = messages.join('\n\n');
     } catch (error) {
-        alert(error.message);
+        feedback.textContent = error.message;
     }
 });
-
-window.openUpdateModal = function () {
-    document.getElementById('updateProfileModal').style.display = 'block';
-};
-
-window.closeUpdateModal = function () {
-    document.getElementById('updateProfileModal').style.display = 'none';
-    document.getElementById('certificationName').value = '';
-    document.getElementById('certificationFile').value = '';
-};
-
-window.sendUpdateRequest = async function () {
-    const certName = document.getElementById('certificationName').value.trim();
-    const evidence = document.getElementById('certificationFile').files[0];
-    if (!certName || !evidence) {
-        alert('Nhập tên chứng chỉ và chọn file PDF minh chứng.');
-        return;
-    }
-    if (evidence.size > 5 * 1024 * 1024) {
-        alert('File PDF phải có dung lượng tối đa 5 MiB.');
-        return;
-    }
-
-    const form = new FormData();
-    form.append('certName', certName);
-    form.append('evidence', evidence);
-    const button = document.querySelector('.btn-confirm');
-    const label = button.textContent;
-    button.textContent = 'Uploading...';
-    button.disabled = true;
-    try {
-        await apiFetch('/api/request-certification', { method: 'POST', body: form });
-        alert('Đã gửi yêu cầu: ' + certName);
-        window.closeUpdateModal();
-    } catch (error) {
-        alert(error.message);
-    } finally {
-        button.textContent = label;
-        button.disabled = false;
-    }
-};
