@@ -52,7 +52,8 @@
                     </div>
                 </div>
 
-                <button class="btn btn-full-width" onclick="window.openUpdateModal()">Update Profile</button>
+                <button id="open-certification" type="button" class="btn btn-primary btn-full-width">Submit certification</button>
+                <p id="profile-feedback" class="profile-feedback" role="status"></p>
             </div>
 
             <div class="skills-card card">
@@ -81,24 +82,24 @@
 
     <script type="module" src="/static/employee/js/app_v2.js"></script>
 
-    <div class="modal" id="updateProfileModal">
-        <div class="modal-content">
-            <h3>Update Certification</h3>
+    <dialog class="certificate-dialog" id="updateProfileModal" aria-labelledby="certification-title">
+        <form id="certification-form">
+            <h2 id="certification-title">Submit a certification</h2>
             <div class="form-group">
-                <label for="certificationName">Certification Name:</label>
-                <input type="text" id="certificationName" placeholder="Enter certification name">
+                <label for="certificationName">Certification name</label>
+                <input type="text" id="certificationName" name="certName" maxlength="200" required>
             </div>
             <div class="form-group">
-                <label for="certificationFile">Upload Proof (PDF):</label>
-                <input type="file" id="certificationFile" accept=".pdf">
-                <small>Only PDF files are accepted (max 5MB)</small>
+                <label for="certificationFile">Evidence</label>
+                <input type="file" id="certificationFile" name="evidence" accept=".pdf,application/pdf" aria-describedby="certification-help" required>
+                <p id="certification-help">PDF, up to 5 MiB.</p>
             </div>
+            <p id="certification-error" class="certificate-error" role="alert"></p>
             <div class="modal-buttons">
-                <button class="btn btn-confirm" onclick="window.sendUpdateRequest()">Submit Request</button>
-                <button class="btn btn-cancel" onclick="window.closeUpdateModal()">Cancel</button>
+                <button type="button" class="btn btn-cancel">Cancel</button>
+                <button type="submit" class="btn btn-confirm">Submit request</button>
             </div>
-        </div>
-    </div>
-
+        </form>
+    </dialog>
 </body>
 </html>
