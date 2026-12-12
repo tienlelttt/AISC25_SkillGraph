@@ -17,14 +17,15 @@ export function switchScreen(targetId) {
         }
     }
 
-    // 3. Cập nhật trạng thái Sidebar
-    document.querySelectorAll('.nav-item').forEach(li => li.classList.remove('active'));
-
-    if (targetId === 'employee-hub-view') {
-        document.getElementById('nav-employees')?.classList.add('active');
-    } else if (targetId === 'projects-overview-view') {
-        document.getElementById('nav-projects')?.classList.add('active');
-    }
+    const destination = targetId === 'employee-hub-view' ? 'nav-employees' : 'nav-projects';
+    document.querySelectorAll('.nav-item').forEach(item => {
+        const active = item.id === destination;
+        item.classList.toggle('active', active);
+        const button = item.querySelector('button');
+        if (!button) return;
+        if (active) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+    });
 
     // Lưu trạng thái để F5 không bị mất
     localStorage.setItem('lastScreen', targetId);
