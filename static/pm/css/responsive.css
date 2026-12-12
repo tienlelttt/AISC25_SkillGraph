@@ -1,0 +1,152 @@
+.pm-page {
+    background: var(--sg-bg);
+    color: var(--sg-ink);
+    line-height: 1.5;
+}
+.dashboard-container {
+    grid-template-columns: 14.5rem minmax(0, 1fr);
+    min-height: 100dvh;
+}
+.pm-page .sidebar {
+    height: 100dvh;
+    padding: 1.25rem;
+}
+.pm-page .logo {
+    color: var(--sg-ink);
+    letter-spacing: -.04em;
+}
+.nav-menu .nav-item button {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    text-align: left;
+    width: 100%;
+    min-height: 44px;
+    padding: .55rem .7rem;
+    margin-bottom: .4rem;
+    border: 1px solid transparent;
+    border-radius: .6rem;
+    background: transparent;
+    color: var(--sg-muted);
+    font-weight: 600;
+}
+.nav-menu .nav-item button:hover { background: var(--sg-bg); color: var(--sg-ink); }
+.nav-menu .nav-item.active button {
+    border-color: #dbeafe;
+    background: var(--sg-primary-soft);
+    color: var(--sg-primary-hover);
+}
+.pm-page .logout-link-btn,
+.pm-page .nav-link-btn,
+.pm-page .btn {
+    min-height: 44px;
+}
+.pm-page .main-content {
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 2rem);
+}
+.pm-page .main-header,
+.pm-page .project-detail-header {
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.pm-page .main-header h2,
+.pm-page .project-title {
+    letter-spacing: -.03em;
+    overflow-wrap: anywhere;
+}
+.project-grid,
+.employee-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+}
+.pm-page .project-card,
+.pm-page .employee-card {
+    min-width: 0;
+    border-color: var(--sg-line);
+    box-shadow: var(--sg-shadow);
+}
+.project-card h3,
+.card-name,
+.project-title,
+#chat-task-name,
+#task-detail-title {
+    overflow-wrap: anywhere;
+}
+.table-scroll,
+.verification-table {
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: var(--sg-radius);
+}
+.pm-page .task-table { min-width: 52rem; }
+.pm-page :is(button, input, select, textarea, a, [tabindex]):focus-visible {
+    outline: 3px solid var(--sg-focus);
+    outline-offset: 3px;
+}
+.pm-page:has(.fullscreen-modal.active) { overflow: hidden; }
+.fullscreen-modal {
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+}
+.ai-assistant-layout { grid-template-columns: minmax(16rem, 25rem) minmax(0, 1fr); }
+.ai-recommendations-section { min-width: 0; }
+.input-field input, .skill-input { min-width: 0; }
+.team-coverage-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+.coverage-card { text-align: left; }
+.coverage-card span { display: block; }
+.team-detail-panel { width: min(100%, 28rem); visibility: hidden; }
+.team-detail-panel.open { visibility: visible; }
+.pm-page :is(.btn-icon, .send-btn) { min-width: 44px; min-height: 44px; }
+
+@media (max-width: 900px) {
+    .dashboard-container { grid-template-columns: minmax(0, 1fr); }
+    .pm-page .sidebar {
+        position: static;
+        height: auto;
+        padding: 1rem;
+        border-right: 0;
+        border-bottom: 1px solid var(--sg-line);
+        gap: .6rem;
+    }
+    .pm-page .logo { margin: 0 0 .45rem; }
+    .pm-page .nav-menu { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .nav-menu .nav-item button { margin: 0; }
+    .pm-page .sidebar-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem;
+        padding: 0;
+    }
+    .pm-page .sidebar-divider { display: none; }
+    .pm-page .user-profile-section { margin: 0; padding: 0; min-width: 0; }
+    .pm-page .logout-link-btn { width: auto; flex-shrink: 0; }
+    .task-detail-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 700px) {
+    .pm-page :is(.chat-header, .detail-header, .fixed-footer) { padding-inline: .75rem; }
+    .ai-assistant-layout {
+        display: block;
+        padding: .75rem;
+        overflow-y: auto;
+    }
+    .ai-chat-section {
+        height: 16rem;
+        max-height: 48dvh;
+        margin-bottom: .9rem;
+    }
+    .ai-recommendations-section { height: auto; overflow: visible; gap: .9rem; }
+    .widget, .detail-section { padding: 1rem; }
+    .team-detail-panel { position: fixed; top: 70px; bottom: 70px; }
+    .task-detail-content { padding: .75rem; }
+    .detail-grid { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+    .ready-assign-status { margin: 0; font-size: .75rem; }
+    #employee-hub-view .app-container { padding: 0 !important; }
+    #employee-hub-view :is(.tabs, .filter-bar) { flex-wrap: wrap; }
+    .form-row { grid-template-columns: minmax(0, 1fr); }
+}
