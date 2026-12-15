@@ -39,8 +39,8 @@ export async function loadProjectDetails(projectName, projectId) {
                     <td>${formatYMDtoDMY(task.startDate)}</td>
                     <td>${formatYMDtoDMY(task.endDate)}</td>
                     <td><a href="#" class="view-details">View Detail</a></td>
-                    <td><button class="btn-edit-task"><i class="bi bi-pencil-fill"></i></button></td>
-                    <td><button class="delete-task-btn"><i class="bi bi-trash3-fill"></i></button></td>
+                    <td><button class="btn-edit-task" type="button" aria-label="Edit task"><i class="bi bi-pencil-fill"></i></button></td>
+                    <td><button class="delete-task-btn" type="button" aria-label="Archive task"><i class="bi bi-trash3-fill"></i></button></td>
                 </tr>`;
             listEl.insertAdjacentHTML("beforeend", html);
         });
