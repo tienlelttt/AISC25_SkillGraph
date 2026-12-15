@@ -348,7 +348,7 @@
       <div class="modal-content-container" style="width: 700px; max-width: 95%;">
         <div class="modal-header">
           <h3>Create New Project</h3>
-          <button id="modal-close-btn-project" class="close-btn">
+          <button id="modal-close-btn-project" type="button" class="close-btn" aria-label="Close project form">
             <i class="bi bi-x-lg"></i>
           </button>
         </div>
@@ -357,11 +357,11 @@
         </p>
         <h4 style="margin-top: 0; margin-bottom: 8px;">Project Information</h4>
           <div class="form-group">
-            <label>Project Name *</label>
+            <label for="project-name">Project Name *</label>
             <input type="text" id="project-name" placeholder="e.g., AI Chatbot Development">
           </div>
           <div class="form-group">
-            <label>Client Name *</label>
+            <label for="client-name">Client Name *</label>
             <input type="text" id="client-name" placeholder="e.g., TechCorp Inc.">
           </div>
           <div class="form-group">
@@ -373,16 +373,16 @@
             <input type="number" id="project-budget" placeholder="e.g., 50000">
           </div>
           <div class="form-group">
-            <label>Project Description *</label>
+            <label for="project-desc">Project Description *</label>
             <textarea id="project-desc" rows="3" placeholder="Describe the project goals..."></textarea>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label>Start Date *</label>
+              <label for="start-date">Start Date *</label>
               <input type="text" id="start-date" placeholder="dd/mm/yyyy">
             </div>
             <div class="form-group">
-              <label>End Date *</label>
+              <label for="end-date">End Date *</label>
               <input type="text" id="end-date" placeholder="dd/mm/yyyy">
             </div>
           </div>
@@ -411,7 +411,7 @@
       <div id="modal-content-task" class="modal-content-container">
         <div class="modal-header">
           <h3 id="task-modal-title">Add New Task</h3>
-          <button id="modal-close-btn-task" class="close-btn">
+          <button id="modal-close-btn-task" type="button" class="close-btn" aria-label="Close task form">
             <i class="bi bi-x-lg"></i>
           </button>
         </div>
@@ -465,7 +465,7 @@
                 <h2 id="modal-emp-name">Employee Name</h2>
                 <span id="modal-emp-status" class="status-badge">Available</span>
             </div>
-            <button class="close-btn-custom" onclick="document.getElementById('empDetailsModal').style.display='none'">
+            <button type="button" class="close-btn-custom" aria-label="Close employee details" onclick="document.getElementById('empDetailsModal').style.display='none'">
                 <i class="bi bi-x-lg"></i>
             </button>
         </div>
