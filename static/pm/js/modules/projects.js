@@ -85,7 +85,7 @@ async function fetchAndRenderProjects() {
                            View Details
                         </a>
 
-                        <button class="delete-project-btn" data-project-id="${escapeHtml(projectId)}" data-project-name="${escapeHtml(projectName)}">
+                        <button class="delete-project-btn" type="button" aria-label="Archive project" data-project-id="${escapeHtml(projectId)}" data-project-name="${escapeHtml(projectName)}">
                             <i class="bi bi-trash3-fill"></i>
                         </button>
                     </div>
