@@ -61,15 +61,26 @@ export function initTasks() {
     document.getElementById("modal-cancel-btn-task")?.addEventListener("click", closeTaskModal);
     document.getElementById("modal-save-task-btn")?.addEventListener("click", saveTaskHandler);
 
-    // Nút Back trong Detail View
-    document.querySelectorAll(".back-to-task-list-btn").forEach(btn => {
-        btn.addEventListener("click", event => {
+    document.querySelectorAll('.back-to-task-list-btn').forEach(button => {
+        button.addEventListener('click', async event => {
             event.preventDefault();
-            switchScreen("project-detail-view");
+            const taskId = state.currentTaskId;
+            switchScreen('project-detail-view');
             setState('currentTaskId', null);
             if (state.currentProjectId) {
-                loadProjectDetails(state.currentProjectName, state.currentProjectId);
+                await loadProjectDetails(state.currentProjectName, state.currentProjectId);
             }
+            const activeList = document.querySelector('#project-detail-view.active');
+            if (!activeList) return;
+            const taskLink = activeList.querySelector(`[data-task-id="${CSS.escape(taskId)}"] .view-details`);
+            (taskLink || activeList.querySelector('#back-to-dashboard-btn')).focus();
+        });
+    });
+    document.querySelectorAll('.fullscreen-modal').forEach(panel => {
+        panel.addEventListener('keydown', event => {
+            if (event.key !== 'Escape') return;
+            const closeTeam = panel.querySelector('#team-detail-panel.open #close-team-panel');
+            (closeTeam || panel.querySelector('.back-to-task-list-btn')).click();
         });
     });
 
