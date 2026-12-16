@@ -177,13 +177,13 @@
           </div>
         </section>
 
-        <section id="task-chat-assistant" class="screen fullscreen-modal">
+        <section id="task-chat-assistant" class="screen fullscreen-modal" role="dialog" aria-modal="true" aria-labelledby="chat-task-name">
           <div class="chat-header">
             <div>
               <span class="ai-assistant-tag">AI Task Assistant</span>
-              <h2 class="page-title" id="chat-task-name">Task Name</h2>
+              <h2 class="page-title" id="chat-task-name" tabindex="-1">Task Name</h2>
             </div>
-            <button class="btn btn-icon back-to-task-list-btn"><i class="fas fa-times"></i></button>
+            <button type="button" class="btn btn-icon back-to-task-list-btn" aria-label="Back to task list"><i class="fas fa-times"></i></button>
           </div>
           <div class="ai-assistant-layout">
             <div class="ai-chat-section">
@@ -251,13 +251,13 @@
           </footer>
         </section>
 
-        <section id="task-details" class="screen fullscreen-modal">
+        <section id="task-details" class="screen fullscreen-modal" role="dialog" aria-modal="true" aria-labelledby="task-detail-title">
           <div class="detail-header">
             <div>
-              <h2 class="page-title" id="task-detail-title">Task Name...</h2>
+              <h2 class="page-title" id="task-detail-title" tabindex="-1">Task Name...</h2>
               <span class="status-tag" id="task-detail-status-badge" style="margin-left: 10px;">Status</span>
             </div>
-            <button class="btn btn-icon back-to-task-list-btn">
+            <button type="button" class="btn btn-icon back-to-task-list-btn" aria-label="Back to task list">
               <i class="fas fa-times"></i>
             </button>
           </div>

@@ -17,6 +17,11 @@ export function switchScreen(targetId) {
         }
     }
 
+    const fullscreen = target?.classList.contains('fullscreen-modal') ?? false;
+    document.querySelector('.pm-page .sidebar').inert = fullscreen;
+    document.querySelector('.pm-page .skip-link').inert = fullscreen;
+    if (fullscreen) target.querySelector('.page-title').focus();
+
     const destination = targetId === 'employee-hub-view' ? 'nav-employees' : 'nav-projects';
     document.querySelectorAll('.nav-item').forEach(item => {
         const active = item.id === destination;
