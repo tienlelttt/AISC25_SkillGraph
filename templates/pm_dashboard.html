@@ -188,7 +188,7 @@
           <div class="ai-assistant-layout">
             <div class="ai-chat-section">
               <div class="chat-container">
-                <div class="chat-area">
+                <div class="chat-area" role="log" aria-label="Task assistant conversation">
                   <div class="message-group">
                     <p class="message-time">System</p>
                     <div class="chat-bubble chat-ai">
@@ -198,8 +198,8 @@
                 </div>
                 <div class="chat-input-area">
                   <div class="input-field">
-                    <input type="text" id="ai-chat-input" placeholder="Type requirements...">
-                    <button class="send-btn" id="ai-chat-send-btn"><i class="fas fa-paper-plane"></i></button>
+                    <input type="text" id="ai-chat-input" aria-label="Task requirements" placeholder="Type requirements...">
+                    <button class="send-btn" id="ai-chat-send-btn" type="button" aria-label="Send requirements"><i class="fas fa-paper-plane"></i></button>
                   </div>
                 </div>
               </div>
@@ -212,7 +212,7 @@
                 </div>
                 <div class="skills-container" id="ai-skills-container"></div>
                 <div class="skill-input-container" style="margin-top:10px; display:flex; gap:5px;">
-                  <input type="text" id="ai-add-skill-input" placeholder="Add skill manually..." class="skill-input">
+                  <input type="text" id="ai-add-skill-input" aria-label="Skill name" placeholder="Add skill manually..." class="skill-input">
                   <button id="ai-add-skill-btn" class="add-skill-btn">Add</button>
                 </div>
                 <div class="find-teams-container" style="margin-top:15px; display:flex; flex-direction:column; gap:10px;">

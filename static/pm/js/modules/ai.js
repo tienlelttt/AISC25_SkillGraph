@@ -127,13 +127,13 @@ const html = `
 
             <div style="display:flex; align-items:center; gap:5px;">
                 <span class="text-xs text-gray-500">Level:</span>
-                <input type="number" class="skill-level-input" value="${l}" step="0.5" min="1" max="5"
+                <input type="number" class="skill-level-input" aria-label="Required level for ${escapeHtml(name)}" value="${l}" step="0.5" min="1" max="5"
                     style="width: 50px; padding: 4px; border: 1px solid #d1d5db; border-radius: 4px; text-align: center;">
             </div>
 
             <div style="display:flex; align-items:center; gap:5px;">
                 <span class="text-xs text-gray-500">Priority:</span>
-                <select class="skill-priority-input" style="width: 45px; padding: 4px; border: 1px solid #d1d5db; border-radius: 4px; cursor: pointer;">
+                <select class="skill-priority-input" aria-label="Priority for ${escapeHtml(name)}" style="width: 45px; padding: 4px; border: 1px solid #d1d5db; border-radius: 4px; cursor: pointer;">
                     <option value="3" ${p === 3 ? 'selected' : ''}>3</option>
                     <option value="2" ${p === 2 ? 'selected' : ''}>2</option>
                     <option value="1" ${p === 1 ? 'selected' : ''}>1</option>
@@ -141,7 +141,7 @@ const html = `
                 </select>
             </div>
 
-            <button class="btn-icon delete-skill-btn" style="background:none; border:none; cursor:pointer;">
+            <button type="button" class="btn-icon delete-skill-btn" aria-label="Remove ${escapeHtml(name)}" style="background:none; border:none; cursor:pointer;">
                 <i class="fas fa-trash-alt text-red-500"></i>
             </button>
         </div>
@@ -224,7 +224,7 @@ async function sendChatMessage() {
 
     try {
         const res = await API.chatAnalyze(state.currentTaskId, message, state.currentTaskName);
-        loadingBubble.remove();
+        loadingBubble.parentElement.remove();
         appendChatBubble(res.reply, 'ai');
 
         if (res.skills_suggested && res.skills_suggested.length > 0) {
