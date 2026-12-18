@@ -20,6 +20,7 @@ export function initAI() {
     document.getElementById('find-teams-btn')?.addEventListener('click', handleFindTeams);
     document.getElementById('close-team-panel')?.addEventListener('click', () => {
         document.getElementById('team-detail-panel').classList.remove('open');
+        document.querySelector('.coverage-card.selected')?.focus();
     });
     document.getElementById('assign-team-btn')?.addEventListener('click', handleAssignTeam);
 }
@@ -274,25 +275,29 @@ export async function handleFindTeams() {
         }
 
         teams.forEach(team => {
-            const card = document.createElement('div');
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.setAttribute('aria-pressed', 'false');
             card.className = 'coverage-card';
             card.innerHTML = `
-                <div class="coverage-header">
-                    <h5 class="font-semibold">${team.teamName}</h5>
-                </div>
-                <div class="coverage-body">
-                    <p class="coverage-score">${team.skillMatch}%</p>
-                    <p class="text-xs text-gray-500">Skill Match</p>
-                    <p class="coverage-cost text-xl font-bold mt-2">${team.cost}</p>
-                    <p class="text-xs text-gray-400">Est. Cost</p>
-                </div>
-                <p class="text-xs text-gray-500 mt-3 text-center">${team.description}</p>
+                <span class="coverage-header">
+                    <strong>${escapeHtml(team.teamName)}</strong>
+                </span>
+                <span class="coverage-body">
+                    <strong class="coverage-score">${team.skillMatch}%</strong>
+                    <span>Skill match</span>
+                    <strong class="coverage-cost">${escapeHtml(team.cost)}</strong>
+                </span>
+                <span class="coverage-description">${escapeHtml(team.description)}</span>
             `;
 
             card.addEventListener('click', () => {
-                document.querySelectorAll('.coverage-card').forEach(c => c.classList.remove('selected'));
-                card.classList.add('selected');
+                container.querySelectorAll('.coverage-card').forEach(option => {
+                    option.classList.toggle('selected', option === card);
+                    option.setAttribute('aria-pressed', String(option === card));
+                });
                 showTeamDetailPanel(team);
+                document.getElementById('close-team-panel').focus();
             });
 
             container.appendChild(card);
