@@ -81,6 +81,13 @@ Gemini trả dữ liệu theo schema. Backend đối chiếu tên với ontology
 
 Lộ trình học dựa trên nhu cầu của task đang chạy, đội được đề xuất và kỹ năng có nhu cầu trên các task còn hoạt động. Một đề xuất có thể đi kèm mentor và khóa học. Giao diện phân biệt liên kết trực tiếp, tìm kiếm trong danh mục và tài nguyên tham khảo công khai. Khoá LMS có thể khai báo URL HTTPS của khoá trong `data/reference/courses.json`. Mục LMS thiếu URL dùng tài nguyên công khai theo kỹ năng.
 
+## Thiết kế giao diện
+
+- Ba màn hình dùng chung bảng màu với nền `#F8FAFC`, chữ `#1E293B` và nút chính `#2563EB`. Các giá trị được định nghĩa trong [theme.css](../static/common/theme.css).
+- PM dùng điều hướng bên cạnh danh sách dự án trên desktop. Trên màn hình hẹp, điều hướng chuyển lên đầu và bảng công việc cuộn trong vùng riêng để giữ các cột nghiệp vụ. Hai cột của trợ lý AI xếp dọc trên điện thoại.
+- Nhân viên có hai tab cho lịch sử dự án và lộ trình học. Phím mũi tên chuyển tab, Escape đóng menu học tập hoặc hộp thoại gửi chứng chỉ, sau đó đưa tiêu điểm về nút mở. Trạng thái gửi chứng chỉ được thông báo trong vùng trạng thái.
+- Kích thước kiểm tra gồm 375, 768, 1024 và 1440 px. Thành phần dùng chung có chỉ báo tiêu điểm và giảm hiệu ứng chuyển động theo tùy chọn của hệ điều hành. Bố cục dựa trên gợi ý từ [UI/UX Pro Max](../.agents/skills/ui-ux-pro-max/SKILL.md).
+
 ## Tiêu chí nghiệm thu
 
 | Hạng mục | Kết quả cần đạt |
