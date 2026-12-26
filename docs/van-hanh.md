@@ -1,0 +1,28 @@
+# Vận hành và bảo trì SkillGraph
+
+Xem [hướng dẫn chạy thử](../README.md#chạy-thử-trên-máy) để cài ứng dụng và nạp dữ liệu mẫu.
+
+## Cấu hình ứng dụng
+
+- Ứng dụng đọc biến môi trường theo thứ tự ưu tiên từ tiến trình, `.env.local` đến `.env`. Neo4j driver được dùng chung theo vòng đời ứng dụng. Đặt `SESSION_COOKIE_SECURE=true` khi triển khai qua HTTPS.
+- Giao diện gọi API bằng đường dẫn tương đối, ví dụ `/api/v1/login`, để dùng cùng tên miền và cổng với ứng dụng.
+- Đặt `GEMINI_API_KEY` để bật gợi ý kỹ năng. Có thể chọn mô hình bằng `GEMINI_MODEL`. [Google AI Studio](https://aistudio.google.com/app/apikey)
+- Khi thêm kỹ năng chuẩn, cập nhật [từ điển kỹ năng](../data/reference/skill_ontology.csv) để ứng dụng đối chiếu kết quả từ Gemini.
+
+## Quản trị Neo4j và tài khoản
+
+- Mở [Neo4j Browser](http://localhost:17474/browser/) và kết nối tới `bolt://127.0.0.1:17687` bằng tài khoản `neo4j` và mật khẩu trong `.env.local`.
+- Chạy `.\.venv\Scripts\python.exe manage_db.py seed` để nạp 9 tệp CSV trong [data/sample](../data/sample). Có thể chạy lại để bổ sung dữ liệu mẫu còn thiếu. Dùng `manage_db.py init` nếu chỉ cần tạo schema.
+- Để tạo tài khoản Employee, thêm `--person-id` vào lệnh `manage_db.py account` và dùng email trùng với hồ sơ nhân viên.
+
+## Theo dõi và duy trì dữ liệu
+
+- Dùng `docker compose --env-file .env.local ps` để xem trạng thái container. Endpoint [health](http://127.0.0.1:5000/health) truy vấn Neo4j và trả HTTP 503 khi cơ sở dữ liệu không khả dụng.
+- Dữ liệu Neo4j nằm trong volume `skillgraph-aisc25_data`. Tùy chọn Compose `restart: unless-stopped` cho phép khởi động lại dịch vụ khi Docker chạy lại, trừ khi container đã được dừng thủ công. Khởi động dịch vụ bằng `docker compose --env-file .env.local up -d --wait`. Tùy chọn `docker compose down -v` xóa cả volume dữ liệu. [Docker volumes](https://docs.docker.com/engine/storage/volumes/), [Docker restart policies](https://docs.docker.com/engine/containers/start-containers-automatically/)
+
+## Sao lưu và phục hồi
+
+1. Sau thay đổi dữ liệu quan trọng hoặc trước khi nâng cấp, chạy `.\scripts\backup_db.ps1` từ thư mục dự án. Script tạm dừng Neo4j, ghi `neo4j.dump` và tệp kiểm tra SHA-256 vào `SkillGraphBackups` bên cạnh thư mục dự án, rồi khởi động lại dịch vụ. Giữ thêm một bản ở vị trí riêng có kiểm soát truy cập. [Neo4j offline dump](https://neo4j.com/docs/operations-manual/current/backup-restore/offline-backup/)
+2. Đối chiếu SHA-256 trước khi phục hồi. Dùng volume mới, gắn thư mục chứa dump vào `/backups` và nạp bằng `neo4j-admin database load neo4j --from-path=/backups`. Cấu hình tài khoản quản trị và mật khẩu Bolt cho container mới. Khởi động thử và đối chiếu dữ liệu trước khi chuyển ứng dụng sang volume đã phục hồi. [Neo4j Docker dump and load](https://neo4j.com/docs/operations-manual/current/docker/dump-load/)
+
+Khi dùng AuraDB Free để demo qua Internet, kiểm tra chính sách tạm dừng và xóa instance. Nếu instance còn ở trạng thái Paused, có thể thử Resume và tải snapshot. Nếu instance đã bị xóa, dùng dump đã lưu hoặc dữ liệu gốc để dựng lại. [Chính sách AuraDB Free](https://support.neo4j.com/s/article/17480821630355--Aura-Instance-Access-Issues-Understanding-Pausing-Resuming-and-Auto-Delete-Policy)
