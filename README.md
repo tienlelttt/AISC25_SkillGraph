@@ -18,6 +18,7 @@
 * [Mô tả luồng nghiệp vụ & Kiến trúc](#mô-tả-luồng-nghiệp-vụ--kiến-trúc)
 * [Kiểm thử ứng dụng](#kiểm-thử-ứng-dụng)
 * [Làm việc với nhánh develop](#làm-việc-với-nhánh-develop)
+* [Kỹ năng UI/UX](#kỹ-năng-uiux)
 * [Tài liệu phân tích và thiết kế](docs/phan-tich-thiet-ke.md)
 * [Ghi chú bảo trì](#ghi-chú-bảo-trì)
 
@@ -185,15 +186,28 @@ python -m pytest -q
 
 ## LÀM VIỆC VỚI NHÁNH DEVELOP
 
-`develop` là nhánh mặc định của dự án. Tạo nhánh công việc từ phiên bản mới nhất và mở pull request về `develop`.
+Xem [quy tắc đóng góp và viết commit](CONTRIBUTING.md).
+
+`develop` là nhánh tích hợp. Bắt đầu từ bản mới nhất và đặt tên nhánh theo mục đích. Dùng `feat/` cho tính năng, `fix/` cho sửa lỗi, `chore/` cho công cụ hoặc cấu hình.
 
 ```powershell
 git switch develop
 git pull --ff-only origin develop
-git switch -c feature/ten-cong-viec
+git switch -c feat/ten-cong-viec
 ```
 
-Chạy kiểm thử trước khi mở pull request. Để kiểm thử có ghi dữ liệu, dùng bản Neo4j riêng đã nạp dữ liệu mẫu. Giữ tài khoản, khóa API, tệp môi trường thực và bản dump ở máy hoặc kho lưu trữ riêng.
+1. **Chuẩn bị**. Tách thay đổi công cụ hoặc phụ thuộc khỏi thay đổi nghiệp vụ để có thể review riêng.
+2. **Triển khai**. Giữ commit theo một mục đích. Đưa PR về `develop`. Nếu PR giao diện dựa trên PR công cụ, đặt nhánh công cụ làm đích review tạm thời và đổi về `develop` sau khi PR công cụ đã merge.
+3. **Kiểm thử và review**. Ghi kết quả kiểm thử trong PR. Dùng Neo4j riêng cho các test có ghi dữ liệu. Kiểm tra danh sách tệp staged và `git diff --cached --check` trước khi push.
+4. **Giữ bí mật cục bộ**. Dùng `.env.example` cho mẫu. Để khóa API, mật khẩu, `.env.local`, bản dump và tệp kiểm thử riêng ngoài commit.
+
+## KỸ NĂNG UI/UX
+
+[UI/UX Pro Max](.agents/skills/ui-ux-pro-max/SKILL.md) nằm trong thư mục kỹ năng của repo. Thông tin [nguồn và phiên bản](.agents/skills/ui-ux-pro-max/UPSTREAM.md) đi kèm bản cài.
+
+```powershell
+python .\.agents\skills\ui-ux-pro-max\scripts\search.py "internal workforce dashboard accessible light" --design-system --density 7 -p SkillGraph
+```
 
 ## GHI CHÚ BẢO TRÌ
 
