@@ -198,8 +198,10 @@ def test_evidence_download_and_single_approval(graph_clients):
         assert approved.status_code == 200, approved.text
     assert rid not in {row["requestId"] for row in pm.get("/api/pending-requests").json()}
     endpoint = f"/api/notifications/{person['id']}"
-    assert len(employee.post(endpoint).json()) == 1
-    assert employee.post(endpoint).json() == []
+    first, second = (employee.post(endpoint).json() for _ in range(2))
+    assert first[0]["unread"] is True
+    assert "Test certificate" in first[0]["message"]
+    assert second == [{**item, "unread": False} for item in first]
     assert employee.post("/api/v1/logout").status_code == 204
     assert employee.get("/api/v1/session").status_code == 401
 
@@ -394,7 +396,7 @@ def test_skill_cap_and_history_survive_archiving(graph_clients):
     rating = next(item for item in employee.get(profile + "/skills").json() if item["skill_name"] == person["skill"])
     assert rating["score"] == 5
     assert rating["trend"] == 0
-    assert "được cộng" not in employee.post(f"/api/notifications/{person['id']}").json()[0]
+    assert "được cộng" not in employee.post(f"/api/notifications/{person['id']}").json()[0]["message"]
 
     assert pm.delete(task).status_code == 200
     assert pm.get(task).status_code == 404

@@ -168,8 +168,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     await showTab(tabs[0]);
     try {
-        const messages = await apiFetch('/api/notifications/' + encodeURIComponent(id), { method: 'POST' });
-        if (messages.length) feedback.textContent = messages.join('\n\n');
+        const notifications = await apiFetch('/api/notifications/' + encodeURIComponent(id), { method: 'POST' });
+        const unread = notifications.filter(item => item.unread);
+        if (unread.length) feedback.textContent = unread.map(item => item.message).join('\n\n');
+        const history = document.getElementById('notification-history');
+        history.hidden = !notifications.length;
+        history.querySelector('ul').replaceChildren(...notifications.map(item => {
+            const entry = document.createElement('li');
+            entry.textContent = new Date(item.date).toLocaleDateString('vi-VN') + ' · ' + item.message;
+            return entry;
+        }));
     } catch (error) {
         feedback.textContent = error.message;
     }

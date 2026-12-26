@@ -168,10 +168,12 @@ def check_notifications(personId: str, driver: Driver, account=Depends(require_e
             SET p.notificationLock = true
             REMOVE p.notificationLock
             WITH p
-            MATCH (p)-[r:HAS_NOTIF]->(n:Notification)
-            WITH r, n, n.message AS message ORDER BY n.date
-            DELETE r, n
-            RETURN message
+            MATCH (p)-[:HAS_NOTIF]->(n:Notification)
+            WITH n ORDER BY n.date DESC LIMIT 50
+            WITH n, n.readAt IS NULL AS unread
+            SET n.readAt = coalesce(n.readAt, datetime())
+            RETURN n.message AS message, n.date.epochMillis AS date, unread
+            ORDER BY n.date DESC
             """,
             id=personId,
-        ).value()
+        ).data()
