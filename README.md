@@ -186,6 +186,8 @@ python -m pytest -q
 
 ## LÀM VIỆC VỚI NHÁNH DEVELOP
 
+Xem [quy tắc đóng góp và viết commit](CONTRIBUTING.md).
+
 `develop` là nhánh tích hợp. Bắt đầu từ bản mới nhất và đặt tên nhánh theo mục đích. Dùng `feat/` cho tính năng, `fix/` cho sửa lỗi, `chore/` cho công cụ hoặc cấu hình.
 
 ```powershell
