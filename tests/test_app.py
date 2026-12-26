@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 
 from skillgraph.config import DATABASE, ROOT, create_driver
 from skillgraph.application import app
+from skillgraph.api import auth
 from skillgraph.services.capacity import Schedule, fits_capacity
 from skillgraph.services.course_catalog import COURSES, get_courses_for_gaps
 from skillgraph.services.skill_analysis import ONTOLOGY, analyze_skills
@@ -85,6 +86,37 @@ def test_anonymous_access_requires_a_session(offline_client):
         "/api/v1/login", json={"email": "pm@skillgraph.vn", "password": "invalid"}
     )
     assert response.status_code == 503
+
+
+def test_login_attempts_reset_after_the_window(monkeypatch):
+    now = [0]
+    monkeypatch.setattr(auth, "LOGIN_ATTEMPTS", {})
+    monkeypatch.setattr(auth, "monotonic", lambda: now[0])
+    for _ in range(auth.LOGIN_LIMIT):
+        auth.count_login_attempt(("a@example.test", "1"))
+    with pytest.raises(HTTPException) as caught:
+        auth.count_login_attempt(("a@example.test", "1"))
+    assert caught.value.status_code == 429
+    auth.count_login_attempt(("a@example.test", "2"))
+    now[0] = auth.LOGIN_WINDOW
+    auth.count_login_attempt(("a@example.test", "1"))
+
+
+def test_repeated_wrong_passwords_are_blocked(graph_clients):
+    email = f"locked-{secrets.token_hex(4)}@example.test"
+    password = secrets.token_urlsafe(24)
+    with create_driver() as driver, driver.session(database=DATABASE) as session:
+        save_account(session, email, password, "Locked PM")
+    with TestClient(app) as client:
+        def sign_in(value):
+            return client.post("/api/v1/login", json={"email": email, "password": value})
+        assert sign_in(password).status_code == 200
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            codes = [response.status_code for response in pool.map(sign_in, ["wrong"] * 8)]
+        assert sorted(codes) == [401] * 5 + [429] * 3
+        blocked = sign_in(password)
+        assert blocked.status_code == 429
+        assert int(blocked.headers["retry-after"]) > 0
 
 
 def test_optimizer_uses_consistent_scores_and_priorities():
