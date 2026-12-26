@@ -61,16 +61,19 @@ def write_task_skills(tx, task_id, skills):
         """
         MATCH (t:Task {taskId: $id})
         UNWIND $skills AS item
-        OPTIONAL MATCH (legacy:Skill {skillName: item.skillName})
-        WITH t, item, head(collect(legacy)) AS legacy
-        OPTIONAL MATCH (canonical:Skill {skill_name: item.skillName})
-        WITH t, item, coalesce(canonical, legacy) AS existing
+        // A name typed in another letter case must reuse the skill employees already have.
+        OPTIONAL MATCH (known:Skill)
+        WHERE toLower(coalesce(known.skill_name, known.skillName)) = toLower(item.skillName)
+        WITH t, item, known
+        ORDER BY CASE WHEN known.skill_name = item.skillName THEN 0
+                      WHEN known.skill_name IS NOT NULL THEN 1 ELSE 2 END, known.skill_name
+        WITH t, item, head(collect(known)) AS existing
         FOREACH (_ IN CASE WHEN existing IS NULL THEN [1] ELSE [] END |
             MERGE (:Skill {skill_name: item.skillName})
         )
         WITH t, item, existing
         OPTIONAL MATCH (canonical:Skill {skill_name: item.skillName})
-        WITH t, item, coalesce(canonical, existing) AS s
+        WITH t, item, coalesce(existing, canonical) AS s
         SET s.skill_type = coalesce(item.skill_type, s.skill_type),
             s.detail_category = coalesce(item.detail_category, s.detail_category)
         MERGE (t)-[r:REQUIRES]->(s)
@@ -192,8 +195,8 @@ def complete_task(tx, task_id):
         WITH DISTINCT t, p
         OPTIONAL MATCH (t)-[r:REQUIRES]->(required:Skill)
         OPTIONAL MATCH (p)-[h:HAS_SKILL]->(owned:Skill)
-        WHERE coalesce(owned.skill_name, owned.skillName) =
-              coalesce(required.skill_name, required.skillName)
+        WHERE toLower(coalesce(owned.skill_name, owned.skillName)) =
+              toLower(coalesce(required.skill_name, required.skillName))
         WITH p, h, max(coalesce(r.priority, 1)) AS priority,
              coalesce(owned.skill_name, owned.skillName) AS name
         RETURN p.personId AS id,

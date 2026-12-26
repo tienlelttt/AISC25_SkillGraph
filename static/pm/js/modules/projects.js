@@ -248,23 +248,27 @@ async function handleCreateProject() {
 
     // 2. Quét danh sách Task con
     const tasks = [];
-    const taskCards = document.querySelectorAll('#task-list-container .task-card');
+    const taskCards = [...document.querySelectorAll('#task-list-container .task-card')];
+    const unnamed = taskCards.map(card => card.querySelector('.sub-task-name')).find(input => !input.value.trim());
+    if (unnamed) {
+        alert("Vui lòng nhập tên cho mọi task, hoặc xóa task không dùng.");
+        unnamed.focus();
+        return;
+    }
 
     taskCards.forEach(card => {
-        const tName = card.querySelector('.sub-task-name').value;
+        const tName = card.querySelector('.sub-task-name').value.trim();
         const tStart = card.querySelector('.sub-start-date').value;
         const tEnd = card.querySelector('.sub-end-date').value;
 
-        if (tName) {
-            tasks.push({
-                taskName: tName,
-                teamSize: parseInt(card.querySelector('.sub-team-size').value) || 1,
-                workloadHours: Number(card.querySelector('.sub-workload').value || 0),
-                difficulty: card.querySelector('.sub-difficulty').value,
-                taskStartDate: tStart ? formatDMYtoYMD(tStart) : formatDMYtoYMD(startDate),
-                taskEndDate: tEnd ? formatDMYtoYMD(tEnd) : formatDMYtoYMD(endDate)
-            });
-        }
+        tasks.push({
+            taskName: tName,
+            teamSize: parseInt(card.querySelector('.sub-team-size').value) || 1,
+            workloadHours: Number(card.querySelector('.sub-workload').value || 0),
+            difficulty: card.querySelector('.sub-difficulty').value,
+            taskStartDate: tStart ? formatDMYtoYMD(tStart) : formatDMYtoYMD(startDate),
+            taskEndDate: tEnd ? formatDMYtoYMD(tEnd) : formatDMYtoYMD(endDate)
+        });
     });
 
     // 3. Tạo Payload gửi Backend
