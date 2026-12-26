@@ -137,31 +137,12 @@ function renderSidebarSkills(skills) {
         return '<p class="loading-error" style="text-align: center; padding: 20px;">No project history (In-Progress/Completed).</p>';
     }
 
-    // 2. Hàm helper (Neo4j Date - Giữ nguyên)
-    const getYearString = (project) => {
-        // (Logic hàm này giữ nguyên)
-        const startDate = project.pStartDate;
-        const endDate = project.pEndDate;
-        try {
-            let startYear = null;
-            let endYear = null;
-            if (startDate && startDate._Date__year !== undefined) {
-                startYear = startDate._Date__year;
-            }
-            if (endDate && endDate._Date__year !== undefined) {
-                endYear = endDate._Date__year;
-            }
-            if (startYear && endYear) {
-                return startYear === endYear ? `(${startYear})` : `(${startYear} - ${endYear})`;
-            } else if (startYear) {
-                return `(${startYear})`;
-            } else if (endYear) {
-                return `(${endYear})`;
-            }
-        } catch (e) { console.error('Lỗi xử lý Neo4j date:', e); }
-        return '(N/A)';
+    const getYearString = ({ pStartDate, pEndDate }) => {
+        const startYear = /^\d{4}(?=-)/.exec(pStartDate)?.[0];
+        const endYear = /^\d{4}(?=-)/.exec(pEndDate)?.[0];
+        if (startYear && endYear && startYear !== endYear) return `(${startYear} – ${endYear})`;
+        return startYear || endYear ? `(${startYear || endYear})` : '';
     };
-
     // 3. Bắt đầu render HTML
     let html = `<div class="project-list history-list">`;
 
@@ -394,7 +375,7 @@ function _renderSkillCard_NEW(skill, allMentors, allCourses) {
         taskContextHtml = `
         <div class="task-context" style="margin-top: 6px; font-size: 12px; color: #666; display: flex; align-items: center; gap: 6px;">
             <span class="material-symbols-outlined" style="font-size: 14px; vertical-align: middle;">assignment</span>
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 550px;">${displayText}</span>
+            <span class="task-context-name">${displayText}</span>
         </div>`;
     }
 
@@ -406,10 +387,10 @@ function _renderSkillCard_NEW(skill, allMentors, allCourses) {
 
                 <div class="skill-header" style="display: flex; justify-content: space-between; align-items: center;">
 
-                    <div style="display: flex; flex-direction: column; flex-grow: 1; margin-right: 10px;">
-                        <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="skill-heading">
+                        <div class="skill-title-row">
                             <div class="skill-name" style="font-weight: 700; font-size: 16px; color: var(--text-color); line-height: 1.2;">${escapeHtml(skill.skillName)}</div>
-                            <div class="skill-metrics" style="display: flex; align-items: center; gap: 8px;">
+                            <div class="skill-metrics">
                                 <span class="skill-level" style="display: flex; align-items: center;">${skill.currentLevel.toFixed(1)}/5 → ${skill.requiredLevel.toFixed(1)}/5</span>
                                 <span class="gap-badge" style="display: flex; align-items: center;">Gap: ${(skill.requiredLevel - skill.currentLevel).toFixed(1)}</span>
                             </div>
@@ -417,39 +398,26 @@ function _renderSkillCard_NEW(skill, allMentors, allCourses) {
                         ${taskContextHtml}
                     </div>
 
-                    <div class="action-menu" style="flex-shrink: 0; position: relative;">
-                        <div class="menu-toggle" style="cursor: pointer; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid #e5e7eb; transition: background 0.2s;">
-                            <span class="material-symbols-outlined" style="color: #666;">more_vert</span>
-                        </div>
-
-                        <div class="dropdown-menu" style="
-                            position: absolute;
-                            right: 0;
-                            top: 100%;
-                            width: 180px;
-                            background: white;
-                            border-radius: 8px;
-                            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-                            border: 1px solid #eee;
-                            padding: 5px 0;
-                            z-index: 9999;
-                            display: none; /* JS sẽ toggle cái này */
-                        ">
-                            <div class="menu-item" data-action="mentors" style="padding: 10px 15px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: 0.2s; font-size: 13px; color: #444;">
-                                <span class="material-symbols-outlined" style="font-size: 18px; color: #555;">person</span> Mentors
-                            </div>
-                            <div class="menu-item" data-action="lms" style="padding: 10px 15px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: 0.2s; font-size: 13px; color: #444;">
-                                <span class="material-symbols-outlined" style="font-size: 18px; color: #555;">school</span> LMS Courses
-                            </div>
-                            <div class="menu-item" data-action="external" style="padding: 10px 15px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: 0.2s; font-size: 13px; color: #444;">
-                                <span class="material-symbols-outlined" style="font-size: 18px; color: #555;">menu_book</span> External
-                            </div>
+                    <div class="action-menu">
+                        <button type="button" class="menu-toggle" aria-label="Learning options" aria-expanded="false">
+                            <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
+                        </button>
+                        <div class="dropdown-menu">
+                            <button type="button" class="menu-item" data-action="mentors">
+                                <span class="material-symbols-outlined" aria-hidden="true">person</span> Mentors
+                            </button>
+                            <button type="button" class="menu-item" data-action="lms">
+                                <span class="material-symbols-outlined" aria-hidden="true">school</span> LMS courses
+                            </button>
+                            <button type="button" class="menu-item" data-action="external">
+                                <span class="material-symbols-outlined" aria-hidden="true">menu_book</span> External courses
+                            </button>
                         </div>
                     </div>
 
                 </div>
 
-                <div class="content-section" data-content="mentors" style="margin-top: 15px; display: none; border-top: 1px dashed #eee; padding-top: 10px;">
+                <div class="content-section" data-content="mentors" style="margin-top: 15px; border-top: 1px dashed #eee; padding-top: 10px;">
                     <div style="font-weight: 600; font-size: 13px; color: #2d3436; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
                         <span class="material-symbols-outlined" style="font-size: 16px; color: #0984e3;">group</span>
                         Recommended Mentors
@@ -457,7 +425,7 @@ function _renderSkillCard_NEW(skill, allMentors, allCourses) {
                     <div class="mentors-list">${_renderMentorsList(mentorsForThisSkill)}</div>
                 </div>
 
-                <div class="content-section" data-content="lms" style="margin-top: 15px; display: none; border-top: 1px dashed #eee; padding-top: 10px;">
+                <div class="content-section" data-content="lms" style="margin-top: 15px; border-top: 1px dashed #eee; padding-top: 10px;">
                     <div style="font-weight: 600; font-size: 13px; color: #2d3436; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
                         <span class="material-symbols-outlined" style="font-size: 16px; color: #00b894;">school</span>
                         Internal LMS Courses
@@ -465,7 +433,7 @@ function _renderSkillCard_NEW(skill, allMentors, allCourses) {
                     <div class="courses-list">${_renderLmsCourses(lmsCoursesForThisSkill)}</div>
                 </div>
 
-                <div class="content-section" data-content="external" style="margin-top: 15px; display: none; border-top: 1px dashed #eee; padding-top: 10px;">
+                <div class="content-section" data-content="external" style="margin-top: 15px; border-top: 1px dashed #eee; padding-top: 10px;">
                     <div style="font-weight: 600; font-size: 13px; color: #2d3436; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
                         <span class="material-symbols-outlined" style="font-size: 16px; color: #6c5ce7;">language</span>
                         External Courses
@@ -554,65 +522,3 @@ export {
     renderSidebarProfile,
     renderSidebarSkills
 };
-
-// =================================================================
-// === 5. KÍCH HOẠT TÍNH NĂNG MENU & TAB (EVENT LISTENER) ===
-// Copy đoạn này dán vào CUỐI file render-pages.js
-// =================================================================
-
-document.addEventListener('click', function(e) {
-
-    // --- 1. XỬ LÝ NÚT 3 CHẤM (TOGGLE MENU) ---
-    const toggleBtn = e.target.closest('.menu-toggle');
-    if (toggleBtn) {
-        const dropdown = toggleBtn.parentElement.querySelector('.dropdown-menu');
-        if (dropdown) {
-            const isVisible = dropdown.style.display === 'block';
-            // Đóng tất cả menu khác
-            document.querySelectorAll('.dropdown-menu').forEach(menu => menu.style.display = 'none');
-            // Toggle menu hiện tại
-            if (!isVisible) dropdown.style.display = 'block';
-        }
-        return;
-    }
-
-    // --- 2. XỬ LÝ BẤM RA NGOÀI (ĐÓNG MENU) ---
-    if (!e.target.closest('.action-menu')) {
-        document.querySelectorAll('.dropdown-menu').forEach(menu => {
-            menu.style.display = 'none';
-        });
-    }
-
-    // --- 3. XỬ LÝ CHỌN MỤC TRONG MENU (TOGGLE NỘI DUNG) ---
-    const menuItem = e.target.closest('.menu-item');
-    if (menuItem) {
-        const action = menuItem.getAttribute('data-action'); // mentors, lms, external
-        const skillContent = menuItem.closest('.skill-content');
-
-        if (skillContent) {
-            // Tìm phần nội dung mục tiêu
-            const targetSection = skillContent.querySelector(`.content-section[data-content="${action}"]`);
-
-            if (targetSection) {
-                // [QUAN TRỌNG] Kiểm tra xem nó đang hiện hay ẩn TRƯỚC khi reset
-                const isCurrentlyVisible = targetSection.style.display === 'block';
-
-                // Bước 1: Ẩn TẤT CẢ các nội dung khác trong skill này
-                skillContent.querySelectorAll('.content-section').forEach(section => {
-                    section.style.display = 'none';
-                });
-
-                // Bước 2: Toggle
-                // - Nếu ban đầu nó chưa hiện -> Giờ hiện nó lên.
-                // - Nếu ban đầu nó ĐANG hiện -> Bước 1 đã ẩn nó rồi, ta không làm gì thêm (nghĩa là tắt đi).
-                if (!isCurrentlyVisible) {
-                    targetSection.style.display = 'block';
-                }
-            }
-        }
-
-        // Đóng menu sau khi chọn
-        const dropdown = menuItem.closest('.dropdown-menu');
-        if (dropdown) dropdown.style.display = 'none';
-    }
-});

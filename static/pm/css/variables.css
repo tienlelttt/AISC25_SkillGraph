@@ -3,14 +3,14 @@
 /* ======================= */
 :root {
   /* --- MÀU CHỦ ĐẠO (SET 2) --- */
-  --primary-blue: #4f46e5;
-  --light-blue: #eef2ff;
-  --primary-text: #1f2f37;
-  --secondary-text: #6b7280;
-  --border-color: #e5e7eb;
-  --bg-color: #f9fafb;
-  --card-bg: #ffffff;
-  --danger-red: #ef4444;
+  --primary-blue: var(--sg-primary);
+  --light-blue: var(--sg-primary-soft);
+  --primary-text: var(--sg-ink);
+  --secondary-text: var(--sg-muted);
+  --border-color: var(--sg-line);
+  --bg-color: var(--sg-bg);
+  --card-bg: var(--sg-surface);
+  --danger-red: var(--sg-danger);
 
   --accent-blue: #3b82f6;
   --accent-blue-hover: #2563eb;
@@ -36,8 +36,8 @@
   --color-text-lighter: #80868b;
 
   --color-bg-light: #f8f9fa;
-  --color-border: #e5e7eb; /* Đồng bộ với border-color trên */
-  --color-sidebar-bg: #ffffff;
+  --color-border: var(--sg-line); /* Đồng bộ với border-color trên */
+  --color-sidebar-bg: var(--sg-surface);
 
   /* Status Colors (Set 1 Alias) */
   --status-assigned-bg: #e3f2fd;
@@ -51,8 +51,8 @@
 
   /* Chat & Stats Colors */
   --chat-user-bg: #1a73e8;
-  --chat-user-color: #ffffff;
-  --chat-ai-bg: #ffffff;
+  --chat-user-color: var(--sg-surface);
+  --chat-ai-bg: var(--sg-surface);
   --chat-ai-color: var(--color-text-dark);
 
   --stats-purple-bg: #f3e8fd;
