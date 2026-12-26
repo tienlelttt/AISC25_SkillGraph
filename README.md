@@ -56,6 +56,8 @@ docker compose --env-file .env.local up -d --wait
 .\.venv\Scripts\python.exe main.py
 ```
 
+Với dữ liệu thật, thay lệnh `seed` bằng [lệnh nhập nhân viên từ CSV](docs/van-hanh.md#quản-trị-neo4j-và-tài-khoản).
+
 Nhập mật khẩu tài khoản PM theo lời nhắc, tối thiểu 12 ký tự. Sau đó mở [SkillGraph](http://127.0.0.1:5000) và đăng nhập bằng tài khoản vừa tạo.
 
 ## Kiểm thử

@@ -1,4 +1,5 @@
 
+import csv
 import os
 import secrets
 from datetime import date, timedelta
@@ -15,7 +16,7 @@ from skillgraph.application import app
 from skillgraph.services.capacity import Schedule, fits_capacity
 from skillgraph.services.course_catalog import COURSES, get_courses_for_gaps
 from skillgraph.services.skill_analysis import analyze_skills
-from skillgraph.tools.database_admin import create_schema, save_account
+from skillgraph.tools.database_admin import create_schema, import_employees, save_account
 from skillgraph.services.team_optimizer import calculate_final_match_score, solve_team_optimization_milp
 
 
@@ -407,3 +408,58 @@ def test_skill_cap_and_history_survive_archiving(graph_clients):
     assert entries[0]["status"] == "Completed"
     assert entries[0]["archived"] is True
     assert "(+0.05)" in entries[0]["feedback"]
+
+
+def write_csv(path, rows):
+    with path.open("w", encoding="utf-8-sig", newline="") as target:
+        writer = csv.DictWriter(target, rows[0])
+        writer.writeheader()
+        writer.writerows(rows)
+    return path
+
+
+def test_employee_import_rejects_invalid_rows(tmp_path):
+    valid = {"personId": "E1", "personName": "An", "gmail": "an@example.test", "costPerHour": 20}
+    for rows, message in (
+        ([{**valid, "gmail": "an"}], "record 1: gmail"),
+        ([{**valid, "costPerHour": ""}], "record 1: costPerHour"),
+        ([{**valid, "salary": 1}], "record 1: salary"),
+        ([valid, valid], "record 2: duplicate personId"),
+    ):
+        with pytest.raises(ValueError, match=message):
+            import_employees(None, write_csv(tmp_path / "people.csv", rows))
+
+
+def test_employee_import_keeps_scores_and_certificates(graph_clients, tmp_path):
+    pm, _, person = graph_clients
+    pid = f"QA-{secrets.token_hex(4)}"
+    row = {
+        "personId": pid, "personName": "Nhân viên mới", "gmail": f"{pid}@example.test".lower(), "costPerHour": 20,
+        "position": "Developer", "department": "QA", "certification": "Cert A", "capacity": 40,
+    }
+    people = write_csv(tmp_path / "people.csv", [row])
+    skills = write_csv(tmp_path / "skills.csv", [
+        {"personId": pid, "skill_name": person["skill"].upper(), "levelSkill": 3}
+    ])
+    with create_driver() as driver, driver.session(database=DATABASE) as session:
+        assert import_employees(session, people, skills) == (1, 1, [])
+        save_account(session, row["gmail"], secrets.token_urlsafe(24), None, pid)
+        session.run(
+            "MATCH (p:Person {personId: $id})-[h:HAS_SKILL]->() SET h.levelSkill = 3.5, p.certification = 'Cert A, Cert B'",
+            id=pid,
+        ).consume()
+        write_csv(people, [{**row, "costPerHour": 30, "department": ""}])
+        import_employees(session, people, skills)
+        clash = write_csv(tmp_path / "clash.csv", [{**row, "personId": pid + "-2"}])
+        with pytest.raises(ValueError, match="More than one employee"):
+            import_employees(session, clash)
+        write_csv(skills, [{"personId": "missing", "skill_name": "Python", "levelSkill": 3}])
+        with pytest.raises(ValueError, match="unknown employees"):
+            import_employees(session, people, skills)
+        cost = session.run("MATCH (p:Person {personId: $id}) RETURN p.costPerHour", id=pid).single().value()
+    assert cost == 30
+    employees = {item["personId"]: item for item in pm.get("/api/employees").json()}
+    assert pid + "-2" not in employees
+    assert employees[pid]["department"] == "QA"
+    assert employees[pid]["certification"] == "Cert A, Cert B"
+    assert employees[pid]["skillLevels"] == [{"skill": person["skill"], "level": 3.5}]

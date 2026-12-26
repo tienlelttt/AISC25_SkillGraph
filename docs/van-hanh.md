@@ -13,6 +13,8 @@ Xem [hướng dẫn chạy thử](../README.md#chạy-thử-trên-máy) để c�
 
 - Mở [Neo4j Browser](http://localhost:17474/browser/) và kết nối tới `bolt://127.0.0.1:17687` bằng tài khoản `neo4j` và mật khẩu trong `.env.local`.
 - Chạy `.\.venv\Scripts\python.exe manage_db.py seed` để nạp 9 tệp CSV trong [data/sample](../data/sample). Có thể chạy lại để bổ sung dữ liệu mẫu còn thiếu. Dùng `manage_db.py init` nếu chỉ cần tạo schema.
+- Để nhập nhân viên thật, bỏ qua lệnh `seed` và chạy `.\.venv\Scripts\python.exe manage_db.py employees nhan-vien.csv --skills ky-nang.csv`. Hai tệp lưu dạng UTF-8, dùng cột như [people.csv](../data/sample/people.csv) và [rel_person_has_skill.csv](../data/sample/rel_person_has_skill.csv). Các cột `personId`, `personName`, `gmail` và `costPerHour` là bắt buộc. Tệp có lỗi thì không bản ghi nào được lưu.
+- Chạy lại lệnh `employees` để cập nhật hồ sơ. Ô trống giữ nguyên giá trị cũ. Chứng chỉ và điểm kỹ năng đã có trong hệ thống được giữ nguyên. Lệnh báo các kỹ năng mới nằm ngoài từ điển để kiểm tra chính tả.
 - Để tạo tài khoản Employee, thêm `--person-id` vào lệnh `manage_db.py account` và dùng email trùng với hồ sơ nhân viên.
 
 ## Theo dõi và duy trì dữ liệu

@@ -2,13 +2,38 @@
 from datetime import date
 from typing import Annotated, Literal
 
-from pydantic import AliasChoices, BaseModel, Field, StringConstraints, model_validator
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 Identifier = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160)]
 Description = Annotated[str, StringConstraints(strip_whitespace=True, max_length=8000)]
 Priority = Annotated[int, Field(ge=0, le=3)]
 Level = Annotated[float, Field(ge=1, le=5, allow_inf_nan=False)]
+
+
+class EmployeeRow(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    personId: Identifier
+    personName: Name
+    gmail: Annotated[str, StringConstraints(strip_whitespace=True, max_length=254, pattern=r"^[^@\s]+@[^@\s]+$")]
+    costPerHour: Annotated[float, Field(ge=0, allow_inf_nan=False)]
+    position: Name | None = None
+    department: Name | None = None
+    competencyLevels: Name | None = None
+    certification: Description | None = None
+    experienceYears: Annotated[float, Field(ge=0, le=80)] | None = None
+    available: Annotated[float, Field(ge=0, le=100)] | None = None
+    capacity: Annotated[float, Field(gt=0, le=168)] | None = None
+
+
+class EmployeeSkillRow(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    personId: Identifier
+    skill_name: Name
+    levelSkill: Level
+    lastUsedDate: date | None = None
 
 
 class DateRange(BaseModel):
