@@ -37,7 +37,7 @@ git switch -c feat/ten-cong-viec
 
 ## Chạy kiểm thử trên máy
 
-Người mở PR tự chạy kiểm thử trước khi gửi duyệt và chạy lại sau khi có thay đổi mã. Team dùng kết quả kiểm thử thủ công trong PR.
+Chạy kiểm thử trên máy trước khi mở PR và chạy lại khi mã thay đổi. Ghi kết quả kiểm thử thủ công trong PR.
 
 Cài thư viện theo [README](README.md), rồi chạy lệnh sau từ thư mục dự án trên PowerShell.
 
@@ -73,8 +73,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Nạp dữ liệu mẫu thất bại.' }
 
 Dự án Compose `skillgraph-test` có cổng và volume riêng vì các bài kiểm thử tạo tài khoản và cập nhật dữ liệu mẫu. Sau khi kiểm thử, chạy `docker compose --env-file .env.example -p skillgraph-test down` rồi đóng cửa sổ PowerShell dành cho kiểm thử.
 
-## Mở PR và duyệt trước khi merge
+## Mở PR và hợp nhất thay đổi
 
 1. Push nhánh của đầu việc. Trên GitHub, mở PR với nhánh đích (`base`) là `develop`.
 2. Ghi phạm vi thay đổi, lệnh và kết quả kiểm thử, gồm số bài đạt, lỗi và bài bỏ qua nếu có. Bổ sung bước kiểm tra giao diện nếu PR thay đổi giao diện.
-3. Mời một thành viên khác có quyền ghi trên repo xem mã và chọn **Approve** trên PR. Sau khi xử lý các góp ý và kiểm thử lại phần vừa sửa, chỉ merge khi GitHub ghi nhận ít nhất **1 lượt duyệt hợp lệ**.
+3. Việc duyệt PR là tùy chọn. Có thể mời thành viên khác xem xét thay đổi. Nếu chỉnh sửa mã theo góp ý, hãy chạy lại kiểm thử trước khi merge.
