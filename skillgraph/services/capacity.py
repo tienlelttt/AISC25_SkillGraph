@@ -1,13 +1,11 @@
 
-from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date, timedelta
-from itertools import accumulate
 from math import isfinite
 
 from neo4j.time import Date
 
-DAYS_PER_WEEK = 7
+WORKDAYS_PER_WEEK = 5
 DEFAULT_WEEKLY_CAPACITY = 40.0
 
 
@@ -30,27 +28,38 @@ class Schedule:
         return cls(start, end, hours, max(int(team_size or 1), 1))
 
     @property
+    def workdays(self):
+        """Count Monday to Friday. Keep in step with AVAILABILITY in config.py."""
+        weeks, rest = divmod((self.end - self.start).days + 1, 7)
+        return weeks * WORKDAYS_PER_WEEK + sum(
+            (self.start.weekday() + offset) % 7 < WORKDAYS_PER_WEEK for offset in range(rest)
+        )
+
+    @property
     def hours_per_person_day(self):
-        return self.hours / self.team_size / ((self.end - self.start).days + 1)
+        # A task scheduled only on a weekend uses its calendar days.
+        return self.hours / self.team_size / (self.workdays or (self.end - self.start).days + 1)
+
+
+def next_workday(day):
+    return day + timedelta(days=7 - day.weekday() if day.weekday() >= WORKDAYS_PER_WEEK else 0)
 
 
 def fits_capacity(schedule, existing, weekly_capacity, availability_percent=100.0):
-    daily_capacity = weekly_capacity * min(max(availability_percent, 0), 100) / 100 / DAYS_PER_WEEK
+    daily_capacity = weekly_capacity * min(max(availability_percent, 0), 100) / 100 / WORKDAYS_PER_WEEK
     if daily_capacity <= 0:
         return False
 
-    # Demand only changes on the first and last day of an overlapping booking.
-    changes = defaultdict(float, {schedule.start: 0.0})
-    for booking in existing:
-        first_day = max(schedule.start, booking.start)
-        last_day = min(schedule.end, booking.end)
-        if first_day > last_day:
-            continue
-        changes[first_day] += booking.hours_per_person_day
-        if last_day < schedule.end:
-            changes[last_day + timedelta(days=1)] -= booking.hours_per_person_day
-
-    peak = max(accumulate(changes[day] for day in sorted(changes)))
+    # Weekday tasks and weekend-only tasks never use the same day.
+    bookings = [booking for booking in existing if bool(booking.workdays) == bool(schedule.workdays)]
+    # Demand can only rise on the first working day of the schedule or of a booking.
+    days = {schedule.start, *(booking.start for booking in bookings if booking.start > schedule.start)}
+    if schedule.workdays:
+        days = {next_workday(day) for day in days}
+    peak = max(
+        sum(booking.hours_per_person_day for booking in bookings if booking.start <= day <= booking.end)
+        for day in days if day <= schedule.end
+    )
     return peak + schedule.hours_per_person_day <= daily_capacity + 1e-9
 
 

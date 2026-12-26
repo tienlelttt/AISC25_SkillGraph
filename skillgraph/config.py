@@ -40,11 +40,14 @@ CALL (p) {
     WHERE active.archivedAt IS NULL
       AND active.status IN ['In-Progress', 'In Progress']
       AND active.tStartDate <= date() AND active.tEndDate >= date()
-    WITH DISTINCT p, active
+    WITH DISTINCT p, active, duration.inDays(active.tStartDate, active.tEndDate).days + 1 AS days
+    // Monday to Friday, as in Schedule.workdays. Weekend-only tasks use calendar days.
+    WITH p, active, days, days / 7 * 5 +
+        size([i IN range(1, coalesce(days, 0) % 7) WHERE (active.tStartDate.dayOfWeek + i - 2) % 7 < 5]) AS workdays
     WITH p, sum(CASE WHEN active IS NOT NULL THEN
-        7.0 * coalesce(toFloat(active.workloadHours), 0) /
+        5.0 * coalesce(toFloat(active.workloadHours), 0) /
         (CASE WHEN coalesce(active.teamSize, 1) > 0 THEN coalesce(active.teamSize, 1) ELSE 1 END *
-         (duration.inDays(active.tStartDate, active.tEndDate).days + 1))
+         CASE WHEN workdays > 0 THEN workdays ELSE days END)
         ELSE 0 END) AS weeklyLoad
     WITH weeklyLoad, coalesce(toFloat(p.capacity), 40) AS capacity,
          coalesce(toFloat(p.available), 100.0) AS availabilityLimit

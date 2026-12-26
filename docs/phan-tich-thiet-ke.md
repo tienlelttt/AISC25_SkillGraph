@@ -53,8 +53,8 @@ Ràng buộc duy nhất áp dụng cho ID của `Person`, `Project`, `Task`, `Re
 
 ### Công suất và chọn đội
 
-- `workloadHours` là số giờ của cả đội. Hệ thống chia đều cho số thành viên và số ngày lịch, tính cả ngày bắt đầu và kết thúc.
-- `capacity` là số giờ làm việc theo tuần, mặc định 40 giờ. Nếu hồ sơ có `available`, giá trị này là tỷ lệ trần công suất được phép dùng. Màn hình hồ sơ hiển thị công suất còn lại trong ngày hiện tại.
+- `workloadHours` là số giờ của cả đội. Hệ thống chia đều cho số thành viên và số ngày làm việc từ thứ Hai đến thứ Sáu, tính cả ngày bắt đầu và kết thúc. Task chỉ nằm trong cuối tuần được chia theo ngày lịch. Hệ thống chưa tính ngày lễ.
+- `capacity` là số giờ làm việc theo tuần, mặc định 40 giờ, tương đương 8 giờ mỗi ngày làm việc. Nếu hồ sơ có `available`, giá trị này là tỷ lệ trần công suất được phép dùng. Màn hình hồ sơ hiển thị công suất còn lại trong ngày hiện tại.
 - Khi gợi ý, phân công hoặc đổi lịch của task đang chạy, hệ thống cộng các phần tải theo ngày của task đang chạy có lịch chồng lấn và so với công suất cho phép. Kiểm tra ở ngày có tải cao nhất. Task đã lưu trữ hoặc lịch không trùng không giữ chỗ.
 - Đề xuất chỉ dùng ứng viên đủ công suất và có kỹ năng liên quan. Bộ tối ưu chọn đúng số người và tính điểm theo độ ưu tiên, mức yêu cầu, mức sở hữu và hệ số tương đương. Đội tiết kiệm phải đạt ít nhất 60% khi có nghiệm. Chi phí ước tính bằng tổng đơn giá thành viên nhân với số giờ mỗi người.
 - Giao dịch gán đội khóa các nhân viên theo thứ tự ID và đọc lại lịch trước khi ghi. Nếu hai PM đồng thời gán các task chồng lấn, lần ghi sau sẽ dùng công suất mới nhất.
