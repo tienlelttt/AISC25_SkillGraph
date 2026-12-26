@@ -10,7 +10,7 @@ SkillGraph lập đội dự án theo kỹ năng, chi phí và khả năng nhậ
 | Khách | Mở trang đăng nhập và kiểm tra trạng thái dịch vụ. |
 | Employee | Xem hồ sơ, kỹ năng, lịch sử, lộ trình học và thông báo của chính mình. Gửi chứng chỉ kèm PDF. |
 | Project Manager | Quản lý dự án và task, gợi ý kỹ năng và đội, phân công, hoàn thành task, xem nhân sự và xử lý chứng chỉ. |
-| Quản trị cục bộ | Tạo tài khoản, nạp dữ liệu mẫu, kiểm tra dịch vụ, sao lưu và phục hồi Neo4j. |
+| Quản trị cục bộ | Tạo tài khoản, nhập nhân viên từ CSV, nạp dữ liệu mẫu, kiểm tra dịch vụ, sao lưu và phục hồi Neo4j. |
 
 PM có phạm vi quản lý toàn bộ dữ liệu trong một instance. Mật khẩu được băm bằng Argon2. Phiên đăng nhập có hạn 8 giờ, dùng cookie HttpOnly và có thể thu hồi khi đăng xuất hoặc đổi mật khẩu. FastAPI kiểm tra quyền ở API và đối chiếu mã hồ sơ khi Employee truy cập dữ liệu cá nhân.
 

@@ -2,9 +2,13 @@
 import argparse
 import csv
 from getpass import getpass
+from pathlib import Path
+
+from pydantic import ValidationError
 
 from skillgraph.api.auth import PASSWORDS
 from skillgraph.config import DATABASE, ROOT, require_driver
+from skillgraph.schemas import EmployeeRow, EmployeeSkillRow
 from skillgraph.services.skill_analysis import ONTOLOGY
 
 DATA = ROOT / "data" / "sample"
@@ -81,14 +85,20 @@ def create_schema(session):
         ).consume()
 
 
+def read_csv(path):
+    with path.open(encoding="utf-8-sig", newline="") as source:
+        rows = list(csv.DictReader(source))
+    for number, row in enumerate(rows, 1):
+        if None in row:
+            raise ValueError(f"{path.name}, record {number}: more values than columns.")
+    return [
+        {field: value.strip() if value and value.strip() else None for field, value in row.items()}
+        for row in rows
+    ]
+
+
 def seed_sample_data(session):
-    data = {}
-    for table, _ in SEED:
-        with (DATA / f"{table}.csv").open(encoding="utf-8-sig", newline="") as source:
-            data[table] = [
-                {field: value.strip() if value and value.strip() else None for field, value in row.items()}
-                for row in csv.DictReader(source)
-            ]
+    data = {table: read_csv(DATA / f"{table}.csv") for table, _ in SEED}
 
     names = {
         row["skill_name"].casefold(): ONTOLOGY.get(row["skill_name"].casefold(), row)["skill_name"]
@@ -109,6 +119,79 @@ def seed_sample_data(session):
 
     session.execute_write(write)
     return {table: len(rows) for table, rows in data.items()}
+
+
+def read_employee_rows(path, model, key):
+    rows, seen = [], set()
+    for number, raw in enumerate(read_csv(path), 1):
+        try:
+            row = model.model_validate({field: value for field, value in raw.items() if value}).model_dump(exclude_none=True)
+        except ValidationError as exc:
+            failure = exc.errors()[0]
+            field = ".".join(map(str, failure["loc"]))
+            raise ValueError(f"{path.name}, record {number}: {field}: {failure['msg']}") from exc
+        identity = tuple(row[field].casefold() for field in key)
+        if identity in seen:
+            raise ValueError(f"{path.name}, record {number}: duplicate {', '.join(key)}.")
+        seen.add(identity)
+        rows.append(row)
+    return rows
+
+
+def import_employees(session, people_path, skills_path=None):
+    people = read_employee_rows(people_path, EmployeeRow, ("personId",))
+    ratings = read_employee_rows(skills_path, EmployeeSkillRow, ("personId", "skill_name")) if skills_path else []
+
+    def write(tx):
+        # Certificates and scores change inside the app, so a later import must not reset them.
+        tx.run(
+            """
+            UNWIND $rows AS row
+            MERGE (p:Person {personId: row.personId})
+            WITH p, row, coalesce(p.certification, row.certification) AS certification
+            SET p += row, p.certification = certification
+            """,
+            rows=people,
+        ).consume()
+        shared = tx.run(
+            """
+            MATCH (p:Person) WHERE p.gmail IS NOT NULL
+            WITH toLower(trim(p.gmail)) AS email, count(*) AS people WHERE people > 1
+            RETURN email LIMIT 1
+            """
+        ).single()
+        if shared:
+            raise ValueError(f"More than one employee uses the email {shared['email']}.")
+
+        names = {
+            name.casefold(): name
+            for name in tx.run("MATCH (s:Skill) WHERE s.skill_name IS NOT NULL RETURN s.skill_name").value()
+        }
+        added = {}
+        rows = []
+        for row in ratings:
+            key = row["skill_name"].casefold()
+            if key not in names:
+                standard = ONTOLOGY.get(key, row)
+                names[key] = standard["skill_name"]
+                added[key] = {field: standard.get(field) for field in ("skill_name", "skill_type", "detail_category")}
+            rows.append({"lastUsedDate": None, **row, "skill_name": names[key]})
+        tx.run("UNWIND $rows AS row CREATE (s:Skill) SET s = row", rows=list(added.values())).consume()
+        unknown = {row["personId"] for row in rows} - set(tx.run("MATCH (p:Person) RETURN p.personId").value())
+        if unknown:
+            raise ValueError(f"Skill ratings refer to unknown employees: {', '.join(sorted(unknown))}.")
+        tx.run(
+            """
+            UNWIND $rows AS row
+            MATCH (p:Person {personId: row.personId}), (s:Skill {skill_name: row.skill_name})
+            MERGE (p)-[r:HAS_SKILL]->(s)
+            ON CREATE SET r.levelSkill = row.levelSkill, r.lastUsedDate = row.lastUsedDate
+            """,
+            rows=rows,
+        ).consume()
+        return sorted(skill["skill_name"] for key, skill in added.items() if key not in ONTOLOGY)
+
+    return len(people), len(ratings), session.execute_write(write)
 
 
 def save_account(session, email, password, display_name, person_id=None):
@@ -172,6 +255,9 @@ def main():
     subparsers = parser.add_subparsers(dest="command", required=True)
     subparsers.add_parser("init", help="Create constraints without changing existing data.")
     subparsers.add_parser("seed", help="Import bundled CSV data without overwriting existing records.")
+    employees = subparsers.add_parser("employees", help="Create or update employees from CSV files.")
+    employees.add_argument("people", type=Path, help="CSV with the columns of data/sample/people.csv.")
+    employees.add_argument("--skills", type=Path, help="CSV with the columns of data/sample/rel_person_has_skill.csv.")
     account = subparsers.add_parser("account", help="Create an account or reset its password.")
     account.add_argument("--email", required=True)
     account.add_argument("--name", default="Project Manager")
@@ -189,12 +275,17 @@ def main():
             if args.command == "seed":
                 for table, count in seed_sample_data(session).items():
                     print(f"{table}: {count}")
+            elif args.command == "employees":
+                people, ratings, unlisted = import_employees(session, args.people, args.skills)
+                print(f"Employees: {people}. Skill ratings: {ratings}.")
+                if unlisted:
+                    print(f"New skills outside the skill dictionary, check the spelling: {', '.join(unlisted)}")
             elif args.command == "account":
                 save_account(session, args.email, password, args.name, args.person_id)
                 print(f"Account ready: {args.email}")
             else:
                 print(f"Schema ready: {DATABASE}")
-    except ValueError as exc:
+    except (OSError, ValueError) as exc:
         parser.error(str(exc))
 
 
