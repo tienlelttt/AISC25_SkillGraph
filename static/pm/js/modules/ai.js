@@ -4,6 +4,9 @@ import { state, setState } from '../state.js';
 import { switchScreen } from '../router.js';
 import { openTaskDetailsReadView } from './tasks.js'; // Import chéo để chuyển màn hình sau khi assign
 
+let savedSkills = '[]';
+let teamRequest = 0;
+
 // --- 1. KHỞI TẠO (Sự kiện & Reset) ---
 export function initAI() {
     // Chat Events
@@ -15,6 +18,7 @@ export function initAI() {
     // Skill Events
     document.getElementById('ai-add-skill-btn')?.addEventListener('click', handleAddManualSkill);
     document.getElementById('done-skills-btn')?.addEventListener('click', handleDoneSkills);
+    document.getElementById('ai-skills-container')?.addEventListener('input', updateSkillState);
 
     // Team Events
     document.getElementById('find-teams-btn')?.addEventListener('click', handleFindTeams);
@@ -37,6 +41,7 @@ export async function openAIAssistant(taskId, taskName) {
 
     // Load Saved Skills (Persistence)
     await loadSavedSkills(taskId);
+    if (state.currentTaskId !== taskId) return;
 
     switchScreen('task-chat-assistant');
 }
@@ -55,44 +60,51 @@ function resetAIUI() {
     document.getElementById('team-recommendations-grid').replaceChildren();
 
     // Reset Skills
+    savedSkills = '[]';
     document.getElementById('ai-skills-container').innerHTML = '';
     document.getElementById('find-teams-btn').disabled = true;
+    const doneBtn = document.getElementById('done-skills-btn');
+    doneBtn.textContent = 'Done';
+    doneBtn.classList.remove('btn-success');
+    doneBtn.disabled = false;
 }
 
 function clearTeamSelection() {
+    teamRequest += 1; // Bỏ kết quả tìm team còn đang chờ
     state.selectedTeamMembers = null;
     document.getElementById('team-detail-panel').classList.remove('open');
     const status = document.getElementById('ready-status-text');
     status.className = 'ready-assign-status';
     status.textContent = 'Please select a team to continue';
-    document.getElementById('assign-team-btn').disabled = true;
+    const assignBtn = document.getElementById('assign-team-btn');
+    assignBtn.textContent = 'Confirm & Assign Team';
+    assignBtn.disabled = true;
 }
 
 // --- 2. LOGIC SKILLS (Load, Add, Done) ---
 async function loadSavedSkills(taskId) {
     const container = document.getElementById('ai-skills-container');
-    const countLabel = document.getElementById('skill-count-label');
 
     container.innerHTML = '<div class="loader-container">Loading saved skills...</div>';
 
     try {
         const skills = await API.getTaskSkills(taskId);
+        if (state.currentTaskId !== taskId) return;
         container.innerHTML = '';
 
         if (skills.length > 0) {
             skills.forEach(s => renderSkillItem(s.skillName, s.priority, s.requiredLevel));
-            countLabel.textContent = `${skills.length} skills saved`;
-
             // Enable buttons
             const doneBtn = document.getElementById('done-skills-btn');
             doneBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Update Skills';
             doneBtn.classList.add('btn-success'); // Style xanh lá
-            document.getElementById('find-teams-btn').disabled = !skills.some(skill => skill.priority > 0);
         } else {
-            countLabel.textContent = "0 skills saved";
             container.innerHTML = '<p class="text-gray-500 italic text-center mt-4">Chưa có kỹ năng. Hãy chat với AI hoặc thêm thủ công.</p>';
         }
+        savedSkills = JSON.stringify(readSkills());
+        updateSkillState();
     } catch (e) {
+        if (state.currentTaskId !== taskId) return;
         container.innerHTML = `<p class="text-red-500">Lỗi: ${escapeHtml(e.message)}</p>`;
     }
 }
@@ -104,7 +116,7 @@ function renderSkillItem(name, priority, level) {
     if (container.querySelector('p')) container.innerHTML = '';
 
     // Kiểm tra trùng lặp
-    const id = `skill-${String(name).replace(/\s+/g, '-')}`;
+    const id = `skill-${String(name).toLowerCase().replace(/\s+/g, '-')}`;
     if (document.getElementById(id)) return;
 
     // Đảm bảo priority là số nguyên để so sánh
@@ -156,15 +168,28 @@ const html = `
     const newItem = document.getElementById(id);
     newItem.querySelector('.delete-skill-btn').addEventListener('click', () => {
         newItem.remove();
-        updateSkillCount();
+        updateSkillState();
     });
-
-    updateSkillCount();
 }
 
-function updateSkillCount() {
-    const count = document.querySelectorAll('.skill-item').length;
-    document.getElementById('skill-count-label').textContent = `${count} skills required`;
+function readSkills() {
+    return Array.from(document.querySelectorAll('.skill-item'), el => ({
+        skillName: el.querySelector('.skill-name-text').textContent,
+        priority: parseInt(el.querySelector('.skill-priority-input').value),
+        requiredLevel: parseFloat(el.querySelector('.skill-level-input').value)
+    }));
+}
+
+// Find Teams dùng kỹ năng trong DB, nên chỉ bật khi mọi thay đổi đã được lưu.
+function updateSkillState() {
+    const skills = readSkills();
+    const unsaved = JSON.stringify(skills) !== savedSkills;
+    document.getElementById('skill-count-label').textContent = `${skills.length} skills ${unsaved ? '(chưa lưu)' : 'saved'}`;
+    document.getElementById('find-teams-btn').disabled = unsaved || !skills.some(skill => skill.priority > 0);
+    if (unsaved) {
+        clearTeamSelection();
+        document.getElementById('team-recommendations-grid').replaceChildren();
+    }
 }
 
 function handleAddManualSkill() {
@@ -172,19 +197,15 @@ function handleAddManualSkill() {
     const name = input.value.trim();
     if (name) {
         renderSkillItem(name, 3, 3.0);
+        updateSkillState();
         input.value = '';
     }
 }
 
 // Hàm xử lý nút DONE (Lưu vào DB)
 export async function handleDoneSkills() {
-    const skillElements = document.querySelectorAll('.skill-item');
-
-    const skillsData = Array.from(skillElements).map(el => ({
-        skillName: el.querySelector('.skill-name-text').textContent,
-        priority: parseInt(el.querySelector('.skill-priority-input').value),
-        requiredLevel: parseFloat(el.querySelector('.skill-level-input').value)
-    }));
+    const taskId = state.currentTaskId;
+    const skillsData = readSkills();
 
     const btn = document.getElementById('done-skills-btn');
     const originalText = btn.innerHTML;
@@ -192,21 +213,25 @@ export async function handleDoneSkills() {
     btn.disabled = true;
 
     try {
-        await API.saveSkillsBulk(state.currentTaskId, skillsData);
+        await API.saveSkillsBulk(taskId, skillsData);
+        if (state.currentTaskId !== taskId) return;
+        savedSkills = JSON.stringify(skillsData);
         clearTeamSelection();
         document.getElementById('team-recommendations-grid').replaceChildren();
 
         btn.innerHTML = '<i class="fas fa-check"></i> Saved';
         btn.classList.add('btn-success');
-        document.getElementById('find-teams-btn').disabled = !skillsData.some(skill => skill.priority > 0);
+        updateSkillState();
 
         setTimeout(() => {
+            if (state.currentTaskId !== taskId) return;
             btn.innerHTML = '<i class="fas fa-sync-alt"></i> Update Skills';
             btn.disabled = false;
         }, 2000);
 
     } catch (e) {
         alert("Lỗi lưu skill: " + e.message);
+        if (state.currentTaskId !== taskId) return;
         btn.innerHTML = originalText;
         btn.disabled = false;
     }
@@ -222,9 +247,11 @@ async function sendChatMessage() {
     input.value = '';
 
     const loadingBubble = appendChatBubble('Đang phân tích...', 'ai');
+    const taskId = state.currentTaskId;
 
     try {
-        const res = await API.chatAnalyze(state.currentTaskId, message, state.currentTaskName);
+        const res = await API.chatAnalyze(taskId, message, state.currentTaskName);
+        if (state.currentTaskId !== taskId) return;
         loadingBubble.parentElement.remove();
         appendChatBubble(res.reply, 'ai');
 
@@ -237,6 +264,7 @@ async function sendChatMessage() {
                 const skillPriority = item.priority ?? 3;
                 renderSkillItem(skillName, skillPriority, skillLevel);
             });
+            updateSkillState();
         }
     } catch (e) {
         loadingBubble.textContent = "Lỗi kết nối AI: " + e.message;
@@ -264,9 +292,11 @@ export async function handleFindTeams() {
     container.innerHTML = '<div class="loader-container">Finding best teams...</div>';
 
     clearTeamSelection();
+    const request = teamRequest;
 
     try {
         const teams = await API.recommendTeams(state.currentTaskId);
+        if (request !== teamRequest) return;
         container.innerHTML = '';
 
         if (teams.length === 0) {
@@ -303,6 +333,7 @@ export async function handleFindTeams() {
             container.appendChild(card);
         });
     } catch (e) {
+        if (request !== teamRequest) return;
         container.innerHTML = `<p class="text-red-500 text-center">Lỗi tìm team: ${escapeHtml(e.message)}</p>`;
     }
 }
@@ -351,17 +382,19 @@ function showTeamDetailPanel(teamData) {
 export async function handleAssignTeam() {
     if (!state.selectedTeamMembers || !state.currentTaskId) return;
 
+    const { currentTaskId: taskId, currentTaskName: taskName } = state;
     const btn = document.getElementById('assign-team-btn');
     btn.textContent = "Assigning...";
     btn.disabled = true;
 
     try {
-        await API.assignTeam(state.currentTaskId, state.selectedTeamMembers);
+        await API.assignTeam(taskId, state.selectedTeamMembers);
         alert("Gán team thành công! Task chuyển sang In-Progress.");
+        if (state.currentTaskId !== taskId) return;
 
         // Chuyển sang màn hình Detail View của task đó
         if (typeof openTaskDetailsReadView === 'function') {
-            await openTaskDetailsReadView(state.currentTaskId, state.currentTaskName);
+            await openTaskDetailsReadView(taskId, taskName);
         } else {
             // Nếu import chéo lỗi thì reload trang
             window.location.reload();
@@ -369,6 +402,7 @@ export async function handleAssignTeam() {
 
     } catch (e) {
         alert("Lỗi: " + e.message);
+        if (state.currentTaskId !== taskId) return;
         btn.textContent = "Confirm & Assign Team";
         btn.disabled = false;
     }
