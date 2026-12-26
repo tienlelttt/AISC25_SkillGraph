@@ -1,176 +1,176 @@
 import { apiFetch, getSession, signOut } from '../../common/client.js';
 import {
-    renderSidebarProfile,
-    renderSidebarSkills,
-    renderProjectHistory,
-    renderLearningPath
+    renderSidebarProfile, renderSidebarSkills, renderProjectHistory, renderLearningPath
 } from './render-pages.js';
-
-// 2. Import các hàm "lấy dữ liệu" (Fetch)
 import {
-    fetchEmployeeData,
-    fetchSkillsData,
-    fetchProjectHistory,
-    fetchLearningPath
+    fetchEmployeeData, fetchSkillsData, fetchProjectHistory, fetchLearningPath
 } from './data.js';
 
-// (Ngay bên dưới các dòng import...)
+function setOptionsOpen(button, open) {
+    button.setAttribute('aria-expanded', String(open));
+    button.nextElementSibling.classList.toggle('show', open);
+}
 
-/**
- * (MỚI) Khởi tạo logic Bật/Tắt cho menu dropdown của Learning Path
- * Dùng cơ chế "event delegation" nên chỉ cần chạy 1 lần.
- */
-function initMenus() {
-    // Track active menu cho mỗi skill card
-    const activeMenus = new Map();
-
-    document.addEventListener('click', (e) => {
-        const menuToggle = e.target.closest('.menu-toggle');
-        const menuItem = e.target.closest('.menu-item');
-
-        // 1. Nếu click vào nút "..." (Toggle)
-        if (menuToggle) {
-            const dropdownMenu = menuToggle.nextElementSibling;
-            const isShowing = dropdownMenu.classList.contains('show');
-
-            // Đóng tất cả menu khác
-            document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
-                if (menu !== dropdownMenu) {
-                    menu.classList.remove('show');
-                }
-            });
-
-            // Toggle menu hiện tại
-            dropdownMenu.classList.toggle('show');
-            return;
-        }
-
-        // 2. Nếu click vào một "Menu Item" (Mentors, LMS...)
-        if (menuItem) {
-            const action = menuItem.dataset.action;
-            const skillCard = menuItem.closest('.skill-card');
-            const dropdownMenu = menuItem.closest('.dropdown-menu');
-            const contentSection = skillCard.querySelector(`.content-section[data-content="${action}"]`);
-
-            // Đóng menu
-            dropdownMenu.classList.remove('show');
-
-            // Lấy ID (tạm) của card
-            const skillCardId = skillCard.dataset.skillId || Math.random().toString(36);
-            skillCard.dataset.skillId = skillCardId;
-            const currentActive = activeMenus.get(skillCardId);
-
-            // Logic Toggle: Nếu click lại chính nó, đóng nó lại
-            if (currentActive === action && contentSection.classList.contains('active')) {
-                contentSection.classList.remove('active');
-                activeMenus.set(skillCardId, null);
-            } else {
-                // Ẩn tất cả section khác trong card này
-                skillCard.querySelectorAll('.content-section.active').forEach(section => {
-                    section.classList.remove('active');
-                });
-
-                // Hiện section được chọn
-                contentSection.classList.add('active');
-                activeMenus.set(skillCardId, action);
-            }
-            return;
-        }
-
-        // 3. Nếu click ra ngoài
-        // Đóng tất cả dropdowns
-        document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
-            menu.classList.remove('show');
+function initLearningOptions(panel) {
+    document.addEventListener('click', event => {
+        const toggle = event.target.closest('.menu-toggle');
+        const item = event.target.closest('.menu-item');
+        panel.querySelectorAll('.menu-toggle[aria-expanded="true"]').forEach(button => {
+            if (button !== toggle) setOptionsOpen(button, false);
         });
+        if (toggle && panel.contains(toggle)) {
+            setOptionsOpen(toggle, toggle.getAttribute('aria-expanded') !== 'true');
+        }
+        if (item && panel.contains(item)) {
+            const card = item.closest('.skill-card');
+            const selected = card.querySelector('[data-content="' + item.dataset.action + '"]');
+            const shouldOpen = !selected.classList.contains('active');
+            card.querySelectorAll('.content-section').forEach(section => {
+                section.classList.toggle('active', section === selected && shouldOpen);
+            });
+            card.querySelector('.menu-toggle').focus();
+        }
+    });
+
+    panel.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        const button = event.target.closest('.action-menu')?.querySelector('.menu-toggle[aria-expanded="true"]');
+        if (button) {
+            setOptionsOpen(button, false);
+            button.focus();
+        }
     });
 }
 
+function initCertificationForm(feedback) {
+    const opener = document.getElementById('open-certification');
+    const dialog = document.getElementById('updateProfileModal');
+    const form = document.getElementById('certification-form');
+    const errorMessage = document.getElementById('certification-error');
+    const cancel = form.querySelector('.btn-cancel');
+    const submit = form.querySelector('[type="submit"]');
+
+    opener.addEventListener('click', () => dialog.showModal());
+    cancel.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('cancel', event => {
+        if (submit.disabled) event.preventDefault();
+    });
+    dialog.addEventListener('close', () => {
+        form.reset();
+        errorMessage.textContent = '';
+        opener.focus();
+    });
+
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        errorMessage.textContent = '';
+        const body = new FormData(form);
+        const name = body.get('certName').trim();
+        const file = body.get('evidence');
+
+        if (!name || !file?.size) {
+            errorMessage.textContent = 'Enter a certification name and choose a PDF.';
+            return;
+        }
+        if (file.size > 5 * 1024 * 1024 || !file.name.toLowerCase().endsWith('.pdf')) {
+            errorMessage.textContent = 'Choose a PDF of up to 5 MiB.';
+            return;
+        }
+
+        body.set('certName', name);
+        submit.disabled = true;
+        cancel.disabled = true;
+        submit.textContent = 'Uploading…';
+        try {
+            await apiFetch('/api/request-certification', { method: 'POST', body });
+            feedback.textContent = 'Sent for review: ' + name;
+            dialog.close();
+        } catch (error) {
+            errorMessage.textContent = error.message;
+        } finally {
+            submit.disabled = false;
+            cancel.disabled = false;
+            submit.textContent = 'Submit request';
+        }
+    });
+}
 
 document.addEventListener('DOMContentLoaded', async () => {
-    const tabs = document.querySelectorAll('.tab-item');
-    const content = document.getElementById('main-content-container');
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const panel = document.getElementById('main-content-container');
+    const feedback = document.getElementById('profile-feedback');
 
-    document.querySelector('.logout-btn')?.addEventListener('click', () => {
-        signOut().catch(error => alert(error.message));
+    document.querySelector('.logout-btn').addEventListener('click', () => {
+        signOut().catch(error => { feedback.textContent = error.message; });
     });
-    initMenus();
+    initCertificationForm(feedback);
+    initLearningOptions(panel);
 
-    let account;
+    let id, skills;
     try {
-        account = await getSession();
-    } catch (error) {
-        content.textContent = error.message;
-        return;
-    }
-    const id = account.personId;
-    try {
-        const [profile, skills] = await Promise.all([fetchEmployeeData(id), fetchSkillsData(id)]);
+        id = (await getSession()).personId;
+        const [profile, result] = await Promise.all([fetchEmployeeData(id), fetchSkillsData(id)]);
+        skills = result;
         renderSidebarProfile(profile);
         renderSidebarSkills(skills);
-        const owned = skills.map(skill => skill.skill_name);
-        let history, learning;
-        let currentView;
-
-        const showTab = async tab => {
-            const view = tab.dataset.page;
-            currentView = view;
-            for (const item of tabs) item.classList.toggle('active', item === tab);
-            content.textContent = 'Loading...';
-            try {
-                const html = view === 'history'
-                    ? renderProjectHistory(history ??= await fetchProjectHistory(id), owned)
-                    : renderLearningPath(learning ??= await fetchLearningPath(id));
-                if (currentView === view) content.innerHTML = html;
-            } catch (error) {
-                if (currentView === view) content.textContent = error.message;
-            }
-        };
-        tabs.forEach(tab => tab.addEventListener('click', () => showTab(tab)));
-        await showTab(tabs[0]);
-        const messages = await apiFetch('/api/notifications/' + encodeURIComponent(id), { method: 'POST' });
-        if (messages.length) alert(messages.join('\n\n'));
     } catch (error) {
-        content.textContent = error.message;
+        panel.textContent = error.message;
+        return;
+    }
+
+    const owned = skills.map(skill => skill.skill_name);
+    const views = {
+        history: { fetch: fetchProjectHistory, render: data => renderProjectHistory(data, owned) },
+        learning: { fetch: fetchLearningPath, render: renderLearningPath },
+    };
+    const requests = new Map();
+    let currentTab;
+    async function showTab(tab) {
+        currentTab = tab;
+        const page = tab.dataset.page;
+        for (const item of tabs) {
+            const active = item === tab;
+            item.classList.toggle('active', active);
+            item.setAttribute('aria-selected', String(active));
+            item.tabIndex = active ? 0 : -1;
+        }
+        panel.setAttribute('aria-labelledby', tab.id);
+        panel.setAttribute('aria-busy', 'true');
+        panel.textContent = 'Loading…';
+        if (!requests.has(page)) requests.set(page, views[page].fetch(id));
+        try {
+            const data = await requests.get(page);
+            if (currentTab === tab) panel.innerHTML = views[page].render(data);
+        } catch (error) {
+            requests.delete(page);
+            if (currentTab === tab) panel.textContent = error.message;
+        } finally {
+            if (currentTab === tab) panel.setAttribute('aria-busy', 'false');
+        }
+    }
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => showTab(tab));
+        tab.addEventListener('keydown', event => {
+            const actions = {
+                ArrowLeft: (index + tabs.length - 1) % tabs.length,
+                ArrowRight: (index + 1) % tabs.length,
+                Home: 0,
+                End: tabs.length - 1,
+            };
+            if (!Object.hasOwn(actions, event.key)) return;
+            event.preventDefault();
+            const selected = tabs[actions[event.key]];
+            selected.focus();
+            showTab(selected);
+        });
+    });
+
+    await showTab(tabs[0]);
+    try {
+        const messages = await apiFetch('/api/notifications/' + encodeURIComponent(id), { method: 'POST' });
+        if (messages.length) feedback.textContent = messages.join('\n\n');
+    } catch (error) {
+        feedback.textContent = error.message;
     }
 });
-
-window.openUpdateModal = function () {
-    document.getElementById('updateProfileModal').style.display = 'block';
-};
-
-window.closeUpdateModal = function () {
-    document.getElementById('updateProfileModal').style.display = 'none';
-    document.getElementById('certificationName').value = '';
-    document.getElementById('certificationFile').value = '';
-};
-
-window.sendUpdateRequest = async function () {
-    const certName = document.getElementById('certificationName').value.trim();
-    const evidence = document.getElementById('certificationFile').files[0];
-    if (!certName || !evidence) {
-        alert('Nhập tên chứng chỉ và chọn file PDF minh chứng.');
-        return;
-    }
-    if (evidence.size > 5 * 1024 * 1024) {
-        alert('File PDF phải có dung lượng tối đa 5 MiB.');
-        return;
-    }
-
-    const form = new FormData();
-    form.append('certName', certName);
-    form.append('evidence', evidence);
-    const button = document.querySelector('.btn-confirm');
-    const label = button.textContent;
-    button.textContent = 'Uploading...';
-    button.disabled = true;
-    try {
-        await apiFetch('/api/request-certification', { method: 'POST', body: form });
-        alert('Đã gửi yêu cầu: ' + certName);
-        window.closeUpdateModal();
-    } catch (error) {
-        alert(error.message);
-    } finally {
-        button.textContent = label;
-        button.disabled = false;
-    }
-};
