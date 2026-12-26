@@ -3,6 +3,7 @@ import csv
 import logging
 import os
 
+import httpx
 from fastapi import HTTPException
 from google import genai
 from google.genai import errors, types
@@ -56,7 +57,7 @@ def analyze_skills(client, task_name, message):
             ),
         )
         result = SkillAnalysis.model_validate_json(response.text or "")
-    except (errors.APIError, ValidationError, TimeoutError) as exc:
+    except (errors.APIError, httpx.HTTPError, ValidationError, TimeoutError) as exc:
         logger.warning("Gemini skill analysis failed (%s)", type(exc).__name__)
         raise HTTPException(502, "Skill analysis is unavailable. Try again or add skills manually.") from exc
 
