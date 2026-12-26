@@ -28,7 +28,7 @@ flowchart LR
     Services --> Courses[Danh mục khóa học]
 ```
 
-Thư mục `skillgraph/api` xử lý yêu cầu HTTP và phân quyền. `skillgraph/services` thực hiện các quy tắc nghiệp vụ. `skillgraph/tools` chứa công cụ quản trị. Phiên kết nối Neo4j được cấp theo vòng đời ứng dụng, và các thay đổi liên quan được ghi trong cùng giao dịch.
+Thư mục `skillgraph/api` xử lý yêu cầu HTTP và phân quyền. `skillgraph/services` thực hiện các quy tắc nghiệp vụ. `skillgraph/tools` chứa công cụ quản trị. Giao diện dùng HTML trong `templates` và CSS, JavaScript trong `static`. FastAPI quản lý vòng đời của Neo4j driver. Các thay đổi liên quan được ghi trong cùng giao dịch.
 
 ## Mô hình dữ liệu đồ thị
 
@@ -59,6 +59,8 @@ Ràng buộc duy nhất áp dụng cho ID của `Person`, `Project`, `Task`, `Re
 - Đề xuất chỉ dùng ứng viên đủ công suất và có kỹ năng liên quan. Bộ tối ưu chọn đúng số người và tính điểm theo độ ưu tiên, mức yêu cầu, mức sở hữu và hệ số tương đương. Đội tiết kiệm phải đạt ít nhất 60% khi có nghiệm. Chi phí ước tính bằng tổng đơn giá thành viên nhân với số giờ mỗi người.
 - Giao dịch gán đội khóa các nhân viên theo thứ tự ID và đọc lại lịch trước khi ghi. Nếu hai PM đồng thời gán các task chồng lấn, lần ghi sau sẽ dùng công suất mới nhất.
 
+Khi PM chọn **Find Teams**, dịch vụ lấy ứng viên có kỹ năng trực tiếp hoặc tương đương từ Neo4j, lọc theo công suất rồi giải bài toán MILP bằng PuLP và CBC. API trả về các phương án khả thi theo ba chiến lược **Best Coverage Team**, **Cost Effective Team** và **Balanced Team**, đồng thời lưu đề xuất vào các nút `Recommendation`. Có thể chạy bộ tối ưu từ dòng lệnh bằng `python team_optimizer.py <project_id>`.
+
 ### Task, điểm và lưu trữ
 
 ```mermaid
@@ -77,7 +79,7 @@ Hoàn thành task cộng điểm dựa trên độ khó và độ ưu tiên cho 
 
 ### Gemini và lộ trình học
 
-Gemini trả dữ liệu theo schema. Backend đối chiếu tên với ontology, chuẩn hóa cách viết, bỏ kỹ năng ngoài danh sách và bỏ mục trùng. PM có thể quản lý kỹ năng thủ công khi Gemini không khả dụng.
+Backend gửi tên task, mô tả do PM nhập và danh sách kỹ năng chuẩn từ [từ điển kỹ năng](../data/reference/skill_ontology.csv) đến Gemini. Gemini trả dữ liệu theo schema. Backend đối chiếu tên với ontology, chuẩn hóa cách viết, bỏ kỹ năng ngoài danh sách và bỏ mục trùng. PM xem và chỉnh sửa gợi ý trước khi lưu yêu cầu kỹ năng vào đồ thị. PM có thể quản lý kỹ năng thủ công khi Gemini không khả dụng.
 
 Lộ trình học dựa trên nhu cầu của task đang chạy, đội được đề xuất và kỹ năng có nhu cầu trên các task còn hoạt động. Một đề xuất có thể đi kèm mentor và khóa học. Giao diện phân biệt liên kết trực tiếp, tìm kiếm trong danh mục và tài nguyên tham khảo công khai. Khoá LMS có thể khai báo URL HTTPS của khoá trong `data/reference/courses.json`. Mục LMS thiếu URL dùng tài nguyên công khai theo kỹ năng.
 
@@ -86,7 +88,15 @@ Lộ trình học dựa trên nhu cầu của task đang chạy, đội được
 - Ba màn hình dùng chung bảng màu với nền `#F8FAFC`, chữ `#1E293B` và nút chính `#2563EB`. Các giá trị được định nghĩa trong [theme.css](../static/common/theme.css).
 - PM dùng điều hướng bên cạnh danh sách dự án trên desktop. Trên màn hình hẹp, điều hướng chuyển lên đầu và bảng công việc cuộn trong vùng riêng để giữ các cột nghiệp vụ. Hai cột của trợ lý AI xếp dọc trên điện thoại.
 - Nhân viên có hai tab cho lịch sử dự án và lộ trình học. Phím mũi tên chuyển tab, Escape đóng menu học tập hoặc hộp thoại gửi chứng chỉ, sau đó đưa tiêu điểm về nút mở. Trạng thái gửi chứng chỉ được thông báo trong vùng trạng thái.
-- Kích thước kiểm tra gồm 375, 768, 1024 và 1440 px. Thành phần dùng chung có chỉ báo tiêu điểm và giảm hiệu ứng chuyển động theo tùy chọn của hệ điều hành. Bố cục dựa trên gợi ý từ [UI/UX Pro Max](../.agents/skills/ui-ux-pro-max/SKILL.md).
+- Kích thước kiểm tra gồm 375, 768, 1024 và 1440 px. Thành phần dùng chung có chỉ báo tiêu điểm và giảm hiệu ứng chuyển động theo tùy chọn của hệ điều hành.
+
+### Công cụ UI/UX
+
+Bố cục dựa trên gợi ý từ UI/UX Pro Max. Từ thư mục dự án, chạy lệnh sau để tra cứu hệ thống thiết kế cho dashboard. [Hướng dẫn công cụ](../.agents/skills/ui-ux-pro-max/SKILL.md), [Nguồn và phiên bản](../.agents/skills/ui-ux-pro-max/UPSTREAM.md)
+
+```powershell
+python .\.agents\skills\ui-ux-pro-max\scripts\search.py "internal workforce dashboard accessible light" --design-system --density 7 -p SkillGraph
+```
 
 ## Tiêu chí nghiệm thu
 
@@ -101,4 +111,4 @@ Lộ trình học dựa trên nhu cầu của task đang chạy, đội được
 | Gemini | Phản hồi hợp lệ được chuẩn hóa. Nếu nhà cung cấp không khả dụng, giao diện báo lỗi và cho phép thêm thủ công. |
 | Vận hành | `/health` kiểm tra Neo4j, dữ liệu được lưu trong volume và có thể phục hồi từ dump đã xác minh. |
 
-Xem [hướng dẫn chạy và kiểm thử](../README.md) và [bộ kiểm thử](../tests/test_app.py).
+Xem [hướng dẫn chạy thử](../README.md#chạy-thử-trên-máy), [cấu hình kiểm thử tích hợp](../CONTRIBUTING.md#kiểm-thử-tích-hợp) và [bộ kiểm thử](../tests/test_app.py).

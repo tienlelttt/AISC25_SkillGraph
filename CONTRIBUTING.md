@@ -20,8 +20,15 @@ Mỗi commit phục vụ một mục đích. Có thể gộp mã sửa lỗi và
 
 - Mỗi đầu việc dùng một nhánh. Tạo nhánh mới từ `develop` mới nhất khi bắt đầu đầu việc mới. Nếu đầu việc đã có nhánh, tiếp tục trên nhánh đó và chia các giai đoạn bằng commit.
 - Dùng `feat/`, `fix/` hoặc `chore/` ở đầu tên nhánh theo loại công việc. Đồng bộ với nhánh đích trước khi tích hợp để phát hiện xung đột sớm.
-- Nếu PR phụ thuộc PR khác, ghi rõ quan hệ phụ thuộc và đổi đích về `develop` sau khi phần nền đã hợp nhất.
+- Tách thay đổi công cụ hoặc phụ thuộc khỏi thay đổi nghiệp vụ khi cần review riêng.
+- Nếu PR phụ thuộc PR khác, ghi rõ quan hệ phụ thuộc. Có thể tạm đặt nhánh của PR nền làm đích review rồi chuyển về `develop` sau khi phần nền đã hợp nhất.
 - Giữ lịch sử trên nhánh đã chia sẻ. Nếu cần thay thế commit từng đẩy lên GitHub, thống nhất với người đang dùng nhánh và kiểm tra đầu nhánh từ xa trước khi đẩy.
+
+```powershell
+git switch develop
+git pull --ff-only origin develop
+git switch -c feat/ten-cong-viec
+```
 
 ## Trước khi đẩy lên GitHub
 
