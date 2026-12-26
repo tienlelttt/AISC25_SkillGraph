@@ -2,6 +2,8 @@
 import hashlib
 import os
 import secrets
+from threading import Lock
+from time import monotonic
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -14,6 +16,12 @@ COOKIE_NAME = "skillgraph_session"
 SESSION_HOURS = 8
 PASSWORDS = PasswordHash.recommended()
 DUMMY_HASH = PASSWORDS.hash(secrets.token_urlsafe(32))
+
+LOGIN_LIMIT = 5
+LOGIN_WINDOW = 15 * 60
+# shortcut: attempts are kept per process, move them to Neo4j before running several workers.
+LOGIN_ATTEMPTS = {}
+LOGIN_LOCK = Lock()
 
 router = APIRouter(prefix="/api/v1")
 
@@ -76,6 +84,21 @@ def require_profile_access(employee_id: str, account=Depends(current_account)):
         raise HTTPException(403, "You cannot access this employee profile.")
 
 
+def count_login_attempt(key):
+    now = monotonic()
+    with LOGIN_LOCK:
+        for old in [item for item, (_, expires) in LOGIN_ATTEMPTS.items() if expires <= now]:
+            del LOGIN_ATTEMPTS[old]
+        count, expires = LOGIN_ATTEMPTS.get(key, (0, now + LOGIN_WINDOW))
+        if count >= LOGIN_LIMIT:
+            wait = int(expires - now) + 1
+            raise HTTPException(
+                429, f"Too many failed sign-in attempts. Try again in {-(-wait // 60)} minutes.",
+                headers={"Retry-After": str(wait)},
+            )
+        LOGIN_ATTEMPTS[key] = (count + 1, expires)
+
+
 @router.post("/login")
 def login(data: LoginRequest, request: Request, response: Response, driver=Depends(get_driver)):
     email = data.email.casefold()
@@ -92,10 +115,15 @@ def login(data: LoginRequest, request: Request, response: Response, driver=Depen
             """,
             email=email,
         ).single()
+        # Count before the slow password check so that parallel guesses cannot pass the limit.
+        attempt = (email, request.client.host if request.client else "")
+        count_login_attempt(attempt)
         password_hash = account["passwordHash"] if account else DUMMY_HASH
         valid = PASSWORDS.verify(data.password, password_hash)
         if not valid or not account or (account["role"] == "Employee" and not account["hasProfile"]):
             raise HTTPException(401, "Invalid email or password.")
+        with LOGIN_LOCK:
+            LOGIN_ATTEMPTS.pop(attempt, None)
 
         token = secrets.token_urlsafe(32)
         previous_token = request.cookies.get(COOKIE_NAME, "")
