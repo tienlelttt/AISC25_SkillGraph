@@ -347,6 +347,24 @@ def test_assignment_capacity_checks_recommendations_writes_and_schedule_edits(gr
     assert pm.delete(f"/api/project/{project}").status_code == 200
 
 
+def test_skill_names_ignore_letter_case(graph_clients):
+    pm, employee, person = graph_clients
+    name = f"Case Skill {secrets.token_hex(4)}"
+    with create_driver() as driver, driver.session(database=DATABASE) as session:
+        session.run(
+            "MATCH (p:Person {personId: $id}) CREATE (p)-[:HAS_SKILL {levelSkill: 3.0}]->(:Skill {skill_name: $name})",
+            id=person["id"], name=name,
+        ).consume()
+    project = create_test_project(pm)
+    _, task = add_test_task(pm, project, name.lower())
+    assert [skill["skillName"] for skill in pm.get(task + "/skills").json()] == [name]
+    assert pm.post(task + "/assign_team", json={"employee_ids": [person["id"]]}).status_code == 200
+    assert pm.post(task + "/complete").status_code == 200
+    skills = employee.get(f"/api/v1/employees/{person['id']}/skills").json()
+    assert [skill["score"] for skill in skills if skill["skill_name"].lower() == name.lower()] == [pytest.approx(3.3)]
+    assert pm.delete(f"/api/project/{project}").status_code == 200
+
+
 def test_overlapping_assignments_use_capacity_atomically(graph_clients):
     pm, _, employee = graph_clients
     project = create_test_project(pm)
