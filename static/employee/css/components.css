@@ -96,7 +96,7 @@ hr.divider {
 }
 .btn:active { transform: scale(0.98); }
 .btn-primary { background-color: var(--primary-color); color: var(--white); }
-.btn-primary:hover { background-color: #003a54; }
+.btn-primary:hover { background-color: var(--sg-primary-hover); }
 .btn-secondary {
     background-color: var(--white);
     color: var(--primary-color);
@@ -120,151 +120,54 @@ hr.divider {
     border-color: #dde3e8; 
 }
 
-/* Modal Styles */
-.modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.5);
-    backdrop-filter: blur(5px);
-    z-index: 1000;
-}
 
-.modal-content {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-    width: 90%;
-    max-width: 500px;
+.certificate-dialog {
+    width: min(30rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid var(--sg-line);
+    border-radius: var(--sg-radius);
+    color: var(--sg-ink);
+    background: var(--sg-surface);
+    box-shadow: 0 16px 42px rgb(15 23 42 / 18%);
 }
-
-.modal h3 {
-    color: var(--text-color);
-    margin-bottom: 20px;
-    text-align: center;
-    font-size: 1.3em;
-}
-
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-group label {
+.certificate-dialog::backdrop { background: rgb(15 23 42 / 55%); }
+.certificate-dialog h2 { margin-bottom: 1.15rem; }
+.certificate-dialog .form-group { margin: 0 0 1rem; }
+.certificate-dialog label {
     display: block;
-    margin-bottom: 8px;
-    font-weight: 500;
-    color: var(--text-color);
+    font-weight: 650;
+    margin-bottom: .3rem;
 }
-
-.form-group input,
-.form-group select {
+.certificate-dialog input {
     width: 100%;
-    padding: 12px;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    font-size: 1em;
-    transition: border-color 0.3s ease;
+    min-height: 44px;
+    padding: .55rem .7rem;
+    border: 1px solid var(--sg-control);
+    border-radius: .55rem;
+    color: var(--sg-ink);
+    background: var(--sg-surface);
 }
-
-.form-group input:focus,
-.form-group select:focus {
-    outline: none;
-    border-color: var(--primary-color);
-}
-
+#certification-help { margin-top: .35rem; }
 .modal-buttons {
     display: flex;
-    gap: 10px;
-    margin-top: 25px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .5rem;
 }
-
-.btn-confirm {
-    background: linear-gradient(135deg, var(--primary-color), #003a54);
-    color: white;
-    flex: 1;
-}
-
+.modal-buttons .btn { width: auto; min-height: 44px; }
 .btn-cancel {
-    background: var(--background-color);
-    color: var(--text-color);
-    border: 1px solid var(--border-color);
-    flex: 1;
+    background: var(--sg-surface);
+    color: var(--sg-ink);
+    border: 1px solid var(--sg-control);
 }
-.form-group small {
-    display: block;
-    margin-top: 5px;
-    color: #666;
-    font-size: 12px;
-    /* Hiển thị hướng dẫn nhỏ bên dưới input */
+.certificate-error:not(:empty),
+.profile-feedback:not(:empty) {
+    margin: .65rem 0;
+    padding: .55rem .7rem;
+    border-radius: .5rem;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
 }
-
-input[type="file"] {
-    width: 100%;
-    padding: 8px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    background: white;
-    /* Định dạng đẹp cho input file */
-}
-
-/* Notification */
-.notification {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    background: var(--primary-color);
-    color: white;
-    padding: 15px 25px;
-    border-radius: 8px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    display: none;
-    z-index: 1001;
-    font-weight: 500;
-}
-
-.skill-name-and-context {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    flex: 1;
-}
-
-.task-context {
-    margin-top: 2px;
-}
-
-.task-project {
-    font-size: 14px;
-    font-weight: 500;
-    color: #666; /* Màu xám đậm */
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.task-project .material-symbols-outlined {
-    font-size: 12px;
-    color: #676565ec; /* Màu xám đậm giống chữ */
-}
-
-.skill-metrics-compact {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    align-items: flex-end;
-    min-width: 120px;
-}
-
-.skill-metrics-compact .skill-level {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-color);
-}
+.certificate-error:not(:empty) { background: var(--sg-danger-soft); color: var(--sg-danger); }
+.profile-feedback:not(:empty) { background: var(--sg-primary-soft); color: var(--sg-ink); }

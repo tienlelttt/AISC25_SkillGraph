@@ -20,6 +20,7 @@ export function initAI() {
     document.getElementById('find-teams-btn')?.addEventListener('click', handleFindTeams);
     document.getElementById('close-team-panel')?.addEventListener('click', () => {
         document.getElementById('team-detail-panel').classList.remove('open');
+        document.querySelector('.coverage-card.selected')?.focus();
     });
     document.getElementById('assign-team-btn')?.addEventListener('click', handleAssignTeam);
 }
@@ -127,13 +128,13 @@ const html = `
 
             <div style="display:flex; align-items:center; gap:5px;">
                 <span class="text-xs text-gray-500">Level:</span>
-                <input type="number" class="skill-level-input" value="${l}" step="0.5" min="1" max="5"
+                <input type="number" class="skill-level-input" aria-label="Required level for ${escapeHtml(name)}" value="${l}" step="0.5" min="1" max="5"
                     style="width: 50px; padding: 4px; border: 1px solid #d1d5db; border-radius: 4px; text-align: center;">
             </div>
 
             <div style="display:flex; align-items:center; gap:5px;">
                 <span class="text-xs text-gray-500">Priority:</span>
-                <select class="skill-priority-input" style="width: 45px; padding: 4px; border: 1px solid #d1d5db; border-radius: 4px; cursor: pointer;">
+                <select class="skill-priority-input" aria-label="Priority for ${escapeHtml(name)}" style="width: 45px; padding: 4px; border: 1px solid #d1d5db; border-radius: 4px; cursor: pointer;">
                     <option value="3" ${p === 3 ? 'selected' : ''}>3</option>
                     <option value="2" ${p === 2 ? 'selected' : ''}>2</option>
                     <option value="1" ${p === 1 ? 'selected' : ''}>1</option>
@@ -141,7 +142,7 @@ const html = `
                 </select>
             </div>
 
-            <button class="btn-icon delete-skill-btn" style="background:none; border:none; cursor:pointer;">
+            <button type="button" class="btn-icon delete-skill-btn" aria-label="Remove ${escapeHtml(name)}" style="background:none; border:none; cursor:pointer;">
                 <i class="fas fa-trash-alt text-red-500"></i>
             </button>
         </div>
@@ -224,7 +225,7 @@ async function sendChatMessage() {
 
     try {
         const res = await API.chatAnalyze(state.currentTaskId, message, state.currentTaskName);
-        loadingBubble.remove();
+        loadingBubble.parentElement.remove();
         appendChatBubble(res.reply, 'ai');
 
         if (res.skills_suggested && res.skills_suggested.length > 0) {
@@ -274,25 +275,29 @@ export async function handleFindTeams() {
         }
 
         teams.forEach(team => {
-            const card = document.createElement('div');
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.setAttribute('aria-pressed', 'false');
             card.className = 'coverage-card';
             card.innerHTML = `
-                <div class="coverage-header">
-                    <h5 class="font-semibold">${team.teamName}</h5>
-                </div>
-                <div class="coverage-body">
-                    <p class="coverage-score">${team.skillMatch}%</p>
-                    <p class="text-xs text-gray-500">Skill Match</p>
-                    <p class="coverage-cost text-xl font-bold mt-2">${team.cost}</p>
-                    <p class="text-xs text-gray-400">Est. Cost</p>
-                </div>
-                <p class="text-xs text-gray-500 mt-3 text-center">${team.description}</p>
+                <span class="coverage-header">
+                    <strong>${escapeHtml(team.teamName)}</strong>
+                </span>
+                <span class="coverage-body">
+                    <strong class="coverage-score">${team.skillMatch}%</strong>
+                    <span>Skill match</span>
+                    <strong class="coverage-cost">${escapeHtml(team.cost)}</strong>
+                </span>
+                <span class="coverage-description">${escapeHtml(team.description)}</span>
             `;
 
             card.addEventListener('click', () => {
-                document.querySelectorAll('.coverage-card').forEach(c => c.classList.remove('selected'));
-                card.classList.add('selected');
+                container.querySelectorAll('.coverage-card').forEach(option => {
+                    option.classList.toggle('selected', option === card);
+                    option.setAttribute('aria-pressed', String(option === card));
+                });
                 showTeamDetailPanel(team);
+                document.getElementById('close-team-panel').focus();
             });
 
             container.appendChild(card);

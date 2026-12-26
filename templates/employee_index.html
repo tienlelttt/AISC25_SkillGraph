@@ -1,29 +1,31 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SkillGraph - Employee Profile</title>
 
+    <link rel="stylesheet" href="/static/common/theme.css">
     <link rel="stylesheet" href="/static/employee/css/base.css">
-    <link rel="stylesheet" href="/static/employee/css/layout.css">
     <link rel="stylesheet" href="/static/employee/css/sidebar.css">
     <link rel="stylesheet" href="/static/employee/css/main-content.css">
     <link rel="stylesheet" href="/static/employee/css/components.css">
+    <link rel="stylesheet" href="/static/employee/css/layout.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
 </head>
-<body>
+<body class="employee-page">
+    <a class="skip-link" href="#employee-main">Skip to content</a>
 
     <header class="app-header">
         <div class="header-title">
-            <h1>SkillGraph - Employee Profile</h1>
+            <h1>SkillGraph <span class="employee-role">Employee</span></h1>
             <p id="welcome-message">Welcome back...</p>
         </div>
-        <button class="btn logout-btn">Logout</button>
+        <button type="button" class="btn logout-btn">Sign out</button>
     </header>
 
     <div class="app-container">
@@ -50,26 +52,26 @@
                     </div>
                 </div>
 
-                <button class="btn btn-full-width" onclick="window.openUpdateModal()">Update Profile</button>
+                <button id="open-certification" type="button" class="btn btn-primary btn-full-width">Submit certification</button>
+                <p id="profile-feedback" class="profile-feedback" role="status"></p>
             </div>
 
             <div class="skills-card card">
                 <h3>My Current Skills</h3>
                 <p class="subtitle">Trending based on activities</p>
-                <div id="skills-list-container">
-                    <p>Loading skills...</p>
+                <div id="skills-list-container" role="region" aria-label="Current skills" tabindex="0">
+                    <p>Loading skills…</p>
                 </div>
-                <button class="btn btn-secondary btn-full-width">+ Suggest Update</button>
             </div>
         </aside>
 
-        <main class="main-content">
-            <nav class="tabs-nav">
-                <div class="tab-item active" data-page="history">Project History</div>
-                <div class="tab-item" data-page="learning">My Learning Path</div>
-            </nav>
+        <main class="main-content" id="employee-main">
+            <div class="tabs-nav" role="tablist" aria-label="Employee workspace">
+                <button type="button" class="tab-item active" id="history-tab" data-page="history" role="tab" aria-controls="main-content-container" aria-selected="true">Project history</button>
+                <button type="button" class="tab-item" id="learning-tab" data-page="learning" role="tab" aria-controls="main-content-container" aria-selected="false" tabindex="-1">My learning path</button>
+            </div>
 
-            <div id="main-content-container">
+            <div id="main-content-container" role="tabpanel" aria-labelledby="history-tab" tabindex="0">
                  <div style="text-align: center; padding: 50px; color: #666;">
                     <span class="material-symbols-outlined" style="font-size: 40px; display:block; margin-bottom:10px;">downloading</span>
                     <p>Loading data...</p>
@@ -80,24 +82,24 @@
 
     <script type="module" src="/static/employee/js/app_v2.js"></script>
 
-    <div class="modal" id="updateProfileModal">
-        <div class="modal-content">
-            <h3>Update Certification</h3>
+    <dialog class="certificate-dialog" id="updateProfileModal" aria-labelledby="certification-title">
+        <form id="certification-form">
+            <h2 id="certification-title">Submit a certification</h2>
             <div class="form-group">
-                <label for="certificationName">Certification Name:</label>
-                <input type="text" id="certificationName" placeholder="Enter certification name">
+                <label for="certificationName">Certification name</label>
+                <input type="text" id="certificationName" name="certName" maxlength="200" required>
             </div>
             <div class="form-group">
-                <label for="certificationFile">Upload Proof (PDF):</label>
-                <input type="file" id="certificationFile" accept=".pdf">
-                <small>Only PDF files are accepted (max 5MB)</small>
+                <label for="certificationFile">Evidence</label>
+                <input type="file" id="certificationFile" name="evidence" accept=".pdf,application/pdf" aria-describedby="certification-help" required>
+                <p id="certification-help">PDF, up to 5 MiB.</p>
             </div>
+            <p id="certification-error" class="certificate-error" role="alert"></p>
             <div class="modal-buttons">
-                <button class="btn btn-confirm" onclick="window.sendUpdateRequest()">Submit Request</button>
-                <button class="btn btn-cancel" onclick="window.closeUpdateModal()">Cancel</button>
+                <button type="button" class="btn btn-cancel">Cancel</button>
+                <button type="submit" class="btn btn-confirm">Submit request</button>
             </div>
-        </div>
-    </div>
-
+        </form>
+    </dialog>
 </body>
 </html>
