@@ -5,7 +5,9 @@ from datetime import date
 from types import SimpleNamespace
 from concurrent.futures import ThreadPoolExecutor
 
+import httpx
 import pytest
+from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
 from skillgraph.config import DATABASE, create_driver
@@ -241,6 +243,17 @@ def test_gemini_normalizes_ontology_matches():
     fake = SimpleNamespace(models=SimpleNamespace(generate_content=respond))
     result = analyze_skills(fake, "Python service", "Build with Python")
     assert [item["skillName"] for item in result["skills"]] == ["Python"]
+
+
+@pytest.mark.parametrize("failure", [httpx.ConnectError, httpx.ReadTimeout, httpx.RemoteProtocolError])
+def test_gemini_network_failures_offer_manual_entry(failure):
+    def respond(**kwargs):
+        raise failure("offline")
+    fake = SimpleNamespace(models=SimpleNamespace(generate_content=respond))
+    with pytest.raises(HTTPException) as caught:
+        analyze_skills(fake, "Task", "Description")
+    assert caught.value.status_code == 502
+    assert "manually" in caught.value.detail
 
 
 def create_test_project(pm):
