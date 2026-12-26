@@ -171,3 +171,8 @@ hr.divider {
 }
 .certificate-error:not(:empty) { background: var(--sg-danger-soft); color: var(--sg-danger); }
 .profile-feedback:not(:empty) { background: var(--sg-primary-soft); color: var(--sg-ink); }
+
+.notification-history { margin-top: 12px; text-align: left; font-size: 13px; }
+.notification-history summary { padding: 8px 0; cursor: pointer; font-weight: 600; }
+.notification-history ul { max-height: 240px; margin: 0; padding-left: 18px; overflow-y: auto; }
+.notification-history li { margin-bottom: 8px; overflow-wrap: anywhere; }
