@@ -1,0 +1,375 @@
+/* ======================= */
+/* TASK LIST & DETAIL VIEW */
+/* ======================= */
+
+.back-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-weight: 600; color: var(--secondary-text); margin-bottom: 24px;
+}
+.back-link:hover { color: var(--primary-blue); }
+
+.project-detail-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;
+}
+
+/* --- TASK TABLE --- */
+.task-table {
+  width: 100%; border-collapse: collapse;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+.task-table th, .task-table td {
+  padding: 16px 24px; text-align: left; border-bottom: 1px solid var(--border-color);
+}
+.task-table th {
+  font-size: 12px; font-weight: 600; color: var(--secondary-text);
+  text-transform: uppercase; background-color: var(--bg-color);
+}
+.task-table td { font-size: 14px; color: var(--primary-text); }
+.task-table .unassigned { font-style: italic; color: var(--secondary-text); }
+
+.status-tag {
+  font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 12px; display: inline-block;
+}
+.status-tag.in-progress { background-color: var(--green-bg); color: var(--green-status); }
+.status-tag.planning, .status-tag.pending, .status-tag.assigned { background-color: var(--yellow-bg); color: var(--yellow-status); }
+.status-tag.completed { background-color: var(--gray-bg); color: var(--gray-status); }
+
+.btn-edit-task { background: none; border: none; color: var(--secondary-text); cursor: pointer; font-size: 15px; }
+.btn-edit-task:hover { color: var(--primary-blue); }
+
+/* ============================== */
+/* FULLSCREEN MODAL (CHAT & DETAIL) */
+/* ============================== */
+.fullscreen-modal {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  background-color: var(--bg-color); color: var(--primary-text);
+  z-index: 2000; display: none; flex-direction: column;
+}
+.fullscreen-modal.active { display: flex; }
+
+.chat-header, .detail-header {
+  position: fixed; top: 0; left: 0; width: 100%; height: 70px;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 24px; z-index: 1001; background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  box-sizing: border-box;
+}
+.page-title { font-size: 18px; font-weight: 600; margin: 0; }
+.ai-assistant-tag { color: var(--secondary-text); font-size: 12px; font-weight: 500; text-transform: uppercase; }
+
+/* --- AI ASSISTANT LAYOUT --- */
+.ai-assistant-layout {
+  display: grid; grid-template-columns: 400px 1fr; gap: 24px; padding: 24px;
+  position: fixed; top: 70px; bottom: 70px; left: 0; right: 0;
+  background-color: var(--bg-color); z-index: 900; overflow: hidden;
+}
+
+/* Chat Section */
+.ai-chat-section { height: 100%; display: flex; flex-direction: column; min-width: 0; }
+.chat-container {
+  background-color: white; border: 1px solid var(--border-color);
+  border-radius: 12px; display: flex; flex-direction: column;
+  height: 100%; overflow: hidden;
+}
+.chat-area { flex-grow: 1; overflow-y: auto; padding: 20px; background-color: #fff; }
+.chat-bubble {
+  padding: 10px 14px; border-radius: 18px; max-width: 85%; line-height: 1.5; font-size: 14px;
+}
+.chat-ai { background-color: var(--bg-color); border: 1px solid var(--border-color); border-bottom-left-radius: 4px; }
+.chat-user { background-color: var(--primary-blue); color: white; border-bottom-right-radius: 4px; }
+.message-time { color: var(--secondary-text); font-size: 11px; margin-bottom: 4px; }
+
+.chat-input-area { padding: 15px; border-top: 1px solid var(--border-color); background-color: white; }
+.input-field {
+  display: flex; background-color: var(--bg-color); border: 1px solid var(--border-color);
+  border-radius: 24px; padding: 4px 4px 4px 16px;
+}
+.input-field input { background: transparent; border: none; flex-grow: 1; outline: none; }
+.send-btn {
+  background-color: var(--primary-blue); border-radius: 50%; width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center; color: white; border: none; cursor: pointer;
+}
+
+/* Recommendations Section (Right) */
+.ai-recommendations-section {
+  display: flex; flex-direction: column; gap: 24px; height: 100%; overflow-y: auto; position: relative;
+}
+.widget {
+  background-color: white; border: 1px solid var(--border-color);
+  border-radius: 12px; padding: 20px; display: flex; flex-direction: column;
+}
+.widget-header { display: flex; justify-content: space-between; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; }
+.widget-title { font-weight: 600; margin: 0; }
+
+/* Skills */
+.skill-input { width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 8px; margin-right: 8px;}
+.skill-input-container { display: flex; margin-top: 12px; }
+.add-skill-btn { padding: 8px 16px; border-radius: 8px; background: var(--bg-color); border: 1px solid var(--border-color); cursor: pointer; }
+.skill-item { display: flex; justify-content: space-between; padding: 8px; background: var(--bg-color); margin-bottom: 8px; border-radius: 6px; }
+
+/* Team Grid */
+.team-coverage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.coverage-card {
+  background-color: var(--bg-color); border: 1px solid var(--border-color);
+  padding: 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s;
+}
+.coverage-card:hover { border-color: var(--primary-blue); background-color: #fff; }
+.coverage-card.selected { background-color: var(--light-blue); border-color: var(--primary-blue); }
+.coverage-score { color: var(--primary-blue); font-weight: bold; font-size: 24px; }
+
+/* Footer */
+.fixed-footer {
+  position: fixed; bottom: 0; left: 0; width: 100%; height: 70px;
+  z-index: 1001; background-color: var(--card-bg); border-top: 1px solid var(--border-color);
+  display: flex; align-items: center; justify-content: flex-end; padding: 0 24px; box-sizing: border-box; gap: 12px;
+}
+.ready-assign-status { margin-right: 20px; font-weight: 600; color: var(--secondary-text); display: flex; align-items: center; }
+.ready-assign-status.active { color: var(--green-status); }
+
+/* Team Sliding Panel */
+.team-detail-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 450px; /* <--- Tăng từ 350px lên 450px hoặc 500px */
+  background-color: white;
+  border-left: 1px solid var(--border-color);
+  z-index: 100; /* Đảm bảo nó đè lên mọi thứ */
+  transform: translateX(110%);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+}
+.team-detail-panel.open { transform: translateX(0); }
+.panel-header { padding: 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; }
+.panel-content { padding: 24px; overflow-y: auto; flex-grow: 1; }
+/* Team Summary Box */
+.team-summary-box {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 15px; /* Chữ to hơn chút */
+}
+
+.summary-label {
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.summary-value {
+    font-weight: 700;
+    color: #212529;
+    font-size: 16px;
+}
+
+.member-sidebar-item {
+  display: flex;
+  align-items: center;
+  padding: 16px 0; /* Tăng khoảng cách dọc */
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.member-avatar-circle {
+  width: 48px;  /* Avatar to hơn */
+  height: 48px;
+  font-size: 18px;
+  margin-right: 16px;
+  background-color: #eef2ff;
+  color: #4f46e5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.member-info-block {
+    flex-grow: 1;
+}
+
+.member-name-text {
+    font-size: 16px; /* Tên to hơn */
+    font-weight: 700;
+    color: #1f2937;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.member-role-text {
+    font-size: 14px;
+    color: #6b7280;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* Match Badge */
+.match-badge-pill {
+    float: right; /* Đẩy badge sang phải giống hình */
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+.badge-red { background: #fee2e2; color: #991b1b; }
+.badge-green { background: #d1fae5; color: #065f46; }
+
+/* --- TASK DETAIL VIEW (READ ONLY) --- */
+.task-detail-content {
+  position: fixed; top: 70px; bottom: 70px; left: 0; right: 0;
+  overflow-y: auto; padding: 30px 40px; background-color: var(--bg-color); z-index: 900;
+}
+.task-detail-layout {
+  display: grid; grid-template-columns: 1fr 350px; gap: 24px; max-width: 1400px; margin: 0 auto;
+}
+.detail-section, .sidebar-widget {
+  background-color: white; border: 1px solid var(--border-color);
+  border-radius: 12px; padding: 24px; margin-bottom: 24px;
+}
+.detail-section-title { font-size: 18px; margin-top: 0; margin-bottom: 20px; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.detail-item { display: flex; align-items: center; gap: 10px; color: var(--secondary-text); }
+.detail-item span { color: var(--primary-text); font-weight: 500; }
+
+.team-member-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px; background: #f8fafc; border: 1px solid var(--border-color);
+  border-radius: 8px; margin-bottom: 12px;
+}
+.avatar { width: 40px; height: 40px; background: var(--light-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-blue); font-weight: bold; margin-right: 12px;}
+.match-score.good-match { background-color: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold;}
+
+.progress-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* Khoảng cách xử lý bằng margin của item */
+}
+
+.progress-step {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+
+.progress-step:last-child {
+  padding-bottom: 0;
+}
+/* Đường kẻ nối dọc */
+.progress-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 9px; /* Căn giữa icon (icon rộng khoảng 18-20px) */
+  top: 24px; /* Bắt đầu từ dưới icon */
+  bottom: 0;
+  width: 2px;
+  background-color: #e5e7eb; /* Màu xám nhạt của đường kẻ */
+  z-index: 0;
+}
+
+.step-icon-wrapper {
+  position: relative;
+  z-index: 1; /* Đè lên đường kẻ */
+  background-color: #ffffff; /* Nền trắng để che đường kẻ đi qua icon */
+  display: flex;
+  align-items: flex-start;
+  height: fit-content;
+}
+
+.step-icon-wrapper i {
+  font-size: 20px; /* Kích thước icon */
+  background-color: white;
+}
+
+.step-title {
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 4px 0;
+  font-size: 14px;
+}
+
+.step-desc {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Màu sắc tiện ích */
+.text-green-500 { color: #10b981; }
+.text-blue-500 { color: #3b82f6; }
+.text-gray-300 { color: #d1d5db; }
+
+.progress-step i { background: white; z-index: 1; font-size: 18px; }
+.progress-step.completed i { color: var(--green-status); }
+.skills-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-tag { background: #eff6ff; color: var(--primary-blue); padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid #dbeafe; }
+
+/* Team Modal (New) */
+.team-modal-card { width: 90%; max-width: 450px; padding: 24px; position: relative; margin: 10vh auto; background: white; border-radius: 12px; }
+.team-modal-header-wrapper { text-align: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 15px; margin-bottom: 20px; }
+.member-item { display: flex; align-items: center; padding: 14px 4px; border-bottom: 1px solid #f3f4f6; }
+.member-avatar { width: 42px; height: 42px; border-radius: 50%; background: #dbeafe; color: #1e40af; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-right: 16px; flex-shrink: 0; }
+.member-info { flex-grow: 1; }
+.match-badge { font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 20px; }
+.match-high { background: #d1fae5; color: #065f46; }
+
+.skill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.skill-name-text {
+  font-weight: 500;
+  color: #374151;
+}
+
+.skill-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skill-priority-input {
+  width: 50px;
+  padding: 4px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  text-align: center;
+}
+
+/* Selected Team Card */
+.coverage-card.selected {
+  border-color: #4f46e5;
+  background-color: #eef2ff;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+.quick-actions {
+    display: flex;             /* Sử dụng Flexbox */
+    flex-direction: column;    /* Xếp các nút theo chiều dọc */
+    gap: 12px;                 /* <--- QUAN TRỌNG: Tạo khoảng cách 12px giữa các nút */
+}
+
+/* Đảm bảo các nút bên trong rộng 100% */
+.quick-actions button {
+    width: 100%;
+    margin: 0; /* Reset margin cũ để tránh xung đột */
+}

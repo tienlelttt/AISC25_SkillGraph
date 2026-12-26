@@ -1,0 +1,118 @@
+/* Tái sử dụng biến từ base.css */
+body {
+    /* SỬA: Dùng grid để căn giữa */
+    background-color: var(--background-color); /* Dùng màu nền xám nhạt (từ base.css) */
+    display: grid;
+    place-items: center; /* Căn giữa form theo cả 2 chiều */
+    height: 100vh;
+    overflow-y: auto;
+    padding: 2rem; /* Thêm padding cho màn hình nhỏ */
+}
+
+.login-page-container {
+    width: 100%;
+}
+
+/* SỬA: Ẩn hoàn toàn cột ảnh bên trái */
+.login-image-side {
+    display: none;
+}
+
+/* SỬA: Bỏ flex-basis, căn giữa form */
+.login-form-side {
+    /* flex-basis: 50%; (Bỏ) */
+    width: 100%;
+    max-width: 450px; /* Độ rộng tối đa của form */
+    margin: 0 auto; /* Tự động căn giữa */
+    padding: 2.5rem 3rem;
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+}
+
+.login-form-wrapper {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.login-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+    justify-content: center;
+}
+
+.login-logo .material-symbols-outlined {
+    font-size: 40px;
+    font-weight: 600;
+}
+.login-logo h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.login-subtitle {
+    font-size: 15px;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-color);
+    margin-bottom: 8px;
+}
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+/* Nút Sign In (tái sử dụng từ components.css) */
+#login-button {
+    padding: 14px;
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+/* Thông báo lỗi (ban đầu ẩn) */
+.error-message {
+    color: var(--red-dark);
+    background-color: var(--red-light);
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: -10px;
+    margin-bottom: 15px;
+    display: none; /* Ban đầu ẩn */
+}
+.error-message.show {
+    display: block; /* Hiện ra khi có lỗi */
+}
+
+.login-footer {
+    font-size: 13px;
+    color: var(--text-light);
+    text-align: center;
+    margin-top: 48px;
+}

@@ -1,0 +1,112 @@
+skill_name,skill_type,detail_category
+Java,Backend Development,Programming Language
+C#,Backend Development,Programming Language
+Python,Backend Development,Programming Language
+Node.js,Backend Development,Runtime Environment
+PHP,Backend Development,Programming Language
+Go,Backend Development,Programming Language
+Ruby,Backend Development,Programming Language
+Spring Boot,Backend Development,Framework
+.NET Core1,Backend Development,Framework
+Django,Backend Development,Framework
+Flask,Backend Development,Framework
+Express.js,Backend Development,Framework
+NestJS,Backend Development,Framework
+Laravel,Backend Development,Framework
+Ruby on Rails,Backend Development,Framework
+Microservices,Backend Development,Architecture/Concept
+RESTful API,Backend Development,Architecture/Concept
+GraphQL,Backend Development,Architecture/Concept
+OOP,Backend Development,Architecture/Concept
+Serverless,Backend Development,Architecture/Concept
+HTML,Frontend Development,Core Language
+CSS,Frontend Development,Core Language
+JavaScript,Frontend Development,Core Language
+TypeScript,Frontend Development,Advanced Language
+React,Frontend Development,Framework/Library
+Angular,Frontend Development,Framework/Library
+Vue.js,Frontend Development,Framework/Library
+Svelte,Frontend Development,Framework/Library
+Redux,Frontend Development,State Management
+MobX,Frontend Development,State Management
+Context API,Frontend Development,State Management
+SASS/SCSS,Frontend Development,Styling
+Tailwind CSS,Frontend Development,Styling
+Bootstrap,Frontend Development,Styling
+Material-UI MUI,Frontend Development,Styling
+Webpack,Frontend Development,Build Tool
+Vite,Frontend Development,Build Tool
+Swift,Mobile Development,Native Language (iOS)
+Kotlin,Mobile Development,Native Language (Android)
+React Native,Mobile Development,Cross-platform Framework
+Flutter,Mobile Development,Cross-platform Framework
+MySQL,Database,SQL Database
+PostgreSQL,Database,SQL Database
+Microsoft SQL Server,Database,SQL Database
+Oracle,Database,SQL Database
+MongoDB,Database,NoSQL Database
+Redis,Database,NoSQL Database
+Cassandra,Database,NoSQL Database
+DynamoDB,Database,NoSQL Database
+TypeORM,Database,ORM
+JPA Hibernate,Database,ORM
+Entity Framework,Database,ORM
+SQLAlchemy,Database,ORM
+AWS,DevOps & Cloud,Cloud Platform
+Azure,DevOps & Cloud,Cloud Platform
+Google Cloud GCP,DevOps & Cloud,Cloud Platform
+AWS S3,DevOps & Cloud,Cloud Service
+AWS EC2,DevOps & Cloud,Cloud Service
+AWS Lambda,DevOps & Cloud,Cloud Service
+Azure Functions,DevOps & Cloud,Cloud Service
+Google GKE,DevOps & Cloud,Cloud Service
+Docker,DevOps & Cloud,Containerization
+Kubernetes, DevOps & Cloud,Containerization
+Jenkins,DevOps & Cloud,CI/CD Tool
+GitLab CI,DevOps & Cloud,CI/CD Tool
+GitHub Actions,DevOps & Cloud,CI/CD Tool
+CircleCI,DevOps & Cloud,CI/CD Tool
+Terraform,DevOps & Cloud,Infrastructure as Code (IaC)
+Ansible,DevOps & Cloud,Infrastructure as Code (IaC)
+Bash Scripting,DevOps & Cloud,Scripting
+Python Scripting,DevOps & Cloud,Scripting
+Manual Testing,QA/QC,Manual Testing
+Test Case,QA/QC,Testing Concept
+Test Plan,QA/QC,Testing Concept
+Bug Tracking,QA/QC,Testing Concept
+Regression Testing,QA/QC,Testing Concept
+Automation Testing,QA/QC,Automation Testing
+Selenium,QA/QC,Automation Tool
+Cypress,QA/QC,Automation Tool
+Playwright,QA/QC,Automation Tool
+JMeter,QA/QC,Performance Testing
+Postman API Testing,QA/QC,API Testing
+Agile,BA/PM,Methodology
+Scrum,BA/PM,Methodology
+Kanban,BA/PM,Methodology
+Requirement Elicitation,BA/PM,Business Analysis
+Requirement Analysis,BA/PM,Business Analysis
+UML,BA/PM,Business Analysis
+Prototyping,BA/PM,Business Analysis
+Project Planning,BA/PM,Project Management
+Risk Management,BA/PM,Project Management
+Resource Management,BA/PM,Project Management
+Jira,BA/PM,Management Tool
+Confluence,BA/PM,Management Tool
+Trello,BA/PM,Management Tool
+Asana,BA/PM,Management Tool
+UI,Design & Data,Design Concept
+UX,Design & Data,Design Concept
+Figma,Design & Data,Design Tool
+Sketch,Design & Data,Design Tool
+Adobe XD,Design & Data,Design Tool
+SQL,Design & Data,Data Query Language
+Power BI,Design & Data,Data Analysis Tool
+Tableau,Design & Data,Data Analysis Tool
+ETL,Design & Data,Data Engineering
+Data Warehouse,Design & Data,Data Engineering
+Communication,Soft Skills,Interpersonal
+English,Soft Skills,Language
+Teamwork,Soft Skills,Interpersonal
+Problem Solving,Soft Skills,Cognitive
+Leadership,Soft Skills,Management

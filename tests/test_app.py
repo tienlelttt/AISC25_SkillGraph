@@ -1,0 +1,361 @@
+
+import os
+import secrets
+from datetime import date
+from types import SimpleNamespace
+from concurrent.futures import ThreadPoolExecutor
+
+import pytest
+from fastapi.testclient import TestClient
+
+from skillgraph.config import DATABASE, create_driver
+from skillgraph.application import app
+from skillgraph.services.capacity import Schedule, fits_capacity
+from skillgraph.services.course_catalog import COURSES, get_courses_for_gaps
+from skillgraph.services.skill_analysis import analyze_skills
+from skillgraph.tools.database_admin import create_schema, save_account
+from skillgraph.services.team_optimizer import calculate_final_match_score, solve_team_optimization_milp
+
+
+@pytest.fixture
+def offline_client(monkeypatch):
+    monkeypatch.setenv("NEO4J_PASSWORD", "")
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    with TestClient(app) as client:
+        yield client
+
+
+@pytest.fixture
+def graph_clients(monkeypatch):
+    uri = os.getenv("SKILLGRAPH_TEST_NEO4J_URI")
+    password = os.getenv("SKILLGRAPH_TEST_NEO4J_PASSWORD")
+    if not uri or not password:
+        pytest.skip("Set SKILLGRAPH_TEST_NEO4J_URI and SKILLGRAPH_TEST_NEO4J_PASSWORD to use a seeded test server.")
+    monkeypatch.setenv("NEO4J_URI", uri)
+    monkeypatch.setenv("NEO4J_PASSWORD", password)
+    monkeypatch.setenv("NEO4J_USER", "neo4j")
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+
+    pm_email = f"test-{secrets.token_hex(5)}@skillgraph.test"
+    pm_password = secrets.token_urlsafe(24)
+    employee_password = secrets.token_urlsafe(24)
+    with create_driver() as driver, driver.session(database=DATABASE) as session:
+        create_schema(session)
+        person = session.run(
+            """
+            MATCH (p:Person)-[:HAS_SKILL]->(s:Skill)
+            WHERE p.gmail IS NOT NULL
+            RETURN p.personId AS id, p.gmail AS email, s.skill_name AS skill
+            ORDER BY p.personId, s.skill_name LIMIT 1
+            """
+        ).single()
+        assert person, "The disposable database must contain the seeded sample data."
+        save_account(session, pm_email, pm_password, "Test PM")
+        save_account(session, person["email"], employee_password, None, person["id"])
+
+    with TestClient(app) as pm, TestClient(app) as employee:
+        assert pm.post("/api/v1/login", json={"email": pm_email, "password": "incorrect"}).status_code == 401
+        for client, email, password in (
+            (pm, pm_email, pm_password), (employee, person["email"], employee_password)
+        ):
+            response = client.post("/api/v1/login", json={"email": email, "password": password})
+            assert response.status_code == 200, response.text
+            assert "HttpOnly" in response.headers["set-cookie"]
+        yield pm, employee, person
+
+
+def test_login_pages_work_without_database(offline_client):
+    for path in ("/", "/login.html"):
+        response = offline_client.get(path)
+        assert response.status_code == 200
+        assert "SkillGraph" in response.text
+    assert offline_client.get("/health").status_code == 503
+
+
+def test_anonymous_access_requires_a_session(offline_client):
+    assert offline_client.get("/api/projects").status_code == 401
+    assert offline_client.get("/api/v1/employees/E0001").status_code == 401
+    page = offline_client.get("/pm-dashboard.html", follow_redirects=False)
+    assert page.status_code == 303
+    assert page.headers["location"] == "/login.html"
+    response = offline_client.post(
+        "/api/v1/login", json={"email": "pm@skillgraph.vn", "password": "invalid"}
+    )
+    assert response.status_code == 503
+
+
+def test_optimizer_uses_consistent_scores_and_priorities():
+    requirements = [
+        {"skill_name": "Java", "required_level": 4, "priority": 3},
+        {"skill_name": "Python", "required_level": 5, "priority": 0},
+    ]
+    candidates = [
+        {"person_id": "best", "cost": 20, "skills": [{"skill_name": "Java", "level": 4}]},
+        {"person_id": "cheap", "cost": 10, "skills": [{"skill_name": "java", "level": 3}]},
+    ]
+    results = solve_team_optimization_milp({"candidates": candidates, "requirements": requirements})
+    assert results["coverage_team"]["team_ids"] == ["best"]
+    assert results["cost_effective_team"]["team_ids"] == ["cheap"]
+    assert results["cost_effective_team"]["match_score"] == 75
+    for result in results.values():
+        assert result["match_score"] == calculate_final_match_score(result["team_ids"], candidates, requirements)
+
+
+def test_optimizer_scores_capacity_constrained_coverage():
+    requirements = [
+        {"skill_name": name, "required_level": 5, "priority": 3} for name in ("Java", "Python")
+    ]
+    candidates = [
+        {"person_id": "both", "cost": 20, "skills": [
+            {"skill_name": "Java", "level": 5}, {"skill_name": "Python", "level": 5}
+        ]},
+        {"person_id": "only-one", "cost": 10, "skills": [{"skill_name": "Java", "level": 4}]},
+    ]
+    data = {"candidates": candidates, "requirements": requirements}
+    result = solve_team_optimization_milp(data, 2, max_skills_per_person=1)
+    assert result["coverage_team"]["match_score"] == 90
+    assert calculate_final_match_score(["both", "only-one"], candidates, requirements, 1) == 90
+
+
+def test_project_team_and_employee_history(graph_clients):
+    pm, employee, person = graph_clients
+    assert pm.get("/health").status_code == 200
+    assert employee.get("/api/projects").status_code == 403
+    assert employee.get("/api/v1/employees/another").status_code == 403
+    assert employee.get(f"/api/v1/employees/{person['id']}/learning-path").status_code == 200
+    assert pm.get("/api/filters").status_code == 200
+    assert any(row["availabilityPercent"] > 0 for row in pm.get("/api/employees").json())
+
+    project = {
+        "projectName": f"QA Project {secrets.token_hex(4)}", "clientName": "Test Client", "projectDesc": "Test",
+        "domain": "Test", "startDate": "2025-01-01", "endDate": "2025-01-31",
+        "tasks": [{
+            "taskName": "QA Task", "teamSize": 1, "workloadHours": 1,
+            "difficulty": "Hard", "taskStartDate": "2025-01-01", "taskEndDate": "2025-01-31",
+        }],
+    }
+    invalid = {**project, "tasks": [{**project["tasks"][0], "taskEndDate": "2024-12-31"}]}
+    assert pm.post("/api/createProject", json=invalid).status_code == 422
+    created = pm.post("/api/createProject", json=project)
+    assert created.status_code == 200, created.text
+    pid = created.json()["projectId"]
+    tid = pm.get(f"/api/project/{pid}/tasks").json()[0]["taskId"]
+    assert pm.get(f"/api/task/{tid}").json()["difficulty"] == "Hard"
+    base = f"/api/task/{tid}"
+    save = pm.post(base + "/save_skills_bulk", json={
+        "skills": [{"skillName": person["skill"], "priority": 3, "requiredLevel": 2}],
+    })
+    assert save.status_code == 200, save.text
+    assert pm.post(base + "/chat_analyze", json={"taskName": "QA Task", "message": "Write code"}).status_code == 503
+    recommended = pm.post(base + "/recommend_teams")
+    assert recommended.status_code == 200, recommended.text
+    assert recommended.json()[0]["teamSize"] == 1
+    assignment = pm.post(base + "/assign_team", json={"employee_ids": [person["id"]]})
+    assert assignment.status_code == 200, assignment.text
+    assert pm.post(base + "/assign_team", json={"employee_ids": [person["id"]]}).status_code == 200
+    details = pm.get(base + "/details_view").json()
+    assert details["assignedTeam"][0]["skillMatch"] > 0
+
+    def current_level():
+        skills = employee.get(f"/api/v1/employees/{person['id']}/skills").json()
+        return next(skill["score"] for skill in skills if skill["skill_name"] == person["skill"])
+
+    before = current_level()
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        completions = list(pool.map(lambda _: pm.post(base + "/complete"), range(2)))
+    assert [response.status_code for response in completions] == [200, 200], [
+        response.text for response in completions
+    ]
+    assert current_level() == pytest.approx(min(5, before + 0.3))
+    history = employee.get(f"/api/v1/employees/{person['id']}/project-history").json()
+    tasks = [task for item in history for task in item["tasksDone"] if task["taskId"] == tid]
+    assert len(tasks) == 1
+    assert tasks[0]["status"] == "Completed"
+    if before < 5:
+        assert "Gains:" in tasks[0]["feedback"]
+    assert pm.delete(f"/api/project/{pid}").status_code == 200
+    assert pm.get(base).status_code == 404
+
+
+def test_evidence_download_and_single_approval(graph_clients):
+    pm, employee, person = graph_clients
+    content = b"%PDF-1.4\n%%EOF"
+    sent = employee.post(
+        "/api/request-certification",
+        data={"certName": f"Test certificate {secrets.token_hex(4)}"},
+        files={"evidence": ("test.pdf", content, "application/pdf")},
+    )
+    assert sent.status_code == 200, sent.text
+    rid = sent.json()["requestId"]
+    assert employee.get(f"/api/requests/{rid}/evidence").status_code == 403
+    assert pm.get(f"/api/requests/{rid}/evidence").content == content
+    decision = {"requestId": rid, "action": "Approve", "points": 0.5, "targetSkill": person["skill"]}
+    for _ in range(2):
+        approved = pm.post("/api/process-request", json=decision)
+        assert approved.status_code == 200, approved.text
+    assert rid not in {row["requestId"] for row in pm.get("/api/pending-requests").json()}
+    endpoint = f"/api/notifications/{person['id']}"
+    assert len(employee.post(endpoint).json()) == 1
+    assert employee.post(endpoint).json() == []
+    assert employee.post("/api/v1/logout").status_code == 204
+    assert employee.get("/api/v1/session").status_code == 401
+
+
+
+def test_capacity_uses_peak_overlap_and_divides_work_by_team():
+    start = date(2027, 1, 1)
+    end = date(2027, 1, 7)
+    proposal = Schedule(start, end, 20, 2)
+    first = Schedule(date(2027, 1, 1), date(2027, 1, 3), 12, 1)
+    second = Schedule(date(2027, 1, 5), date(2027, 1, 7), 12, 1)
+    overlapping = Schedule(date(2027, 1, 3), date(2027, 1, 3), 1, 1)
+    assert fits_capacity(proposal, [first, second], 40)
+    assert not fits_capacity(proposal, [first, second, overlapping], 40)
+    assert not fits_capacity(proposal, [first], 40, 50)
+    assert fits_capacity(Schedule(start, end, 80, 2), [], 40)
+
+
+def test_all_course_records_have_clear_https_destinations():
+    gaps = [
+        {"skillName": skill.upper(), "currentLevel": 0, "requiredLevel": 5, "gapType": "mandatory"}
+        for skill in COURSES
+    ]
+    courses = get_courses_for_gaps(gaps)
+    assert sum(len(items) for items in courses.values()) == sum(
+        len(items) for levels in COURSES.values() for items in levels.values()
+    ) == 230
+    assert all(course["url"].startswith("https://") for items in courses.values() for course in items)
+    assert {course["linkKind"] for course in courses["internal"]} == {"resource"}
+    assert {course["linkKind"] for course in courses["external"]} >= {"course", "catalog", "search"}
+
+
+def test_gemini_normalizes_ontology_matches():
+    def respond(**kwargs):
+        assert "Python" in kwargs["contents"]
+        return SimpleNamespace(text=(
+            '{"reply":"Python","skills":['
+            '{"skillName":"python","level":3,"priority":2},'
+            '{"skillName":"Python","level":4,"priority":3},'
+            '{"skillName":"Unlisted QA Skill","level":2,"priority":1}]}'
+        ))
+    fake = SimpleNamespace(models=SimpleNamespace(generate_content=respond))
+    result = analyze_skills(fake, "Python service", "Build with Python")
+    assert [item["skillName"] for item in result["skills"]] == ["Python"]
+
+
+def create_test_project(pm):
+    response = pm.post("/api/createProject", json={
+        "projectName": f"Regression {secrets.token_hex(4)}", "clientName": "Test",
+        "projectDesc": "Capacity and archival tests",
+        "startDate": "2027-01-01", "endDate": "2027-01-31",
+    })
+    assert response.status_code == 200, response.text
+    return response.json()["projectId"]
+
+
+def add_test_task(pm, project, skill, *, start="2027-01-01", end="2027-01-07", hours=1):
+    response = pm.post(f"/api/project/{project}/addTask", json={
+        "taskName": "Regression task", "teamSize": 1, "workloadHours": hours,
+        "difficulty": "Hard", "startDate": start, "endDate": end,
+    })
+    assert response.status_code == 200, response.text
+    task_id = response.json()["taskId"]
+    resource = f"/api/task/{task_id}"
+    result = pm.post(resource + "/save_skills_bulk", json={
+        "skills": [{"skillName": skill, "priority": 3, "requiredLevel": 2}],
+    })
+    assert result.status_code == 200, result.text
+    return task_id, resource
+
+
+def test_assignment_capacity_checks_recommendations_writes_and_schedule_edits(graph_clients):
+    pm, _, employee = graph_clients
+    project = create_test_project(pm)
+    members = {"employee_ids": [employee["id"]]}
+    _, assigned = add_test_task(pm, project, employee["skill"], hours=35)
+    _, overlapping = add_test_task(pm, project, employee["skill"], hours=7)
+    _, non_overlapping = add_test_task(
+        pm, project, employee["skill"], start="2027-01-08", end="2027-01-14", hours=7
+    )
+    _, excessive = add_test_task(
+        pm, project, employee["skill"], start="2027-01-15", end="2027-01-15", hours=1000
+    )
+    assert pm.post(assigned + "/assign_team", json=members).status_code == 200
+    rejected = pm.post(overlapping + "/assign_team", json=members)
+    assert rejected.status_code == 409
+    assert "capacity" in rejected.json()["message"]
+    recommendations = pm.post(overlapping + "/recommend_teams").json()
+    assert all(member["employeeId"] != employee["id"] for team in recommendations for member in team["members"])
+    assert pm.post(excessive + "/recommend_teams").json() == []
+    assert pm.post(excessive + "/assign_team", json=members).status_code == 409
+    assert pm.post(non_overlapping + "/assign_team", json=members).status_code == 200
+    move = pm.put(non_overlapping, json={
+        "taskName": "Move into an occupied week", "teamSize": 1, "workloadHours": 7,
+        "difficulty": "Hard", "startDate": "2027-01-01", "endDate": "2027-01-07",
+    })
+    assert move.status_code == 409, move.text
+    assert pm.get(non_overlapping).json()["startDate"] == "2027-01-08"
+    assert pm.delete(f"/api/project/{project}").status_code == 200
+
+
+def test_overlapping_assignments_use_capacity_atomically(graph_clients):
+    pm, _, employee = graph_clients
+    project = create_test_project(pm)
+    tasks = [
+        add_test_task(pm, project, employee["skill"], hours=28)[1] for _ in range(2)
+    ]
+    members = {"employee_ids": [employee["id"]]}
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(lambda task: pm.post(task + "/assign_team", json=members), tasks))
+    assert sorted(response.status_code for response in results) == [200, 409]
+    assert pm.delete(f"/api/project/{project}").status_code == 200
+
+
+def test_skill_cap_and_history_survive_archiving(graph_clients):
+    pm, employee, person = graph_clients
+    profile = f"/api/v1/employees/{person['id']}"
+    with create_driver() as driver, driver.session(database=DATABASE) as session:
+        session.run(
+            """
+            MATCH (:Person {personId: $id})-[h:HAS_SKILL]->(:Skill {skill_name: $skill})
+            SET h.levelSkill = 4.95
+            """,
+            id=person["id"], skill=person["skill"],
+        ).consume()
+
+    project = create_test_project(pm)
+    task_id, task = add_test_task(pm, project, person["skill"])
+    assert pm.post(task + "/assign_team", json={"employee_ids": [person["id"]]}).status_code == 200
+    for _ in range(2):
+        assert pm.post(task + "/complete").status_code == 200
+    rating = next(item for item in employee.get(profile + "/skills").json() if item["skill_name"] == person["skill"])
+    assert rating["score"] == 5
+    assert rating["trend"] == 0.05
+
+    evidence = employee.post(
+        "/api/request-certification", data={"certName": "Regression Certificate"},
+        files={"evidence": ("qa.pdf", b"%PDF-1.4\n%%EOF", "application/pdf")},
+    )
+    assert evidence.status_code == 200, evidence.text
+    request_id = evidence.json()["requestId"]
+    approved = pm.post("/api/process-request", json={
+        "requestId": request_id, "action": "Approve", "points": 0.5, "targetSkill": person["skill"],
+    })
+    assert approved.status_code == 200, approved.text
+    rating = next(item for item in employee.get(profile + "/skills").json() if item["skill_name"] == person["skill"])
+    assert rating["score"] == 5
+    assert rating["trend"] == 0
+    assert "được cộng" not in employee.post(f"/api/notifications/{person['id']}").json()[0]
+
+    assert pm.delete(task).status_code == 200
+    assert pm.get(task).status_code == 404
+    assert pm.get(f"/api/project/{project}/tasks").json() == []
+    assert pm.delete(f"/api/project/{project}").status_code == 200
+    entries = [
+        item for item in employee.get(profile + "/project-history").json()
+        for item in item["tasksDone"] if item["taskId"] == task_id
+    ]
+    assert len(entries) == 1
+    assert entries[0]["status"] == "Completed"
+    assert entries[0]["archived"] is True
+    assert "(+0.05)" in entries[0]["feedback"]
