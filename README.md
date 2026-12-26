@@ -72,7 +72,7 @@ Xem cách cấu hình Neo4j riêng cho [kiểm thử tích hợp](CONTRIBUTING.m
 
 - [Phân tích và thiết kế](docs/phan-tich-thiet-ke.md) trình bày kiến trúc, mô hình dữ liệu, nghiệp vụ, giao diện và tiêu chí nghiệm thu.
 - [Vận hành và bảo trì](docs/van-hanh.md) hướng dẫn quản trị tài khoản, cấu hình, theo dõi, sao lưu và phục hồi Neo4j.
-- [Hướng dẫn đóng góp](CONTRIBUTING.md) quy định cách làm việc với `develop`, viết commit và chuẩn bị PR.
+- [Hướng dẫn đóng góp](CONTRIBUTING.md) quy định cách làm việc với `develop`, chia nhánh theo module và viết commit.
 
 ## Thành viên nhóm T.REX
 

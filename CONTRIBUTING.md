@@ -18,16 +18,28 @@ Mỗi commit phục vụ một mục đích. Có thể gộp mã sửa lỗi và
 
 ## Làm việc trên nhánh
 
-- Mỗi đầu việc dùng một nhánh. Tạo nhánh mới từ `develop` mới nhất khi bắt đầu đầu việc mới. Nếu đầu việc đã có nhánh, tiếp tục trên nhánh đó và chia các giai đoạn bằng commit.
-- Dùng `feat/`, `fix/` hoặc `chore/` ở đầu tên nhánh theo loại công việc. Đồng bộ với nhánh đích trước khi tích hợp để phát hiện xung đột sớm.
-- Tách thay đổi công cụ hoặc phụ thuộc khỏi thay đổi nghiệp vụ khi cần review riêng.
-- Nếu PR phụ thuộc PR khác, ghi rõ quan hệ phụ thuộc. Có thể tạm đặt nhánh của PR nền làm đích review rồi chuyển về `develop` sau khi phần nền đã hợp nhất.
-- Giữ lịch sử trên nhánh đã chia sẻ. Nếu cần thay thế commit từng đẩy lên GitHub, thống nhất với người đang dùng nhánh và kiểm tra đầu nhánh từ xa trước khi đẩy.
+Mỗi module có một nhánh dùng lâu dài. Sửa phần nào thì làm trên nhánh của module đó.
+
+| Nhánh | Phạm vi |
+| --- | --- |
+| `feature/auth` | Đăng nhập, phiên và phân quyền |
+| `feature/project` | Dự án, task, hoàn thành và lưu trữ |
+| `feature/assignment` | Công suất, tìm đội và gán đội |
+| `feature/ai` | Gemini và từ điển kỹ năng |
+| `feature/employee` | Hồ sơ, điểm kỹ năng, chứng chỉ và thông báo |
+| `feature/learning-path` | Khoảng cách kỹ năng, khóa học và mentor |
+| `feature/data` | Neo4j, dữ liệu mẫu, sao lưu và vận hành |
+
+- Đặt tên nhánh bằng tiếng Anh. Với tài liệu, công cụ hoặc thay đổi chung cho nhiều module, tạo nhánh `chore/` từ `develop`.
+- Cập nhật nhánh module từ `develop` trước khi bắt đầu sửa.
+- Nếu một việc chạm nhiều module, tách commit theo module khi có thể. Phần không tách được đặt ở module chịu thay đổi chính.
+- Giữ lịch sử trên nhánh đã chia sẻ. GitHub chặn force push vào `develop`.
 
 ```powershell
 git switch develop
 git pull --ff-only origin develop
-git switch -c feat/ten-cong-viec
+git switch feature/project
+git merge develop
 ```
 
 ## Trước khi đẩy lên GitHub
@@ -37,7 +49,7 @@ git switch -c feat/ten-cong-viec
 
 ## Chạy kiểm thử trên máy
 
-Chạy kiểm thử trên máy trước khi mở PR và chạy lại khi mã thay đổi. Ghi kết quả kiểm thử thủ công trong PR.
+Chạy kiểm thử trên máy trước khi merge vào `develop` và chạy lại khi mã thay đổi.
 
 Cài thư viện theo [README](README.md), rồi chạy lệnh sau từ thư mục dự án trên PowerShell.
 
@@ -49,7 +61,7 @@ Trên macOS hoặc Linux, dùng `.venv/bin/python -m pytest -q -rs`. Với thay 
 
 ### Kiểm thử tích hợp
 
-Với thay đổi liên quan đến Neo4j, chạy cả nhóm kiểm thử tích hợp trên một cơ sở dữ liệu thử nghiệm có dữ liệu mẫu. Pytest bỏ qua nhóm này nếu thiếu `SKILLGRAPH_TEST_NEO4J_URI` hoặc `SKILLGRAPH_TEST_NEO4J_PASSWORD`. Dùng `-rs` để xem lý do và ghi rõ những bài bị bỏ qua trong PR.
+Với thay đổi liên quan đến Neo4j, chạy cả nhóm kiểm thử tích hợp trên một cơ sở dữ liệu thử nghiệm có dữ liệu mẫu. Pytest bỏ qua nhóm này nếu thiếu `SKILLGRAPH_TEST_NEO4J_URI` hoặc `SKILLGRAPH_TEST_NEO4J_PASSWORD`. Dùng `-rs` để xem lý do những bài bị bỏ qua.
 
 Có thể khởi động Neo4j riêng bằng Docker Compose. Mở một cửa sổ PowerShell dành cho kiểm thử, nhập mật khẩu riêng của cơ sở dữ liệu thử nghiệm và chạy từ thư mục dự án.
 
@@ -73,8 +85,17 @@ if ($LASTEXITCODE -ne 0) { throw 'Nạp dữ liệu mẫu thất bại.' }
 
 Dự án Compose `skillgraph-test` có cổng và volume riêng vì các bài kiểm thử tạo tài khoản và cập nhật dữ liệu mẫu. Sau khi kiểm thử, chạy `docker compose --env-file .env.example -p skillgraph-test down` rồi đóng cửa sổ PowerShell dành cho kiểm thử.
 
-## Mở PR và hợp nhất thay đổi
+## Hợp nhất vào develop
 
-1. Push nhánh của đầu việc. Trên GitHub, mở PR với nhánh đích (`base`) là `develop`.
-2. Ghi phạm vi thay đổi, lệnh và kết quả kiểm thử, gồm số bài đạt, lỗi và bài bỏ qua nếu có. Bổ sung bước kiểm tra giao diện nếu PR thay đổi giao diện.
-3. Việc duyệt PR là tùy chọn. Có thể mời thành viên khác xem xét thay đổi. Nếu chỉnh sửa mã theo góp ý, hãy chạy lại kiểm thử trước khi merge.
+Không bắt buộc mở PR. Sau khi kiểm thử đạt trên nhánh module, đẩy nhánh rồi merge vào `develop`. Nếu merge có xung đột hoặc `develop` có thay đổi mới, chạy lại kiểm thử trước khi đẩy `develop`.
+
+```powershell
+git push origin feature/project
+git switch develop
+git pull --ff-only origin develop
+git merge --no-ff feature/project
+.\.venv\Scripts\python.exe -m pytest -q -rs
+git push origin develop
+```
+
+Khi cần người khác xem xét, có thể mở PR từ nhánh module vào `develop` và ghi kết quả kiểm thử trong PR.
