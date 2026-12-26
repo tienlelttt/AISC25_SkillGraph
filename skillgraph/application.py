@@ -1,0 +1,123 @@
+import logging
+import os
+from contextlib import asynccontextmanager
+from urllib.parse import urlsplit
+
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
+from neo4j.exceptions import Neo4jError, ServiceUnavailable, SessionExpired
+
+from skillgraph.api import auth, certificates, profiles, projects, tasks
+from skillgraph.api.auth import current_account, get_driver
+from skillgraph.config import DATABASE, ROOT, create_driver
+from skillgraph.services.skill_analysis import create_client
+
+logger = logging.getLogger(__name__)
+TEMPLATES = ROOT / "templates"
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    driver = create_driver()
+    gemini = None
+    app.state.driver = driver
+    try:
+        gemini = create_client()
+        app.state.gemini = gemini
+        yield
+    finally:
+        if gemini:
+            gemini.close()
+        if driver:
+            driver.close()
+
+
+app = FastAPI(title="SkillGraph", lifespan=lifespan)
+app.state.driver = None
+app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
+
+
+@app.middleware("http")
+async def apply_request_policy(request: Request, call_next):
+    if request.method not in {"GET", "HEAD", "OPTIONS"}:
+        origin = request.headers.get("origin")
+        if request.headers.get("sec-fetch-site") in {"cross-site", "same-site"} or (
+            origin and urlsplit(origin).netloc.lower() != request.url.netloc.lower()
+        ):
+            return JSONResponse({"message": "Requests must come from the same origin."}, status_code=403)
+
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    if request.url.path.startswith("/api/") or request.url.path in {"/index.html", "/pm-dashboard.html"}:
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@app.exception_handler(HTTPException)
+async def handle_api_error(request: Request, exc: HTTPException):
+    if exc.status_code == 401 and request.url.path in {"/index.html", "/pm-dashboard.html"}:
+        return RedirectResponse("/login.html", status_code=303)
+    return JSONResponse({"message": exc.detail}, status_code=exc.status_code, headers=exc.headers)
+
+
+@app.exception_handler(RequestValidationError)
+async def handle_invalid_input(request: Request, exc: RequestValidationError):
+    failure = exc.errors()[0]
+    field = ".".join(str(part) for part in failure["loc"] if part not in {"body", "path", "query"})
+    message = f"{field}: {failure['msg']}" if field else failure["msg"]
+    return JSONResponse({"message": message}, status_code=422)
+
+
+@app.exception_handler(Neo4jError)
+@app.exception_handler(ServiceUnavailable)
+@app.exception_handler(SessionExpired)
+async def handle_database_error(request: Request, exc: Exception):
+    logger.error("Neo4j request failed (%s)", type(exc).__name__)
+    if isinstance(exc, (ServiceUnavailable, SessionExpired)) or getattr(exc, "is_retryable", lambda: False)():
+        return JSONResponse({"message": "Database is temporarily unavailable."}, status_code=503)
+    return JSONResponse({"message": "Database operation failed."}, status_code=500)
+
+
+@app.get("/")
+@app.get("/login.html")
+def read_login():
+    return FileResponse(TEMPLATES / "login.html")
+
+
+@app.get("/index.html")
+def read_employee_dashboard(account=Depends(current_account)):
+    if account["role"] != "Employee":
+        return RedirectResponse("/pm-dashboard.html", status_code=303)
+    return FileResponse(TEMPLATES / "employee_index.html")
+
+
+@app.get("/pm-dashboard.html")
+def read_pm_dashboard(account=Depends(current_account)):
+    if account["role"] != "Project Manager":
+        return RedirectResponse("/index.html", status_code=303)
+    return FileResponse(TEMPLATES / "pm_dashboard.html")
+
+
+@app.get("/health")
+def health(driver=Depends(get_driver)):
+    with driver.session(database=DATABASE) as session:
+        session.run("RETURN 1").consume()
+    return {"status": "ok"}
+
+
+
+app.include_router(auth.router)
+app.include_router(profiles.employee_router)
+app.include_router(profiles.pm_router)
+app.include_router(certificates.employee_router)
+app.include_router(certificates.pm_router)
+app.include_router(projects.router)
+app.include_router(tasks.router)
+
+
+def run():
+    import uvicorn
+
+    uvicorn.run(app, host=os.getenv("HOST", "127.0.0.1"), port=int(os.getenv("PORT", "5000")))

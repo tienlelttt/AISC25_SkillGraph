@@ -1,0 +1,372 @@
+{
+  "Agile": {
+    "1": [ {"name": "AGILE 101: Introduction to Agile (LMS)", "duration": "3 hours", "rating": null} ],
+    "2": [ {"name": "AGILE 201: Agile Frameworks (Scrum/Kanban) (LMS)", "duration": "5 hours", "rating": null} ],
+    "3": [ {"name": "AGILE 301: User Stories & Sprints (LMS)", "duration": "4 hours", "rating": null} ],
+    "4": [ {"name": "AGILE 401: Agile Metrics & Reporting (LMS)", "duration": "4 hours", "rating": null} ],
+    "5": [ {"name": "AGILE 501: Agile Coaching (LMS)", "duration": "6 hours", "rating": null} ]
+  },
+  "Airflow": {
+    "1": [ {"name": "Introduction to Airflow (Datacamp)", "duration": "4 hours", "rating": 4.5} ],
+    "2": [ {"name": "Building Data Pipelines with Airflow (Datacamp)", "duration": "4 hours", "rating": 4.6} ],
+    "3": [ {"name": "Advanced Airflow: DAGs & Operators (Datacamp)", "duration": "5 hours", "rating": 4.7} ],
+    "4": [ {"name": "Managing Airflow in Production (Datacamp)", "duration": "5 hours", "rating": 4.5} ],
+    "5": [ {"name": "Airflow Best Practices (Datacamp)", "duration": "3 hours", "rating": 4.6} ]
+  },
+  "Angular": {
+    "1": [ {"name": "Angular - The Complete Guide (Udemy)", "duration": "34 hours", "rating": 4.6} ],
+    "2": [ {"name": "Intermediate Angular: Services & Routing (Udemy)", "duration": "12 hours", "rating": 4.5} ],
+    "3": [ {"name": "Advanced Angular: State Management (NgRx) (Udemy)", "duration": "10 hours", "rating": 4.7} ],
+    "4": [ {"name": "Angular Performance Optimization (Udemy)", "duration": "6 hours", "rating": 4.6} ],
+    "5": [ {"name": "Angular Security & Best Practices (Udemy)", "duration": "5 hours", "rating": 4.5} ]
+  },
+  "Aws": {
+    "1": [
+      {"name": "AWS 101: Cloud Concepts (LMS)", "duration": "4 hours", "rating": null},
+      {"name": "AWS Cloud Practitioner Essentials (Pluralsight)", "duration": "8 hours", "rating": 4.6}
+    ],
+    "2": [
+      {"name": "AWS 201: Solutions Architect Associate (LMS)", "duration": "8 hours", "rating": null},
+      {"name": "AWS Solutions Architect Associate (Pluralsight)", "duration": "9 hours", "rating": 4.7}
+    ],
+    "3": [
+      {"name": "AWS 301: Developer Associate (LMS)", "duration": "10 hours", "rating": null},
+      {"name": "AWS Developer Associate (Pluralsight)", "duration": "14 hours", "rating": 4.6}
+    ],
+    "4": [
+      {"name": "AWS 401: SysOps Administrator (LMS)", "duration": "12 hours", "rating": null},
+      {"name": "AWS SysOps Administrator (Pluralsight)", "duration": "20 hours", "rating": 4.5}
+    ],
+    "5": [
+      {"name": "AWS 501: DevOps Engineer Professional (LMS)", "duration": "16 hours", "rating": null},
+      {"name": "AWS Certified DevOps Engineer Professional (Pluralsight)", "duration": "25 hours", "rating": 4.7}
+    ]
+  },
+  "Azure": {
+    "1": [ {"name": "Azure Fundamentals (AZ-900) (Pluralsight)", "duration": "6 hours", "rating": 4.6} ],
+    "2": [ {"name": "Azure Administrator (AZ-104) (Pluralsight)", "duration": "12 hours", "rating": 4.7} ],
+    "3": [ {"name": "Azure Developer Associate (AZ-204) (Pluralsight)", "duration": "18 hours", "rating": 4.6} ],
+    "4": [ {"name": "Azure Solutions Architect (AZ-305) (Pluralsight)", "duration": "20 hours", "rating": 4.7} ],
+    "5": [ {"name": "Azure DevOps Engineer (AZ-400) (Pluralsight)", "duration": "22 hours", "rating": 4.6} ]
+  },
+  "Cypress": {
+    "1": [ {"name": "Cypress: Web Automation Testing (Udemy)", "duration": "7 hours", "rating": 4.7} ],
+    "2": [ {"name": "Intermediate Cypress Testing (Udemy)", "duration": "10 hours", "rating": 4.6} ],
+    "3": [ {"name": "Advanced Cypress: CI/CD Integration (Udemy)", "duration": "12 hours", "rating": 4.5} ],
+    "4": [ {"name": "Cypress Component Testing (Udemy)", "duration": "5 hours", "rating": 4.6} ],
+    "5": [ {"name": "Mastering Cypress Frameworks (Udemy)", "duration": "7 hours", "rating": 4.7} ]
+  },
+  "Django": {
+    "1": [ {"name": "Django for Beginners (Udemy)", "duration": "10 hours", "rating": 4.5} ],
+    "2": [ {"name": "Intermediate Django (Udemy)", "duration": "12 hours", "rating": 4.6} ],
+    "3": [ {"name": "Django REST Framework (Udemy)", "duration": "14 hours", "rating": 4.7} ],
+    "4": [ {"name": "Advanced Django: Performance (Udemy)", "duration": "18 hours", "rating": 4.5} ],
+    "5": [ {"name": "Full-stack Django Projects (Udemy)", "duration": "20 hours", "rating": 4.6} ]
+  },
+  "Docker": {
+    "1": [ {"name": "Docker: The Big Picture (Pluralsight)", "duration": "5 hours", "rating": 4.6} ],
+    "2": [ {"name": "Docker Essentials & Swarm (Pluralsight)", "duration": "5 hours", "rating": 4.7} ],
+    "3": [ {"name": "Docker Compose in Depth (Pluralsight)", "duration": "7 hours", "rating": 4.5} ],
+    "4": [ {"name": "Docker Networking (Pluralsight)", "duration": "10 hours", "rating": 4.6} ],
+    "5": [ {"name": "Advanced Docker (Pluralsight)", "duration": "12 hours", "rating": 4.7} ]
+  },
+  "Figma": {
+    "1": [ {"name": "Figma for UI/UX: Foundation (Coursera)", "duration": "10 hours", "rating": 4.8} ],
+    "2": [ {"name": "Intermediate Figma: Components (Coursera)", "duration": "8 hours", "rating": 4.7} ],
+    "3": [ {"name": "Advanced Prototyping in Figma (Coursera)", "duration": "12 hours", "rating": 4.7} ],
+    "4": [ {"name": "Figma Design Systems (Coursera)", "duration": "15 hours", "rating": 4.8} ],
+    "5": [ {"name": "Figma UI/UX Design Capstone (Coursera)", "duration": "20 hours", "rating": 4.8} ]
+  },
+  "Gcp": {
+    "1": [ {"name": "Google Cloud Digital Leader (Pluralsight)", "duration": "7 hours", "rating": 4.5} ],
+    "2": [ {"name": "Associate Cloud Engineer (Pluralsight)", "duration": "10 hours", "rating": 4.7} ],
+    "3": [ {"name": "Professional Cloud Architect (Pluralsight)", "duration": "15 hours", "rating": 4.7} ],
+    "4": [ {"name": "Data Engineering on GCP (Pluralsight)", "duration": "20 hours", "rating": 4.8} ],
+    "5": [ {"name": "ML Engineering on GCP (Pluralsight)", "duration": "18 hours", "rating": 4.7} ]
+  },
+  "Git": {
+    "1": [ {"name": "GIT 101: Git Fundamentals (LMS)", "duration": "6 hours", "rating": null} ],
+    "2": [ {"name": "GIT 201: Branching & Merging (LMS)", "duration": "10 hours", "rating": null} ],
+    "3": [ {"name": "GIT 301: Git Workflow for Teams (LMS)", "duration": "8 hours", "rating": null} ],
+    "4": [ {"name": "GIT 401: Rebasing & Cherry-Picking (LMS)", "duration": "8 hours", "rating": null} ],
+    "5": [ {"name": "GIT 501: Git Internals (LMS)", "duration": "10 hours", "rating": null} ]
+  },
+  "Golang": {
+    "1": [ {"name": "Go (Golang) Fundamentals (Pluralsight)", "duration": "6 hours", "rating": 4.6} ],
+    "2": [ {"name": "Intermediate Go (Pluralsight)", "duration": "5 hours", "rating": 4.7} ],
+    "3": [ {"name": "Concurrency in Go (Pluralsight)", "duration": "7 hours", "rating": 4.8} ],
+    "4": [ {"name": "Building Microservices with Go (Pluralsight)", "duration": "8 hours", "rating": 4.7} ],
+    "5": [ {"name": "Advanced Go: Performance (Pluralsight)", "duration": "6 hours", "rating": 4.6} ]
+  },
+  "Java": {
+    "1": [
+      {"name": "JAVA 101: Java Fundamentals (LMS)", "duration": "8 hours", "rating": null},
+      {"name": "Java Programming Masterclass (Udemy)", "duration": "5 hours", "rating": 4.5}
+    ],
+    "2": [
+      {"name": "JAVA 201: Object-Oriented Java (LMS)", "duration": "7 hours", "rating": null},
+      {"name": "Java Multithreading (Udemy)", "duration": "6 hours", "rating": 4.6}
+    ],
+    "3": [
+      {"name": "JAVA 301: Java Collections & Streams (LMS)", "duration": "10 hours", "rating": null},
+      {"name": "Spring Framework 6 (Udemy)", "duration": "9 hours", "rating": 4.7}
+    ],
+    "4": [
+      {"name": "JAVA 401: Concurrency (LMS)", "duration": "10 hours", "rating": null},
+      {"name": "Spring Boot 3 (Udemy)", "duration": "12 hours", "rating": 4.7}
+    ],
+    "5": [
+      {"name": "JAVA 501: JVM Internals (LMS)", "duration": "15 hours", "rating": null},
+      {"name": "Microservices with Spring Cloud (Udemy)", "duration": "17 hours", "rating": 4.6}
+    ]
+  },
+  "Javascript": {
+    "1": [
+      {"name": "JS 101: JavaScript Fundamentals (LMS)", "duration": "6 hours", "rating": null},
+      {"name": "JavaScript Fundamentals (Pluralsight)", "duration": "5 hours", "rating": 4.6}
+    ],
+    "2": [
+      {"name": "JS 201: DOM Manipulation (LMS)", "duration": "5 hours", "rating": null},
+      {"name": "Intermediate JavaScript (Pluralsight)", "duration": "8 hours", "rating": 4.5}
+    ],
+    "3": [
+      {"name": "JS 301: Asynchronous JS (LMS)", "duration": "7 hours", "rating": null},
+      {"name": "Asynchronous JavaScript (Pluralsight)", "duration": "6 hours", "rating": 4.7}
+    ],
+    "4": [
+      {"name": "JS 401: JS Design Patterns (LMS)", "duration": "6 hours", "rating": null},
+      {"name": "JavaScript: The Hard Parts (Pluralsight)", "duration": "10 hours", "rating": 4.8}
+    ],
+    "5": [
+      {"name": "JS 501: JavaScript Performance (LMS)", "duration": "11 hours", "rating": null},
+      {"name": "JavaScript Performance (Pluralsight)", "duration": "10 hours", "rating": 4.6}
+    ]
+  },
+  "Jira": {
+    "1": [ {"name": "JIRA 101: Jira for Beginners (LMS)", "duration": "5 hours", "rating": null} ],
+    "2": [ {"name": "JIRA 201: Jira for Agile Teams (LMS)", "duration": "7 hours", "rating": null} ],
+    "3": [ {"name": "JIRA 301: Advanced JQL (LMS)", "duration": "8 hours", "rating": null} ],
+    "4": [ {"name": "JIRA 401: Jira Administration (LMS)", "duration": "8 hours", "rating": null} ],
+    "5": [ {"name": "JIRA 501: Jira Align (LMS)", "duration": "10 hours", "rating": null} ]
+  },
+  "Kafka": {
+    "1": [ {"name": "Apache Kafka Fundamentals (Udemy)", "duration": "10 hours", "rating": 4.7} ],
+    "2": [ {"name": "Kafka Connect & Schema Registry (Udemy)", "duration": "8 hours", "rating": 4.6} ],
+    "3": [ {"name": "Kafka Streams (Udemy)", "duration": "12 hours", "rating": 4.7} ],
+    "4": [ {"name": "Kafka Performance Tuning (Udemy)", "duration": "7 hours", "rating": 4.5} ],
+    "5": [ {"name": "Kafka Administration (Udemy)", "duration": "10 hours", "rating": 4.6} ]
+  },
+  "Kubernetes": {
+    "1": [ {"name": "Kubernetes: The Big Picture (LMS)", "duration": "5 hours", "rating": null} ],
+    "2": [ {"name": "Kubernetes for Developers (LMS)", "duration": "8 hours", "rating": null} ],
+    "3": [ {"name": "Certified Kubernetes Administrator (CKA) (LMS)", "duration": "8 hours", "rating": null} ],
+    "4": [ {"name": "Kubernetes Networking (LMS)", "duration": "10 hours", "rating": null} ],
+    "5": [ {"name": "Advanced Kubernetes (LMS)", "duration": "12 hours", "rating": null} ]
+  },
+  "Microservices": {
+    "1": [ {"name": "MICRO 101: Microservices Fundamentals (LMS)", "duration": "5 hours", "rating": null} ],
+    "2": [ {"name": "MICRO 201: API Design & Gateway (LMS)", "duration": "6 hours", "rating": null} ],
+    "3": [ {"name": "MICRO 301: Service Discovery (LMS)", "duration": "9 hours", "rating": null} ],
+    "4": [ {"name": "MICRO 401: Event-Driven Architecture (LMS)", "duration": "7 hours", "rating": null} ],
+    "5": [ {"name": "MICRO 501: Distributed Tracing (LMS)", "duration": "9 hours", "rating": null} ]
+  },
+  "Mongodb": {
+    "1": [ {"name": "MongoDB - The Complete Guide (Udemy)", "duration": "6 hours", "rating": 4.7} ],
+    "2": [ {"name": "MongoDB Aggregation Framework (Udemy)", "duration": "8 hours", "rating": 4.6} ],
+    "3": [ {"name": "MongoDB Data Modeling (Udemy)", "duration": "10 hours", "rating": 4.5} ],
+    "4": [ {"name": "MongoDB Performance & Indexing (Udemy)", "duration": "8 hours", "rating": 4.7} ],
+    "5": [ {"name": "MongoDB Administration (Udemy)", "duration": "10 hours", "rating": 4.6} ]
+  },
+  "Neo4J": {
+    "1": [ {"name": "NEO4J 101: Graph DB Concepts (LMS)", "duration": "6 hours", "rating": null} ],
+    "2": [ {"name": "NEO4J 201: Cypher Query Language (LMS)", "duration": "6 hours", "rating": null} ],
+    "3": [ {"name": "NEO4J 301: Graph Data Modeling (LMS)", "duration": "7 hours", "rating": null} ],
+    "4": [ {"name": "NEO4J 401: Neo4j for Developers (LMS)", "duration": "8 hours", "rating": null} ],
+    "5": [ {"name": "NEO4J 501: Graph Algorithms (LMS)", "duration": "10 hours", "rating": null} ]
+  },
+  "Node.Js": {
+    "1": [ {"name": "Node.js: The Big Picture (Pluralsight)", "duration": "5 hours", "rating": 4.6} ],
+    "2": [ {"name": "Node.js Fundamentals (Pluralsight)", "duration": "6 hours", "rating": 4.7} ],
+    "3": [ {"name": "Building APIs with Node.js (Pluralsight)", "duration": "8 hours", "rating": 4.7} ],
+    "4": [ {"name": "Advanced Node.js (Pluralsight)", "duration": "7 hours", "rating": 4.6} ],
+    "5": [ {"name": "Node.js Performance (Pluralsight)", "duration": "10 hours", "rating": 4.5} ]
+  },
+  "Pandas": {
+    "1": [ {"name": "Data Manipulation with Pandas (Datacamp)", "duration": "4 hours", "rating": 4.7} ],
+    "2": [ {"name": "Data Cleaning with Pandas (Datacamp)", "duration": "8 hours", "rating": 4.6} ],
+    "3": [ {"name": "Intermediate Pandas (Datacamp)", "duration": "7 hours", "rating": 4.7} ],
+    "4": [ {"name": "Advanced Pandas: Time Series (Datacamp)", "duration": "9 hours", "rating": 4.6} ],
+    "5": [ {"name": "Optimizing Pandas Performance (Datacamp)", "duration": "10 hours", "rating": 4.5} ]
+  },
+  "Postgresql": {
+    "1": [ {"name": "PostgreSQL Foundation (Datacamp)", "duration": "5 hours", "rating": 4.6} ],
+    "2": [ {"name": "Intermediate PostgreSQL (Datacamp)", "duration": "8 hours", "rating": 4.7} ],
+    "3": [ {"name": "Advanced Database Design (Datacamp)", "duration": "9 hours", "rating": 4.6} ],
+    "4": [ {"name": "PostgreSQL Performance Tuning (Datacamp)", "duration": "10 hours", "rating": 4.7} ],
+    "5": [ {"name": "PostgreSQL Administration (Datacamp)", "duration": "8 hours", "rating": 4.5} ]
+  },
+  "Power Bi": {
+    "1": [ {"name": "Power BI Fundamentals (LMS)", "duration": "6 hours", "rating": null} ],
+    "2": [ {"name": "Data Visualization in Power BI (LMS)", "duration": "8 hours", "rating": null} ],
+    "3": [ {"name": "Advanced DAX in Power BI (LMS)", "duration": "10 hours", "rating": null} ],
+    "4": [ {"name": "Data Modeling in Power BI (LMS)", "duration": "7 hours", "rating": null} ],
+    "5": [ {"name": "Power BI Administration (LMS)", "duration": "9 hours", "rating": null} ]
+  },
+  "Project Management": {
+    "1": [ {"name": "PM 101: Project Management Basics (LMS)", "duration": "5 hours", "rating": null} ],
+    "2": [ {"name": "PM 201: Agile & Scrum Framework (LMS)", "duration": "6 hours", "rating": null} ],
+    "3": [ {"name": "PM 301: Risk Management (LMS)", "duration": "10 hours", "rating": null} ],
+    "4": [ {"name": "PM 401: Budget & Stakeholder Mgt (LMS)", "duration": "8 hours", "rating": null} ],
+    "5": [ {"name": "PM 501: PMP Certification Prep (LMS)", "duration": "10 hours", "rating": null} ]
+  },
+  "Python": {
+    "1": [
+      {"name": "PY 101: Python Fundamentals (LMS)", "duration": "8 hours", "rating": null},
+      {"name": "Complete Python Bootcamp (Udemy)", "duration": "5 hours", "rating": 4.7}
+    ],
+    "2": [
+      {"name": "PY 201: Object-Oriented Python (LMS)", "duration": "6 hours", "rating": null},
+      {"name": "Python for Data Science (Datacamp)", "duration": "9 hours", "rating": 4.6}
+    ],
+    "3": [
+      {"name": "PY 301: Advanced Python & APIs (LMS)", "duration": "12 hours", "rating": null},
+      {"name": "Intermediate Python (Datacamp)", "duration": "9 hours", "rating": 4.7}
+    ],
+    "4": [
+      {"name": "PY 401: Python for Data Science (LMS)", "duration": "6 hours", "rating": null},
+      {"name": "Advanced Python (Pluralsight)", "duration": "10 hours", "rating": 4.6}
+    ],
+    "5": [
+      {"name": "PY 501: Python Performance (LMS)", "duration": "10 hours", "rating": null},
+      {"name": "High Performance Python (Udemy)", "duration": "8 hours", "rating": 4.5}
+    ]
+  },
+  "Pytorch": {
+    "1": [ {"name": "Introduction to PyTorch (Coursera)", "duration": "8 hours", "rating": 4.7} ],
+    "2": [ {"name": "Deep Learning with PyTorch (Coursera)", "duration": "10 hours", "rating": 4.8} ],
+    "3": [ {"name": "Advanced Computer Vision with PyTorch (Coursera)", "duration": "10 hours", "rating": 4.7} ],
+    "4": [ {"name": "Natural Language Processing with PyTorch (Coursera)", "duration": "12 hours", "rating": 4.8} ],
+    "5": [ {"name": "Generative AI with PyTorch (Coursera)", "duration": "9 hours", "rating": 4.7} ]
+  },
+  "React": {
+    "1": [
+      {"name": "REACT 101: React Basics (LMS)", "duration": "8 hours", "rating": null},
+      {"name": "React - The Complete Guide (Udemy)", "duration": "5 hours", "rating": 4.7}
+    ],
+    "2": [
+      {"name": "REACT 201: Hooks & Context (LMS)", "duration": "10 hours", "rating": null},
+      {"name": "Intermediate React & Redux (Udemy)", "duration": "8 hours", "rating": 4.6}
+    ],
+    "3": [
+      {"name": "REACT 301: State Management (LMS)", "duration": "12 hours", "rating": null},
+      {"name": "Advanced React Hooks & Context (Udemy)", "duration": "9 hours", "rating": 4.7}
+    ],
+    "4": [
+      {"name": "REACT 401: React Performance (LMS)", "duration": "10 hours", "rating": null},
+      {"name": "React Performance Optimization (Udemy)", "duration": "10 hours", "rating": 4.6}
+    ],
+    "5": [
+      {"name": "REACT 501: React Native (LMS)", "duration": "9 hours", "rating": null},
+      {"name": "React Native Development (Udemy)", "duration": "11 hours", "rating": 4.5}
+    ]
+  },
+  "Rust": {
+    "1": [ {"name": "Rust Fundamentals (Pluralsight)", "duration": "7 hours", "rating": 4.7} ],
+    "2": [ {"name": "Intermediate Rust Programming (Pluralsight)", "duration": "8 hours", "rating": 4.6} ],
+    "3": [ {"name": "Concurrency in Rust (Pluralsight)", "duration": "10 hours", "rating": 4.8} ],
+    "4": [ {"name": "Advanced Rust: Systems Programming (Pluralsight)", "duration": "12 hours", "rating": 4.7} ],
+    "5": [ {"name": "Rust for WebAssembly (Pluralsight)", "duration": "9 hours", "rating": 4.6} ]
+  },
+  "Scikit-Learn": {
+    "1": [ {"name": "Intro to ML with Scikit-Learn (Datacamp)", "duration": "4 hours", "rating": 4.7} ],
+    "2": [ {"name": "Supervised Learning with Scikit-Learn (Datacamp)", "duration": "5 hours", "rating": 4.7} ],
+    "3": [ {"name": "Unsupervised Learning with Scikit-Learn (Datacamp)", "duration": "9 hours", "rating": 4.6} ],
+    "4": [ {"name": "Feature Engineering with Scikit-Learn (Datacamp)", "duration": "9 hours", "rating": 4.7} ],
+    "5": [ {"name": "Advanced Model Tuning (Datacamp)", "duration": "11 hours", "rating": 4.6} ]
+  },
+  "Scrum": {
+    "1": [ {"name": "SCRUM 101: Agile Principles (LMS)", "duration": "5 hours", "rating": null} ],
+    "2": [ {"name": "SCRUM 201: The Scrum Master Role (LMS)", "duration": "5 hours", "rating": null} ],
+    "3": [ {"name": "SCRUM 301: The Product Owner Role (LMS)", "duration": "8 hours", "rating": null} ],
+    "4": [ {"name": "SCRUM 401: Sprint Planning & Review (LMS)", "duration": "11 hours", "rating": null} ],
+    "5": [ {"name": "SCRUM 501: Scaled Agile (SAFe) (LMS)", "duration": "10 hours", "rating": null} ]
+  },
+  "Selenium": {
+    "1": [ {"name": "Selenium WebDriver with Java/Python (Udemy)", "duration": "5 hours", "rating": 4.6} ],
+    "2": [ {"name": "Intermediate Selenium Frameworks (Udemy)", "duration": "7 hours", "rating": 4.5} ],
+    "3": [ {"name": "Advanced Page Object Model (Udemy)", "duration": "10 hours", "rating": 4.7} ],
+    "4": [ {"name": "Selenium Grid for Parallel Testing (Udemy)", "duration": "8 hours", "rating": 4.6} ],
+    "5": [ {"name": "Selenium with CI/CD (Udemy)", "duration": "12 hours", "rating": 4.5} ]
+  },
+  "Spring Boot": {
+    "1": [ {"name": "SPRING 101: Spring Boot Core (LMS)", "duration": "8 hours", "rating": null} ],
+    "2": [ {"name": "SPRING 201: Spring Data & JPA (LMS)", "duration": "10 hours", "rating": null} ],
+    "3": [ {"name": "SPRING 301: Spring Security (LMS)", "duration": "12 hours", "rating": null} ],
+    "4": [ {"name": "SPRING 401: Microservices (LMS)", "duration": "10 hours", "rating": null} ],
+    "5": [ {"name": "SPRING 501: Spring Cloud (LMS)", "duration": "14 hours", "rating": null} ]
+  },
+  "Sql": {
+    "1": [ {"name": "SQL Fundamentals (Datacamp)", "duration": "6 hours", "rating": 4.7} ],
+    "2": [ {"name": "Intermediate SQL (Datacamp)", "duration": "6 hours", "rating": 4.6} ],
+    "3": [ {"name": "SQL for Business Analysis (Datacamp)", "duration": "5 hours", "rating": 4.5} ],
+    "4": [ {"name": "Advanced SQL: Window Functions (Datacamp)", "duration": "7 hours", "rating": 4.7} ],
+    "5": [ {"name": "SQL Performance Tuning (Datacamp)", "duration": "7 hours", "rating": 4.6} ]
+  },
+  "System Design": {
+    "1": [
+      {"name": "SYS 101: System Design Fundamentals (LMS)", "duration": "8 hours", "rating": null},
+      {"name": "System Design Interview (Coursera)", "duration": "5 hours", "rating": 4.7}
+    ],
+    "2": [
+      {"name": "SYS 201: Designing Scalable Systems (LMS)", "duration": "6 hours", "rating": null},
+      {"name": "Grokking the System Design Interview (Coursera)", "duration": "8 hours", "rating": 4.8}
+    ],
+    "3": [
+      {"name": "SYS 301: Caching & Proxies (LMS)", "duration": "6 hours", "rating": null},
+      {"name": "Scalable Microservices (Udemy)", "duration": "12 hours", "rating": 4.6}
+    ],
+    "4": [
+      {"name": "SYS 401: Databases & Data Replication (LMS)", "duration": "8 hours", "rating": null},
+      {"name": "Database Engineering (Pluralsight)", "duration": "9 hours", "rating": 4.7}
+    ],
+    "5": [
+      {"name": "SYS 501: System Design Case Studies (LMS)", "duration": "12 hours", "rating": null},
+      {"name": "Advanced System Design (Coursera)", "duration": "9 hours", "rating": 4.8}
+    ]
+  },
+  "Tableau": {
+    "1": [ {"name": "Tableau Fundamentals (Datacamp)", "duration": "6 hours", "rating": 4.7} ],
+    "2": [ {"name": "Intermediate Tableau (Datacamp)", "duration": "6 hours", "rating": 4.6} ],
+    "3": [ {"name": "Advanced Tableau Dashboards (Datacamp)", "duration": "8 hours", "rating": 4.7} ],
+    "4": [ {"name": "Data Storytelling with Tableau (Datacamp)", "duration": "8 hours", "rating": 4.6} ],
+    "5": [ {"name": "Tableau Server Administration (Datacamp)", "duration": "7 hours", "rating": 4.5} ]
+  },
+  "Tensorflow": {
+    "1": [ {"name": "Intro to TensorFlow (Coursera)", "duration": "8 hours", "rating": 4.7} ],
+    "2": [ {"name": "TensorFlow Developer Certificate (Coursera)", "duration": "6 hours", "rating": 4.8} ],
+    "3": [ {"name": "Advanced CNN with TensorFlow (Coursera)", "duration": "11 hours", "rating": 4.7} ],
+    "4": [ {"name": "NLP with TensorFlow (Coursera)", "duration": "10 hours", "rating": 4.8} ],
+    "5": [ {"name": "Generative AI with TensorFlow (Coursera)", "duration": "12 hours", "rating": 4.7} ]
+  },
+  "Typescript": {
+    "1": [ {"name": "TS 101: TypeScript Basics (LMS)", "duration": "8 hours", "rating": null} ],
+    "2": [ {"name": "TS 201: TS with React/Angular (LMS)", "duration": "10 hours", "rating": null} ],
+    "3": [ {"name": "TS 301: Advanced Types & Generics (LMS)", "duration": "11 hours", "rating": null} ],
+    "4": [ {"name": "TS 401: TypeScript Design Patterns (LMS)", "duration": "15 hours", "rating": null} ],
+    "5": [ {"name": "TS 501: Enterprise TypeScript (LMS)", "duration": "12 hours", "rating": null} ]
+  },
+  "Ui/Ux Design": {
+    "1": [ {"name": "Foundations of UX Design (Coursera)", "duration": "20 hours", "rating": 4.8} ],
+    "2": [ {"name": "User Research & Prototyping (Coursera)", "duration": "22 hours", "rating": 4.7} ],
+    "3": [ {"name": "UI Design & Design Systems (Coursera)", "duration": "25 hours", "rating": 4.8} ],
+    "4": [ {"name": "Usability Testing (Coursera)", "duration": "18 hours", "rating": 4.7} ],
+    "5": [ {"name": "UX Design Capstone (Coursera)", "duration": "30 hours", "rating": 4.8} ]
+  },
+  "Vue.Js": {
+    "1": [ {"name": "Vue.js 3: The Complete Guide (Udemy)", "duration": "8 hours", "rating": 4.7} ],
+    "2": [ {"name": "Intermediate Vue & Vuex (Udemy)", "duration": "15 hours", "rating": 4.6} ],
+    "3": [ {"name": "Advanced Vue: Components & Routing (Udemy)", "duration": "12 hours", "rating": 4.7} ],
+    "4": [ {"name": "Vue Performance & Optimization (Udemy)", "duration": "12 hours", "rating": 4.5} ],
+    "5": [ {"name": "Full-stack Vue with Nuxt.js (Udemy)", "duration": "20 hours", "rating": 4.6} ]
+  }
+}

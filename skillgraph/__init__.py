@@ -1,0 +1,1 @@
+"""SkillGraph application package."""

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillGraph - Login</title>
+    <link rel="stylesheet" href="/static/employee/css/base.css">
+    <link rel="stylesheet" href="/static/employee/css/components.css">
+    <link rel="stylesheet" href="/static/common/login.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+<body>
+    <div class="login-page-container">
+        <div class="login-image-side"></div>
+        <div class="login-form-side">
+            <div class="login-form-wrapper">
+                <div class="login-logo">
+                    <span class="material-symbols-outlined">insights</span>
+                    <h1>SkillGraph</h1>
+                </div>
+                <p class="login-subtitle">Sign in to your account</p>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="employee@skillgraph.vn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter password" required>
+                    </div>
+                    <p id="error-message" class="error-message"></p>
+                    <button type="submit" class="btn btn-primary btn-full-width" id="login-button">Sign In</button>
+                </form>
+                <p class="login-footer">© 2025 SkillGraph Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/static/common/login.js"></script>
+</body>
+</html>

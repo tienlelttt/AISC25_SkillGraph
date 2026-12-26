@@ -1,0 +1,79 @@
+/* ======================= */
+/* BIẾN TOÀN CỤC (:ROOT) */
+/* ======================= */
+:root {
+  /* --- MÀU CHỦ ĐẠO (SET 2) --- */
+  --primary-blue: #4f46e5;
+  --light-blue: #eef2ff;
+  --primary-text: #1f2f37;
+  --secondary-text: #6b7280;
+  --border-color: #e5e7eb;
+  --bg-color: #f9fafb;
+  --card-bg: #ffffff;
+  --danger-red: #ef4444;
+
+  --accent-blue: #3b82f6;
+  --accent-blue-hover: #2563eb;
+
+  /* --- MÀU TRẠNG THÁI (SET 2) --- */
+  --green-status: #10b981;
+  --green-bg: #d1fae5;
+  --purple-status: #8b5cf6;
+  --purple-bg: #ede9fe;
+  --yellow-status: #d97706;
+  --yellow-bg: #fef3c7;
+  --gray-status: #4b5563;
+  --gray-bg: #f3f4f6;
+
+  /* --- BIẾN TỪ SET 1 (GIỮ LẠI ĐỂ TƯƠNG THÍCH) --- */
+  --color-primary: #1a73e8;
+  --color-primary-dark: #1565c0;
+  --color-primary-bg: #f0f6ff;
+  --color-secondary: #4caf50;
+
+  --color-text-dark: #202124;
+  --color-text-light: #5f6368;
+  --color-text-lighter: #80868b;
+
+  --color-bg-light: #f8f9fa;
+  --color-border: #e5e7eb; /* Đồng bộ với border-color trên */
+  --color-sidebar-bg: #ffffff;
+
+  /* Status Colors (Set 1 Alias) */
+  --status-assigned-bg: #e3f2fd;
+  --status-assigned-color: #1e88e5;
+  --status-in-progress-bg: #e6f7ed;
+  --status-in-progress-color: #34a853;
+  --status-planning-bg: #fef7e0;
+  --status-planning-color: #fbbc04;
+  --status-pending-bg: var(--status-planning-bg);
+  --status-pending-color: var(--status-planning-color);
+
+  /* Chat & Stats Colors */
+  --chat-user-bg: #1a73e8;
+  --chat-user-color: #ffffff;
+  --chat-ai-bg: #ffffff;
+  --chat-ai-color: var(--color-text-dark);
+
+  --stats-purple-bg: #f3e8fd;
+  --stats-purple-color: #8e24aa;
+  --stats-blue-bg: #e8f0fe;
+  --stats-blue-color: #1a73e8;
+
+  --match-good-bg: #e6f7ed;
+  --match-good-color: #34a853;
+  --match-poor-bg: #fce8e6;
+  --match-poor-color: #d93025;
+
+  /* Notification Colors */
+  --notif-yellow: #fbbc04;
+  --notif-blue: #1a73e8;
+  --notif-green: #34a853;
+
+  /* Cấu hình chung */
+  --border-radius: 12px;
+  --border-radius-sm: 8px;
+  --shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --transition: all 0.2s ease-in-out;
+}
