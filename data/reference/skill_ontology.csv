@@ -4,7 +4,8 @@ C#,Backend Development,Programming Language
 Python,Backend Development,Programming Language
 Node.js,Backend Development,Runtime Environment
 PHP,Backend Development,Programming Language
-Go,Backend Development,Programming Language
+GoLang,Backend Development,Programming Language
+Rust,Backend Development,Programming Language
 Ruby,Backend Development,Programming Language
 Spring Boot,Backend Development,Framework
 .NET Core1,Backend Development,Framework
@@ -18,6 +19,7 @@ Microservices,Backend Development,Architecture/Concept
 RESTful API,Backend Development,Architecture/Concept
 GraphQL,Backend Development,Architecture/Concept
 OOP,Backend Development,Architecture/Concept
+System Design,Backend Development,Architecture/Concept
 Serverless,Backend Development,Architecture/Concept
 HTML,Frontend Development,Core Language
 CSS,Frontend Development,Core Language
@@ -44,6 +46,7 @@ MySQL,Database,SQL Database
 PostgreSQL,Database,SQL Database
 Microsoft SQL Server,Database,SQL Database
 Oracle,Database,SQL Database
+Neo4j,Database,NoSQL Database
 MongoDB,Database,NoSQL Database
 Redis,Database,NoSQL Database
 Cassandra,Database,NoSQL Database
@@ -54,7 +57,7 @@ Entity Framework,Database,ORM
 SQLAlchemy,Database,ORM
 AWS,DevOps & Cloud,Cloud Platform
 Azure,DevOps & Cloud,Cloud Platform
-Google Cloud GCP,DevOps & Cloud,Cloud Platform
+GCP,DevOps & Cloud,Cloud Platform
 AWS S3,DevOps & Cloud,Cloud Service
 AWS EC2,DevOps & Cloud,Cloud Service
 AWS Lambda,DevOps & Cloud,Cloud Service
@@ -62,6 +65,7 @@ Azure Functions,DevOps & Cloud,Cloud Service
 Google GKE,DevOps & Cloud,Cloud Service
 Docker,DevOps & Cloud,Containerization
 Kubernetes, DevOps & Cloud,Containerization
+Git,DevOps & Cloud,Version Control
 Jenkins,DevOps & Cloud,CI/CD Tool
 GitLab CI,DevOps & Cloud,CI/CD Tool
 GitHub Actions,DevOps & Cloud,CI/CD Tool
@@ -88,6 +92,7 @@ Requirement Elicitation,BA/PM,Business Analysis
 Requirement Analysis,BA/PM,Business Analysis
 UML,BA/PM,Business Analysis
 Prototyping,BA/PM,Business Analysis
+Project Management,BA/PM,Project Management
 Project Planning,BA/PM,Project Management
 Risk Management,BA/PM,Project Management
 Resource Management,BA/PM,Project Management
@@ -95,14 +100,19 @@ Jira,BA/PM,Management Tool
 Confluence,BA/PM,Management Tool
 Trello,BA/PM,Management Tool
 Asana,BA/PM,Management Tool
-UI,Design & Data,Design Concept
-UX,Design & Data,Design Concept
+UI/UX Design,Design & Data,Design Concept
 Figma,Design & Data,Design Tool
 Sketch,Design & Data,Design Tool
 Adobe XD,Design & Data,Design Tool
 SQL,Design & Data,Data Query Language
 Power BI,Design & Data,Data Analysis Tool
 Tableau,Design & Data,Data Analysis Tool
+Kafka,Design & Data,Data Engineering
+Airflow,Design & Data,Data Engineering
+Pandas,Design & Data,Data Science
+TensorFlow,Design & Data,Data Science
+PyTorch,Design & Data,Data Science
+Scikit-learn,Design & Data,Data Science
 ETL,Design & Data,Data Engineering
 Data Warehouse,Design & Data,Data Engineering
 Communication,Soft Skills,Interpersonal

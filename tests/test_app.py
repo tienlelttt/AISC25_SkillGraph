@@ -11,11 +11,11 @@ import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
-from skillgraph.config import DATABASE, create_driver
+from skillgraph.config import DATABASE, ROOT, create_driver
 from skillgraph.application import app
 from skillgraph.services.capacity import Schedule, fits_capacity
 from skillgraph.services.course_catalog import COURSES, get_courses_for_gaps
-from skillgraph.services.skill_analysis import analyze_skills
+from skillgraph.services.skill_analysis import ONTOLOGY, analyze_skills
 from skillgraph.tools.database_admin import create_schema, import_employees, save_account
 from skillgraph.services.team_optimizer import calculate_final_match_score, solve_team_optimization_milp
 
@@ -265,6 +265,14 @@ def test_all_course_records_have_clear_https_destinations():
     assert all(course["url"].startswith("https://") for items in courses.values() for course in items)
     assert {course["linkKind"] for course in courses["internal"]} == {"resource"}
     assert {course["linkKind"] for course in courses["external"]} >= {"course", "catalog", "search"}
+
+
+def test_ontology_covers_sample_skills_and_courses():
+    with (ROOT / "data" / "sample" / "skills.csv").open(encoding="utf-8-sig", newline="") as source:
+        skills = {row["skill_name"] for row in csv.DictReader(source)}
+    names = {row["skill_name"] for row in ONTOLOGY.values()}
+    assert skills <= names
+    assert {skill.casefold() for skill in COURSES} <= ONTOLOGY.keys()
 
 
 def test_gemini_normalizes_ontology_matches():
