@@ -1,26 +1,26 @@
-﻿projectId,projectName,domain,pStartDate,pEndDate,budget
-P001,Advanced Methodical Benchmark (P001),E-Commerce,2023-05-28,2024-06-08,114901.27
-P002,Optional Tertiary Analyzer (P002),PropTech,2023-01-05,2023-08-13,93092.57
-P003,Synergistic Responsive Forecast (P003),TravelTech,2023-11-25,2024-05-27,34329.6
-P004,Robust Regional Service-Desk (P004),FinTech,2023-11-28,2024-07-05,76568.09
-P005,Re-Engineered Bifurcated Challenge (P005),EduTech,2023-12-16,2024-07-27,116632.44
-P006,Balanced Encompassing Data-Warehouse (P006),EduTech,2023-01-18,2023-06-05,58756.24
-P007,Enhanced Multi-Tasking Conglomeration (P007),E-Commerce,2023-07-25,2024-02-07,56968.68
-P008,Self-Enabling Homogeneous Access (P008),PropTech,2023-08-02,2024-01-26,31714.01
-P009,Stand-Alone Zero Administration Hardware (P009),AI & Data Analytics,2023-10-25,2024-02-03,80081.26
-P010,User-Centric Asynchronous Moratorium (P010),AI & Data Analytics,2023-08-19,2024-08-20,114058.05
-P011,Object-Based Dynamic Hub (P011),EduTech,2023-03-13,2023-09-30,98970.48
-P012,Fundamental Demand-Driven Leverage (P012),TravelTech,2023-03-12,2023-09-10,110475.08
-P013,Multi-Channeled Intangible Synergy (P013),E-Commerce,2023-06-05,2024-05-04,75814.56
-P014,Visionary Solution-Oriented Internet Solution (P014),EduTech,2023-02-07,2023-07-23,69271.76
-P015,Managed Foreground Utilization (P015),AI & Data Analytics,2023-09-05,2024-08-28,121338.69
-P016,Object-Based Web-Enabled Open System (P016),TravelTech,2023-11-18,2024-09-26,85195.23
-P017,Configurable Stable Neural-Net (P017),Logistics,2023-04-09,2023-09-07,66580.86
-P018,Down-Sized Responsive Instruction Set (P018),ERP,2023-07-23,2023-11-21,30813.82
-P019,Versatile 24Hour Matrices (P019),HRTech,2023-08-25,2024-06-22,101350.15
-P020,Fundamental Homogeneous Benchmark (P020),FinTech,2023-08-26,2024-01-02,174173.74
-P021,Business-Focused Clear-Thinking Challenge (P021),PropTech,2023-08-22,2024-02-05,57903.77
-P022,Multi-Channeled Motivating Moderator (P022),EduTech,2023-05-18,2024-01-26,80393.5
-P023,Compatible Multimedia Hierarchy (P023),HealthTech,2023-12-20,2024-11-12,98485.32
-P024,Organic Reciprocal Benchmark (P024),FinTech,2023-04-01,2023-08-21,146751.41
-P025,Automated Systemic Moratorium (P025),FinTech,2023-10-22,2024-07-27,73940.93
+﻿projectId,projectName,clientName,description,domain,pStartDate,pEndDate,budget
+P001,Cổng thanh toán QR đa ngân hàng,Ngân hàng Sao Việt,Tích hợp thanh toán QR cho đơn vị bán lẻ và đối soát giao dịch cuối ngày.,FinTech,2025-01-06,2025-04-11,61000.0
+P002,Website đặt tour nội địa,Du lịch Hải Âu,"Tìm kiếm, đặt chỗ và thanh toán tour, kèm trang quản trị lịch khởi hành.",TravelTech,2025-01-13,2025-04-18,93000.0
+P003,Dự báo nhu cầu tồn kho,Chuỗi siêu thị Xanh Mart,Dự báo nhu cầu theo cửa hàng để giảm hàng tồn và hết hàng.,E-Commerce,2025-02-03,2025-05-09,70000.0
+P004,Cổng học trực tuyến cho trường nghề,Cao đẳng Kỹ thuật An Phú,"Lớp học trực tuyến, bài tập và theo dõi tiến độ học viên.",EduTech,2025-02-17,2025-05-23,78000.0
+P005,Chuyển hạ tầng ERP lên AWS,Cơ khí Minh Phát,Chuyển hệ thống ERP từ máy chủ nội bộ lên AWS với thời gian dừng tối thiểu.,ERP,2025-03-03,2025-06-06,54000.0
+P006,Theo dõi đội xe giao hàng,Vận tải Thành Công,"Theo dõi vị trí xe, tuyến đường và thời gian giao hàng.",Logistics,2025-03-17,2025-06-20,65000.0
+P007,Hồ sơ bệnh án điện tử phòng khám,Phòng khám Tâm An,"Quản lý lịch khám, bệnh án và đơn thuốc cho chuỗi phòng khám.",HealthTech,2025-04-07,2025-07-11,85000.0
+P008,Kho dữ liệu bán hàng,Thời trang Mộc,Gom dữ liệu bán hàng từ cửa hàng và sàn thương mại điện tử về một kho.,AI & Data Analytics,2025-05-05,2025-08-08,47000.0
+P009,Cổng tuyển dụng nội bộ,Tập đoàn Đông Dương,"Đăng tin tuyển dụng, sàng lọc hồ sơ và đặt lịch phỏng vấn.",HRTech,2025-06-02,2025-09-05,72000.0
+P010,Chấm điểm tín dụng khách hàng cá nhân,Tài chính Hoa Sen Xanh,Mô hình chấm điểm hỗ trợ thẩm định khoản vay tiêu dùng.,FinTech,2025-07-07,2025-10-10,71000.0
+P011,Sàn cho thuê căn hộ,Bất động sản Nhà Vàng,"Đăng tin, tìm kiếm theo bản đồ và đặt lịch xem căn hộ.",PropTech,2025-08-04,2025-11-07,84000.0
+P012,Tự động hóa triển khai vi dịch vụ,Ngân hàng Sao Việt,Chuẩn hóa CI/CD và vận hành vi dịch vụ trên Kubernetes.,FinTech,2025-10-06,2026-01-09,62000.0
+P013,Ứng dụng quản lý kho thông minh,Kho vận Bình Minh,Quản lý nhập xuất kho bằng mã vạch và cảnh báo tồn kho thấp.,Logistics,2026-10-05,2027-01-08,59000.0
+P014,Bảng điều khiển doanh thu thời gian thực,Chuỗi siêu thị Xanh Mart,Tổng hợp doanh thu theo cửa hàng và ngành hàng gần thời gian thực.,AI & Data Analytics,2026-10-12,2027-01-15,37000.0
+P015,Trang bán hàng đa kênh,Thời trang Mộc,"Hợp nhất giỏ hàng, tồn kho và khuyến mãi giữa web và cửa hàng.",E-Commerce,2026-10-19,2027-01-22,51000.0
+P016,Gợi ý khóa học cá nhân hóa,Cao đẳng Kỹ thuật An Phú,Gợi ý khóa học dựa trên kết quả học tập và mục tiêu nghề nghiệp.,EduTech,2026-10-26,2027-01-29,69000.0
+P017,Cổng khám bệnh từ xa,Phòng khám Tâm An,"Tư vấn qua video, đơn thuốc điện tử và nhắc lịch tái khám.",HealthTech,2026-11-02,2027-02-05,110000.0
+P018,Nền tảng Kubernetes dùng chung,Tập đoàn Đông Dương,Dựng nền tảng chạy ứng dụng nội bộ có giám sát và sao lưu.,ERP,2026-11-09,2027-02-12,53000.0
+P019,Đối soát giao dịch tự động,Tài chính Hoa Sen Xanh,Đối soát giao dịch với đối tác và cảnh báo chênh lệch.,FinTech,2026-11-16,2027-02-19,69000.0
+P020,Đồ thị quan hệ khách hàng,Ngân hàng Sao Việt,Liên kết dữ liệu khách hàng để phát hiện nhóm tài khoản bất thường.,AI & Data Analytics,2026-11-23,2027-02-26,71000.0
+P021,Đặt phòng khách sạn cho đối tác,Du lịch Hải Âu,API và cổng đặt phòng dành cho đại lý du lịch.,TravelTech,2027-01-11,2027-04-16,80000.0
+P022,Định giá bất động sản tự động,Bất động sản Nhà Vàng,"Ước tính giá căn hộ theo vị trí, diện tích và giao dịch gần đây.",PropTech,2027-01-18,2027-04-23,56000.0
+P023,Đánh giá hiệu suất nhân viên,Tập đoàn Đông Dương,"Đặt mục tiêu, đánh giá định kỳ và phản hồi nhiều chiều.",HRTech,2027-02-01,2027-05-07,80000.0
+P024,Tối ưu tuyến giao hàng,Vận tải Thành Công,"Đề xuất tuyến giao theo khung giờ, tải trọng và tình trạng giao thông.",Logistics,2027-02-15,2027-05-21,56000.0
+P025,Hợp nhất dữ liệu sản xuất,Cơ khí Minh Phát,Gom dữ liệu máy móc và đơn hàng để theo dõi tiến độ sản xuất.,ERP,2027-03-01,2027-06-04,52000.0

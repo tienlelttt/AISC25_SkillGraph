@@ -1,172 +1,148 @@
-﻿taskId,taskName,tStartDate,tEndDate,status,teamSize,workloadHours
-T00001,target synergistic ROI,2023-05-28,2023-06-12,Planning,4,177.5
-T00002,transition interactive schemas,2023-06-14,2023-06-30,In-Progress,3,84.4
-T00003,whiteboard value-added vortals,2023-07-01,2023-08-01,Completed,2,228.3
-T00004,morph wireless supply-chains,2023-08-05,2023-09-02,Planning,4,180.6
-T00005,enable visionary relationships,2023-09-04,2023-10-25,Completed,4,42.4
-T00006,target revolutionary metrics,2023-10-29,2023-11-22,In-Progress,1,228.5
-T00007,e-enable synergistic schemas,2023-11-25,2024-01-03,Planning,3,96.2
-T00008,implement best-of-breed channels,2024-01-07,2024-02-17,Completed,4,146.5
-T00009,visualize magnetic e-services,2024-02-19,2024-04-05,Completed,2,53.0
-T00010,reinvent scalable e-business,2024-04-10,2024-06-08,In-Progress,1,46.3
-T00011,disintermediate viral solutions,2023-01-05,2023-02-19,Planning,3,180.2
-T00012,optimize open-source paradigms,2023-02-22,2023-04-15,In-Progress,4,193.1
-T00013,re-intermediate viral models,2023-04-19,2023-05-27,Planning,4,117.4
-T00014,matrix vertical portals,2023-05-29,2023-07-27,Completed,3,156.7
-T00015,embrace end-to-end schemas,2023-07-29,2023-08-13,In-Progress,2,211.3
-T00016,empower distributed content,2023-11-25,2023-12-27,In-Progress,1,79.0
-T00017,deliver bricks-and-clicks systems,2023-12-29,2024-01-27,In-Progress,1,141.1
-T00018,e-enable distributed content,2024-02-01,2024-02-17,Completed,3,61.4
-T00019,productize strategic architectures,2024-02-19,2024-03-26,Completed,3,108.7
-T00020,brand visionary interfaces,2024-03-31,2024-05-27,In-Progress,4,75.1
-T00021,leverage global models,2023-11-28,2023-12-24,Planning,3,176.3
-T00022,cultivate bricks-and-clicks e-services,2023-12-26,2024-02-24,Planning,3,138.8
-T00023,grow turn-key bandwidth,2024-02-26,2024-03-21,Completed,3,218.1
-T00024,envisioneer impactful niches,2024-03-24,2024-05-05,Completed,1,238.4
-T00025,brand dot-com content,2024-05-07,2024-07-05,Completed,2,174.8
-T00026,brand collaborative relationships,2023-12-16,2024-01-08,In-Progress,2,51.2
-T00027,deploy turn-key mindshare,2024-01-13,2024-02-28,Completed,1,162.9
-T00028,orchestrate transparent convergence,2024-02-29,2024-04-26,In-Progress,4,125.9
-T00029,enable dynamic models,2024-04-30,2024-05-21,Planning,3,135.0
-T00030,benchmark out-of-the-box e-services,2024-05-22,2024-07-15,In-Progress,3,201.6
-T00031,utilize strategic web services,2024-07-20,2024-07-27,In-Progress,3,204.0
-T00032,generate virtual applications,2024-07-17,2024-07-27,Completed,3,141.8
-T00033,target 24/365 channels,2024-07-15,2024-07-27,In-Progress,2,110.8
-T00034,synthesize leading-edge architectures,2024-07-07,2024-07-27,In-Progress,1,72.5
-T00035,utilize best-of-breed methodologies,2023-01-18,2023-03-15,Completed,1,106.2
-T00036,envisioneer interactive convergence,2023-03-16,2023-05-05,In-Progress,1,113.8
-T00037,target sticky content,2023-05-17,2023-06-05,Planning,4,195.3
-T00038,grow frictionless architectures,2023-05-09,2023-06-05,In-Progress,4,203.8
-T00039,seize open-source e-services,2023-07-25,2023-08-15,Planning,1,153.6
-T00040,expedite best-of-breed methodologies,2023-08-20,2023-09-30,Planning,4,65.8
-T00041,expedite visionary paradigms,2023-10-02,2023-11-02,In-Progress,4,215.6
-T00042,benchmark cutting-edge technologies,2023-11-04,2023-12-21,Completed,1,179.0
-T00043,embrace cutting-edge bandwidth,2023-12-25,2024-02-07,In-Progress,1,112.0
-T00044,streamline transparent content,2023-08-02,2023-09-25,Completed,1,194.6
-T00045,envisioneer bricks-and-clicks interfaces,2023-09-26,2023-10-14,Completed,3,75.7
-T00046,extend magnetic platforms,2023-10-19,2023-12-17,In-Progress,1,229.1
-T00047,deliver B2C vortals,2023-12-22,2024-01-26,Planning,4,86.1
-T00048,generate seamless portals,2023-10-25,2023-12-19,Completed,3,140.1
-T00049,orchestrate integrated convergence,2023-12-23,2024-01-12,In-Progress,4,92.0
-T00050,incentivize bleeding-edge architectures,2024-01-21,2024-02-03,Planning,2,137.0
-T00051,empower strategic platforms,2024-01-05,2024-02-03,Completed,2,215.6
-T00052,leverage distributed models,2024-01-29,2024-02-03,Completed,2,234.9
-T00053,envisioneer collaborative bandwidth,2024-01-27,2024-02-03,In-Progress,2,186.2
-T00054,streamline strategic synergies,2024-01-23,2024-02-03,Completed,1,81.2
-T00055,matrix vertical bandwidth,2024-01-09,2024-02-03,In-Progress,1,91.9
-T00056,whiteboard collaborative e-tailers,2023-08-19,2023-10-16,Planning,2,180.2
-T00057,deliver back-end content,2023-10-18,2023-11-08,In-Progress,2,66.2
-T00058,streamline web-enabled communities,2023-11-10,2023-12-06,In-Progress,4,222.0
-T00059,envisioneer enterprise architectures,2023-12-11,2024-01-01,In-Progress,1,71.0
-T00060,architect viral info-mediaries,2024-01-06,2024-02-04,In-Progress,2,150.8
-T00061,strategize magnetic solutions,2024-02-06,2024-03-15,Planning,3,146.7
-T00062,redefine world-class web services,2024-03-20,2024-05-05,Completed,4,61.1
-T00063,productize holistic solutions,2024-05-07,2024-06-02,Planning,1,106.2
-T00064,orchestrate cross-platform e-markets,2024-06-03,2024-07-15,Completed,3,172.2
-T00065,synthesize global schemas,2024-07-18,2024-08-20,Completed,3,161.9
-T00066,architect open-source experiences,2023-03-13,2023-04-06,Planning,2,47.2
-T00067,unleash virtual mindshare,2023-04-07,2023-05-06,In-Progress,1,229.0
-T00068,re-contextualize dynamic content,2023-05-08,2023-06-21,Completed,3,164.1
-T00069,incentivize best-of-breed metrics,2023-06-26,2023-08-22,Completed,2,218.2
-T00070,leverage enterprise infrastructures,2023-09-05,2023-09-30,In-Progress,4,103.1
-T00071,matrix cross-media e-tailers,2023-09-07,2023-09-30,In-Progress,1,217.1
-T00072,empower magnetic deliverables,2023-08-31,2023-09-30,Planning,3,171.6
-T00073,deploy magnetic solutions,2023-09-24,2023-09-30,Completed,1,108.8
-T00074,utilize innovative metrics,2023-09-18,2023-09-30,In-Progress,1,88.0
-T00075,monetize holistic web services,2023-03-12,2023-04-28,Planning,4,207.2
-T00076,drive cross-platform technologies,2023-05-03,2023-06-16,Completed,4,129.3
-T00077,redefine cutting-edge e-tailers,2023-06-18,2023-07-30,Completed,4,229.5
-T00078,iterate mission-critical mindshare,2023-08-01,2023-08-22,Planning,4,99.7
-T00079,enhance web-enabled technologies,2023-08-23,2023-09-10,Planning,2,180.3
-T00080,whiteboard seamless deliverables,2023-06-05,2023-07-14,In-Progress,2,189.8
-T00081,whiteboard front-end e-commerce,2023-07-18,2023-08-10,Completed,1,213.1
-T00082,iterate intuitive interfaces,2023-08-13,2023-09-29,Planning,4,116.9
-T00083,transform innovative portals,2023-10-04,2023-11-29,In-Progress,4,92.1
-T00084,evolve innovative users,2023-12-03,2024-01-27,Completed,3,82.6
-T00085,deploy frictionless portals,2024-01-28,2024-03-27,In-Progress,2,192.3
-T00086,synthesize leading-edge synergies,2024-04-05,2024-05-04,Completed,4,55.9
-T00087,re-intermediate next-generation deliverables,2023-02-07,2023-03-02,Completed,4,114.9
-T00088,facilitate strategic users,2023-03-03,2023-04-18,Completed,3,116.3
-T00089,architect extensible portals,2023-04-22,2023-05-20,In-Progress,3,213.6
-T00090,seize real-time technologies,2023-05-23,2023-06-15,In-Progress,3,99.3
-T00091,evolve end-to-end convergence,2023-06-18,2023-07-23,Completed,2,168.7
-T00092,leverage granular portals,2023-09-05,2023-09-23,Completed,2,49.8
-T00093,syndicate B2B relationships,2023-09-24,2023-10-21,In-Progress,2,92.0
-T00094,iterate wireless mindshare,2023-10-25,2023-12-16,In-Progress,4,75.1
-T00095,monetize plug-and-play relationships,2023-12-19,2024-01-23,In-Progress,3,203.3
-T00096,harness visionary systems,2024-01-24,2024-03-16,Completed,3,235.5
-T00097,whiteboard plug-and-play systems,2024-03-19,2024-04-29,In-Progress,3,72.5
-T00098,cultivate cross-platform technologies,2024-05-01,2024-06-04,In-Progress,1,236.2
-T00099,whiteboard synergistic functionalities,2024-06-09,2024-07-28,Planning,4,111.1
-T00100,evolve seamless web services,2024-07-29,2024-08-28,Completed,3,121.2
-T00101,drive intuitive technologies,2023-11-18,2023-12-11,Planning,3,113.5
-T00102,optimize efficient metrics,2023-12-15,2024-01-08,Planning,1,78.3
-T00103,monetize one-to-one e-business,2024-01-12,2024-03-06,In-Progress,2,200.2
-T00104,iterate B2C vortals,2024-03-10,2024-04-07,In-Progress,3,153.8
-T00105,monetize vertical supply-chains,2024-04-09,2024-06-03,In-Progress,4,154.8
-T00106,scale seamless eyeballs,2024-06-04,2024-07-02,Planning,2,169.9
-T00107,drive clicks-and-mortar relationships,2024-07-04,2024-08-05,Planning,2,45.9
-T00108,engage one-to-one solutions,2024-08-06,2024-09-02,Completed,1,193.5
-T00109,optimize back-end methodologies,2024-09-05,2024-09-26,Completed,3,46.9
-T00110,repurpose user-centric paradigms,2023-04-09,2023-06-02,In-Progress,4,92.9
-T00111,implement innovative action-items,2023-06-07,2023-06-29,In-Progress,4,222.6
-T00112,disintermediate virtual ROI,2023-07-02,2023-07-26,In-Progress,4,89.6
-T00113,utilize end-to-end metrics,2023-07-30,2023-09-07,Completed,3,141.9
-T00114,transition sticky applications,2023-07-23,2023-08-14,Planning,2,60.2
-T00115,brand customized synergies,2023-08-18,2023-09-14,In-Progress,3,162.8
-T00116,innovate world-class markets,2023-09-18,2023-10-11,Completed,2,45.1
-T00117,seize web-enabled e-commerce,2023-10-14,2023-11-21,In-Progress,1,112.8
-T00118,evolve rich e-markets,2023-08-25,2023-10-21,Planning,3,161.1
-T00119,re-contextualize back-end methodologies,2023-10-26,2023-12-10,Completed,3,191.7
-T00120,facilitate transparent channels,2023-12-15,2024-01-27,Completed,4,197.5
-T00121,evolve killer supply-chains,2024-01-29,2024-02-27,Planning,1,129.8
-T00122,engineer end-to-end deliverables,2024-02-29,2024-04-22,Completed,4,167.1
-T00123,benchmark efficient portals,2024-04-24,2024-06-05,Completed,1,161.7
-T00124,deliver web-enabled convergence,2024-06-14,2024-06-22,In-Progress,1,67.4
-T00125,enable one-to-one web services,2023-08-26,2023-10-16,Completed,2,121.9
-T00126,expedite next-generation e-commerce,2023-10-17,2023-11-25,Planning,3,78.8
-T00127,unleash enterprise web services,2023-12-25,2024-01-02,Completed,3,213.1
-T00128,e-enable end-to-end infrastructures,2023-12-12,2024-01-02,Planning,3,196.8
-T00129,enhance out-of-the-box e-markets,2023-12-24,2024-01-02,Completed,4,200.7
-T00130,target back-end niches,2023-12-15,2024-01-02,Planning,3,200.5
-T00131,extend scalable web services,2023-12-20,2024-01-02,In-Progress,1,184.9
-T00132,engineer synergistic markets,2023-12-28,2024-01-02,Completed,3,233.8
-T00133,exploit rich platforms,2023-12-23,2024-01-02,Planning,2,95.8
-T00134,envisioneer granular partnerships,2023-12-04,2024-01-02,In-Progress,4,144.9
-T00135,brand user-centric functionalities,2023-08-22,2023-09-16,Planning,2,67.6
-T00136,deliver dot-com models,2023-09-19,2023-11-02,Planning,3,121.8
-T00137,deliver B2C deliverables,2023-11-07,2023-12-15,Completed,1,223.7
-T00138,mesh customized initiatives,2023-12-19,2024-01-26,Completed,2,149.3
-T00139,redefine innovative eyeballs,2024-01-15,2024-02-05,In-Progress,1,171.6
-T00140,integrate rich interfaces,2024-01-08,2024-02-05,In-Progress,3,144.2
-T00141,synthesize distributed e-markets,2023-05-18,2023-07-12,Planning,1,84.2
-T00142,integrate global vortals,2023-07-15,2023-08-17,Completed,1,171.7
-T00143,unleash granular e-tailers,2023-08-18,2023-09-29,Completed,3,175.3
-T00144,monetize web-enabled technologies,2023-09-30,2023-10-24,In-Progress,4,107.0
-T00145,enhance extensible relationships,2023-10-29,2023-11-23,Planning,2,97.8
-T00146,brand e-business technologies,2023-11-25,2023-12-17,In-Progress,1,224.6
-T00147,architect proactive web-readiness,2023-12-21,2024-01-07,In-Progress,3,144.5
-T00148,morph innovative paradigms,2024-01-09,2024-01-26,Planning,1,170.0
-T00149,disintermediate 24/7 communities,2023-12-20,2024-01-30,Completed,2,48.1
-T00150,transform compelling synergies,2024-02-03,2024-04-01,Completed,1,211.5
-T00151,extend value-added e-business,2024-04-06,2024-05-31,Planning,3,69.9
-T00152,optimize bricks-and-clicks e-tailers,2024-06-05,2024-07-20,Completed,2,235.8
-T00153,expedite dot-com synergies,2024-07-21,2024-09-07,In-Progress,3,206.0
-T00154,reinvent intuitive synergies,2024-09-10,2024-11-09,Planning,1,76.8
-T00155,productize leading-edge schemas,2024-10-22,2024-11-12,Completed,3,201.6
-T00156,cultivate integrated info-mediaries,2024-10-23,2024-11-12,Completed,3,207.0
-T00157,productize value-added e-commerce,2023-04-01,2023-04-21,In-Progress,3,74.7
-T00158,matrix viral interfaces,2023-04-23,2023-06-16,In-Progress,1,91.3
-T00159,scale frictionless networks,2023-06-21,2023-07-09,In-Progress,2,185.2
-T00160,mesh frictionless convergence,2023-08-13,2023-08-21,In-Progress,4,181.7
-T00161,re-intermediate collaborative networks,2023-07-22,2023-08-21,Completed,4,198.7
-T00162,repurpose B2C systems,2023-07-27,2023-08-21,In-Progress,4,190.0
-T00163,generate proactive channels,2023-07-26,2023-08-21,In-Progress,3,111.9
-T00164,morph strategic methodologies,2023-08-10,2023-08-21,Planning,3,203.3
-T00165,reinvent 24/365 web-readiness,2023-10-22,2023-11-07,Completed,4,131.0
-T00166,re-contextualize back-end applications,2023-11-12,2023-12-30,Planning,1,85.2
-T00167,unleash 24/7 architectures,2024-01-03,2024-02-08,Completed,3,234.7
-T00168,matrix rich models,2024-02-11,2024-03-13,Planning,1,147.1
-T00169,matrix out-of-the-box functionalities,2024-03-17,2024-04-14,Completed,1,116.1
-T00170,e-enable sticky mindshare,2024-04-19,2024-05-29,Planning,2,204.6
-T00171,synergize viral e-markets,2024-06-02,2024-07-27,In-Progress,4,40.5
+﻿taskId,taskName,tStartDate,tEndDate,status,teamSize,workloadHours,difficulty
+T00001,Lập kế hoạch và quản lý tiến độ,2025-01-06,2025-04-11,Completed,1,144,Medium
+T00002,Thiết kế kiến trúc hệ thống,2025-01-13,2025-01-31,Completed,2,91,Hard
+T00003,Phát triển dịch vụ lõi,2025-01-27,2025-03-21,Completed,2,292,Hard
+T00004,Tích hợp luồng sự kiện,2025-02-24,2025-03-21,Completed,2,125,Medium
+T00005,Xây dựng trang quản trị,2025-02-10,2025-03-21,Completed,2,216,Medium
+T00006,Kiểm thử tự động luồng chính,2025-03-10,2025-04-04,Completed,2,125,Medium
+T00007,Thiết lập môi trường vận hành,2025-03-17,2025-04-11,Completed,1,62,Medium
+T00008,Lập kế hoạch và quản lý tiến độ,2025-01-13,2025-04-18,Completed,1,144,Medium
+T00009,Thiết kế trải nghiệm và giao diện,2025-01-20,2025-02-14,Completed,2,125,Medium
+T00010,Xây dựng giao diện người dùng,2025-02-10,2025-03-28,Completed,2,254,Medium
+T00011,Phát triển API nghiệp vụ,2025-02-03,2025-03-28,Completed,3,437,Hard
+T00012,Kiểm thử tự động luồng chính,2025-03-17,2025-04-11,Completed,2,125,Medium
+T00013,Đóng gói và triển khai,2025-04-07,2025-04-18,Completed,1,32,Easy
+T00014,Lập kế hoạch và quản lý tiến độ,2025-02-03,2025-05-09,Completed,1,144,Medium
+T00015,Thu thập và làm sạch dữ liệu,2025-02-10,2025-03-07,Completed,2,140,Medium
+T00016,Xây dựng mô hình cơ sở,2025-03-03,2025-03-28,Completed,2,140,Medium
+T00017,Huấn luyện mô hình nâng cao,2025-03-24,2025-04-25,Completed,2,178,Hard
+T00018,Xây dựng API dự đoán,2025-04-07,2025-05-02,Completed,2,140,Medium
+T00019,Báo cáo kết quả cho khách hàng,2025-04-28,2025-05-09,Completed,1,29,Easy
+T00020,Lập kế hoạch và quản lý tiến độ,2025-02-17,2025-05-23,Completed,1,144,Medium
+T00021,Thiết kế trải nghiệm và giao diện,2025-02-24,2025-03-21,Completed,2,125,Medium
+T00022,Xây dựng giao diện người dùng,2025-03-17,2025-05-02,Completed,2,254,Medium
+T00023,Phát triển API nghiệp vụ,2025-03-10,2025-05-02,Completed,3,437,Hard
+T00024,Kiểm thử tự động luồng chính,2025-04-21,2025-05-16,Completed,2,125,Medium
+T00025,Đóng gói và triển khai,2025-05-12,2025-05-23,Completed,1,32,Easy
+T00026,Lập kế hoạch và quản lý tiến độ,2025-03-03,2025-06-06,Completed,1,144,Medium
+T00027,Khảo sát và thiết kế hạ tầng,2025-03-10,2025-03-28,Completed,2,91,Hard
+T00028,Đóng gói ứng dụng,2025-03-24,2025-04-18,Completed,2,140,Medium
+T00029,Dựng cụm Kubernetes,2025-04-14,2025-05-16,Completed,2,178,Hard
+T00030,Kiểm thử hồi quy sau chuyển đổi,2025-05-12,2025-05-30,Completed,2,91,Medium
+T00031,Lập kế hoạch và quản lý tiến độ,2025-03-17,2025-06-20,Completed,1,144,Medium
+T00032,Thiết kế kiến trúc hệ thống,2025-03-24,2025-04-11,Completed,2,91,Hard
+T00033,Phát triển dịch vụ lõi,2025-04-07,2025-05-30,Completed,2,292,Hard
+T00034,Tích hợp luồng sự kiện,2025-05-05,2025-05-30,Completed,2,125,Medium
+T00035,Xây dựng trang quản trị,2025-04-21,2025-05-30,Completed,2,216,Medium
+T00036,Kiểm thử tự động luồng chính,2025-05-19,2025-06-13,Completed,2,125,Medium
+T00037,Thiết lập môi trường vận hành,2025-05-26,2025-06-20,Completed,1,62,Medium
+T00038,Lập kế hoạch và quản lý tiến độ,2025-04-07,2025-07-11,Completed,1,144,Medium
+T00039,Thiết kế trải nghiệm và giao diện,2025-04-14,2025-05-09,Completed,2,125,Medium
+T00040,Xây dựng giao diện người dùng,2025-05-05,2025-06-20,Completed,2,254,Medium
+T00041,Phát triển API nghiệp vụ,2025-04-28,2025-06-20,Completed,3,437,Hard
+T00042,Kiểm thử tự động luồng chính,2025-06-09,2025-07-04,Completed,2,125,Medium
+T00043,Đóng gói và triển khai,2025-06-30,2025-07-11,Completed,1,32,Easy
+T00044,Lập kế hoạch và quản lý tiến độ,2025-05-05,2025-08-08,Completed,1,144,Medium
+T00045,Thiết kế mô hình dữ liệu,2025-05-12,2025-05-30,Completed,2,91,Hard
+T00046,Xây dựng luồng nạp dữ liệu,2025-05-26,2025-07-04,Completed,2,216,Hard
+T00047,Kiểm tra chất lượng dữ liệu,2025-06-23,2025-07-18,Completed,2,125,Medium
+T00048,Xây dựng báo cáo quản trị,2025-07-07,2025-08-01,Completed,2,140,Medium
+T00049,Lập kế hoạch và quản lý tiến độ,2025-06-02,2025-09-05,Completed,1,144,Medium
+T00050,Thiết kế trải nghiệm và giao diện,2025-06-09,2025-07-04,Completed,2,125,Medium
+T00051,Xây dựng giao diện người dùng,2025-06-30,2025-08-15,Completed,2,254,Medium
+T00052,Phát triển API nghiệp vụ,2025-06-23,2025-08-15,Completed,3,437,Hard
+T00053,Kiểm thử tự động luồng chính,2025-08-04,2025-08-29,Completed,2,125,Medium
+T00054,Đóng gói và triển khai,2025-08-25,2025-09-05,Completed,1,32,Easy
+T00055,Lập kế hoạch và quản lý tiến độ,2025-07-07,2025-10-10,Completed,1,144,Medium
+T00056,Thu thập và làm sạch dữ liệu,2025-07-14,2025-08-08,Completed,2,140,Medium
+T00057,Xây dựng mô hình cơ sở,2025-08-04,2025-08-29,Completed,2,140,Medium
+T00058,Huấn luyện mô hình nâng cao,2025-08-25,2025-09-26,Completed,2,178,Hard
+T00059,Xây dựng API dự đoán,2025-09-08,2025-10-03,Completed,2,140,Medium
+T00060,Báo cáo kết quả cho khách hàng,2025-09-29,2025-10-10,Completed,1,29,Easy
+T00061,Lập kế hoạch và quản lý tiến độ,2025-08-04,2025-11-07,Completed,1,144,Medium
+T00062,Thiết kế trải nghiệm và giao diện,2025-08-11,2025-09-05,Completed,2,125,Medium
+T00063,Xây dựng giao diện người dùng,2025-09-01,2025-10-17,Completed,2,254,Medium
+T00064,Phát triển API nghiệp vụ,2025-08-25,2025-10-17,Completed,3,437,Hard
+T00065,Kiểm thử tự động luồng chính,2025-10-06,2025-10-31,Completed,2,125,Medium
+T00066,Đóng gói và triển khai,2025-10-27,2025-11-07,Completed,1,32,Easy
+T00067,Lập kế hoạch và quản lý tiến độ,2025-10-06,2026-01-09,Completed,1,144,Medium
+T00068,Khảo sát và thiết kế hạ tầng,2025-10-13,2025-10-31,Completed,2,91,Hard
+T00069,Đóng gói ứng dụng,2025-10-27,2025-11-21,Completed,2,140,Medium
+T00070,Dựng cụm Kubernetes,2025-11-17,2025-12-19,Completed,2,178,Hard
+T00071,Kiểm thử hồi quy sau chuyển đổi,2025-12-15,2026-01-02,Completed,2,91,Medium
+T00072,Lập kế hoạch và quản lý tiến độ,2026-10-05,2027-01-08,In-Progress,1,144,Medium
+T00073,Thiết kế kiến trúc hệ thống,2026-10-12,2026-10-30,Completed,2,91,Hard
+T00074,Phát triển dịch vụ lõi,2026-10-26,2026-12-18,Completed,2,292,Hard
+T00075,Tích hợp luồng sự kiện,2026-11-23,2026-12-18,Completed,2,125,Medium
+T00076,Xây dựng trang quản trị,2026-11-09,2026-12-18,Completed,2,216,Medium
+T00077,Kiểm thử tự động luồng chính,2026-12-07,2027-01-01,In-Progress,2,125,Medium
+T00078,Thiết lập môi trường vận hành,2026-12-14,2027-01-08,In-Progress,1,62,Medium
+T00079,Lập kế hoạch và quản lý tiến độ,2026-10-12,2027-01-15,In-Progress,1,144,Medium
+T00080,Thiết kế mô hình dữ liệu,2026-10-19,2026-11-06,Completed,2,91,Hard
+T00081,Xây dựng luồng nạp dữ liệu,2026-11-02,2026-12-11,Completed,2,216,Hard
+T00082,Kiểm tra chất lượng dữ liệu,2026-11-30,2026-12-25,Completed,2,125,Medium
+T00083,Xây dựng báo cáo quản trị,2026-12-14,2027-01-08,In-Progress,2,140,Medium
+T00084,Lập kế hoạch và quản lý tiến độ,2026-10-19,2027-01-22,In-Progress,1,144,Medium
+T00085,Thiết kế trải nghiệm và giao diện,2026-10-26,2026-11-20,Completed,2,125,Medium
+T00086,Xây dựng giao diện người dùng,2026-11-16,2027-01-01,In-Progress,2,254,Medium
+T00087,Phát triển API nghiệp vụ,2026-11-09,2027-01-01,In-Progress,3,437,Hard
+T00088,Kiểm thử tự động luồng chính,2026-12-21,2027-01-15,In-Progress,2,125,Medium
+T00089,Đóng gói và triển khai,2027-01-11,2027-01-22,Planning,1,32,Easy
+T00090,Lập kế hoạch và quản lý tiến độ,2026-10-26,2027-01-29,In-Progress,1,144,Medium
+T00091,Thu thập và làm sạch dữ liệu,2026-11-02,2026-11-27,Completed,2,140,Medium
+T00092,Xây dựng mô hình cơ sở,2026-11-23,2026-12-18,Completed,2,140,Medium
+T00093,Huấn luyện mô hình nâng cao,2026-12-14,2027-01-15,In-Progress,2,178,Hard
+T00094,Xây dựng API dự đoán,2026-12-28,2027-01-22,Planning,2,140,Medium
+T00095,Báo cáo kết quả cho khách hàng,2027-01-18,2027-01-29,Planning,1,29,Easy
+T00096,Lập kế hoạch và quản lý tiến độ,2026-11-02,2027-02-05,In-Progress,1,144,Medium
+T00097,Thiết kế trải nghiệm và giao diện,2026-11-09,2026-12-04,Completed,2,125,Medium
+T00098,Xây dựng giao diện người dùng,2026-11-30,2027-01-15,In-Progress,2,254,Medium
+T00099,Phát triển API nghiệp vụ,2026-11-23,2027-01-15,In-Progress,3,437,Hard
+T00100,Kiểm thử tự động luồng chính,2027-01-04,2027-01-29,Planning,2,125,Medium
+T00101,Đóng gói và triển khai,2027-01-25,2027-02-05,Planning,1,32,Easy
+T00102,Lập kế hoạch và quản lý tiến độ,2026-11-09,2027-02-12,In-Progress,1,144,Medium
+T00103,Khảo sát và thiết kế hạ tầng,2026-11-16,2026-12-04,Completed,2,91,Hard
+T00104,Đóng gói ứng dụng,2026-11-30,2026-12-25,Completed,2,140,Medium
+T00105,Dựng cụm Kubernetes,2026-12-21,2027-01-22,In-Progress,2,178,Hard
+T00106,Kiểm thử hồi quy sau chuyển đổi,2027-01-18,2027-02-05,Planning,2,91,Medium
+T00107,Lập kế hoạch và quản lý tiến độ,2026-11-16,2027-02-19,In-Progress,1,144,Medium
+T00108,Thiết kế kiến trúc hệ thống,2026-11-23,2026-12-11,Completed,2,91,Hard
+T00109,Phát triển dịch vụ lõi,2026-12-07,2027-01-29,In-Progress,2,292,Hard
+T00110,Tích hợp luồng sự kiện,2027-01-04,2027-01-29,Planning,2,125,Medium
+T00111,Xây dựng trang quản trị,2026-12-21,2027-01-29,In-Progress,2,216,Medium
+T00112,Kiểm thử tự động luồng chính,2027-01-18,2027-02-12,Planning,2,125,Medium
+T00113,Thiết lập môi trường vận hành,2027-01-25,2027-02-19,Planning,1,62,Medium
+T00114,Lập kế hoạch và quản lý tiến độ,2026-11-23,2027-02-26,In-Progress,1,144,Medium
+T00115,Thiết kế mô hình dữ liệu,2026-11-30,2026-12-18,Completed,2,91,Hard
+T00116,Xây dựng luồng nạp dữ liệu,2026-12-14,2027-01-22,In-Progress,2,216,Hard
+T00117,Kiểm tra chất lượng dữ liệu,2027-01-11,2027-02-05,Planning,2,125,Medium
+T00118,Xây dựng báo cáo quản trị,2027-01-25,2027-02-19,Planning,2,140,Medium
+T00119,Lập kế hoạch và quản lý tiến độ,2027-01-11,2027-04-16,Planning,1,144,Medium
+T00120,Thiết kế trải nghiệm và giao diện,2027-01-18,2027-02-12,Planning,2,125,Medium
+T00121,Xây dựng giao diện người dùng,2027-02-08,2027-03-26,Planning,2,254,Medium
+T00122,Phát triển API nghiệp vụ,2027-02-01,2027-03-26,Planning,3,437,Hard
+T00123,Kiểm thử tự động luồng chính,2027-03-15,2027-04-09,Planning,2,125,Medium
+T00124,Đóng gói và triển khai,2027-04-05,2027-04-16,Planning,1,32,Easy
+T00125,Lập kế hoạch và quản lý tiến độ,2027-01-18,2027-04-23,Planning,1,144,Medium
+T00126,Thu thập và làm sạch dữ liệu,2027-01-25,2027-02-19,Planning,2,140,Medium
+T00127,Xây dựng mô hình cơ sở,2027-02-15,2027-03-12,Planning,2,140,Medium
+T00128,Huấn luyện mô hình nâng cao,2027-03-08,2027-04-09,Planning,2,178,Hard
+T00129,Xây dựng API dự đoán,2027-03-22,2027-04-16,Planning,2,140,Medium
+T00130,Báo cáo kết quả cho khách hàng,2027-04-12,2027-04-23,Planning,1,29,Easy
+T00131,Lập kế hoạch và quản lý tiến độ,2027-02-01,2027-05-07,Planning,1,144,Medium
+T00132,Thiết kế trải nghiệm và giao diện,2027-02-08,2027-03-05,Planning,2,125,Medium
+T00133,Xây dựng giao diện người dùng,2027-03-01,2027-04-16,Planning,2,254,Medium
+T00134,Phát triển API nghiệp vụ,2027-02-22,2027-04-16,Planning,3,437,Hard
+T00135,Kiểm thử tự động luồng chính,2027-04-05,2027-04-30,Planning,2,125,Medium
+T00136,Đóng gói và triển khai,2027-04-26,2027-05-07,Planning,1,32,Easy
+T00137,Lập kế hoạch và quản lý tiến độ,2027-02-15,2027-05-21,Planning,1,144,Medium
+T00138,Thu thập và làm sạch dữ liệu,2027-02-22,2027-03-19,Planning,2,140,Medium
+T00139,Xây dựng mô hình cơ sở,2027-03-15,2027-04-09,Planning,2,140,Medium
+T00140,Huấn luyện mô hình nâng cao,2027-04-05,2027-05-07,Planning,2,178,Hard
+T00141,Xây dựng API dự đoán,2027-04-19,2027-05-14,Planning,2,140,Medium
+T00142,Báo cáo kết quả cho khách hàng,2027-05-10,2027-05-21,Planning,1,29,Easy
+T00143,Lập kế hoạch và quản lý tiến độ,2027-03-01,2027-06-04,Planning,1,144,Medium
+T00144,Thiết kế mô hình dữ liệu,2027-03-08,2027-03-26,Planning,2,91,Hard
+T00145,Xây dựng luồng nạp dữ liệu,2027-03-22,2027-04-30,Planning,2,216,Hard
+T00146,Kiểm tra chất lượng dữ liệu,2027-04-19,2027-05-14,Planning,2,125,Medium
+T00147,Xây dựng báo cáo quản trị,2027-05-03,2027-05-28,Planning,2,140,Medium

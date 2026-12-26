@@ -18,7 +18,7 @@ services:
     healthcheck:
       test: ["CMD-SHELL", "cypher-shell -a bolt://localhost:7687 -u neo4j -p \"$${NEO4J_AUTH#*/}\" 'RETURN 1' >/dev/null"]
       interval: 10s
-      timeout: 5s
+      timeout: 30s
       retries: 12
       start_period: 30s
 
