@@ -1,7 +1,7 @@
 
 import os
 import secrets
-from datetime import date
+from datetime import date, timedelta
 from types import SimpleNamespace
 from concurrent.futures import ThreadPoolExecutor
 
@@ -206,13 +206,48 @@ def test_capacity_uses_peak_overlap_and_divides_work_by_team():
     start = date(2027, 1, 1)
     end = date(2027, 1, 7)
     proposal = Schedule(start, end, 20, 2)
-    first = Schedule(date(2027, 1, 1), date(2027, 1, 3), 12, 1)
-    second = Schedule(date(2027, 1, 5), date(2027, 1, 7), 12, 1)
-    overlapping = Schedule(date(2027, 1, 3), date(2027, 1, 3), 1, 1)
+    first = Schedule(date(2027, 1, 1), date(2027, 1, 4), 12, 1)
+    second = Schedule(date(2027, 1, 5), date(2027, 1, 7), 18, 1)
+    overlapping = Schedule(date(2027, 1, 4), date(2027, 1, 4), 1, 1)
     assert fits_capacity(proposal, [first, second], 40)
     assert not fits_capacity(proposal, [first, second, overlapping], 40)
     assert not fits_capacity(proposal, [first], 40, 50)
     assert fits_capacity(Schedule(start, end, 80, 2), [], 40)
+
+
+def test_capacity_counts_working_days():
+    def book(first, last, hours):
+        return Schedule(date(2027, 1, first), date(2027, 1, last), hours, 1)
+
+    week = book(4, 8, 40)
+    assert fits_capacity(week, [], 40)
+    assert not fits_capacity(book(4, 8, 41), [], 40)
+    assert fits_capacity(book(4, 4, 8), [], 40)
+    assert fits_capacity(book(4, 10, 40), [], 40)
+    # A shared weekend does not make two full weeks collide.
+    assert fits_capacity(book(9, 15, 40), [book(4, 10, 40)], 40)
+    assert not fits_capacity(book(8, 15, 48), [week], 40)
+    # Weekend-only work is still limited by one working day of capacity.
+    assert fits_capacity(book(9, 10, 16), [week], 40)
+    assert not fits_capacity(book(9, 9, 1), [book(9, 10, 16)], 40)
+
+
+def test_displayed_availability_matches_assignment_rule(graph_clients):
+    pm, _, person = graph_clients
+    start = date.today() - timedelta(days=3)
+    end = date.today() + timedelta(days=9)
+
+    def availability():
+        rows = pm.get("/api/employees").json()
+        return next(row["availabilityPercent"] for row in rows if row["personId"] == person["id"])
+
+    before = availability()
+    project = create_test_project(pm)
+    _, task = add_test_task(pm, project, person["skill"], start=start.isoformat(), end=end.isoformat(), hours=9)
+    assert pm.post(task + "/assign_team", json={"employee_ids": [person["id"]]}).status_code == 200
+    expected = 100 * Schedule(start, end, 9, 1).hours_per_person_day / 8
+    assert before - availability() == pytest.approx(expected, abs=0.02)
+    assert pm.delete(f"/api/project/{project}").status_code == 200
 
 
 def test_all_course_records_have_clear_https_destinations():
