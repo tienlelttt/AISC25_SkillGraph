@@ -1,4 +1,5 @@
 import { escapeHtml } from '../../../common/client.js';
+import { plain } from '../../../common/format.js';
 import { bindForm, confirmAction, runAction, showEmpty, showError, showLoading, toast } from '../../../common/ui.js';
 import * as API from '../api.js';
 import { switchScreen } from '../router.js';
@@ -7,6 +8,7 @@ import { loadProjectDetails } from './tasks.js';
 
 const byId = id => document.getElementById(id);
 const statusClasses = { 'In Progress': 'in-progress', Completed: 'completed' };
+let projects = null; // null until the list has loaded
 
 export function initProjects() {
     byId('back-to-dashboard-btn').addEventListener('click', event => {
@@ -15,6 +17,8 @@ export function initProjects() {
         openProjectsOverview();
     });
     document.querySelector('.project-grid').addEventListener('click', handleProjectClick);
+    byId('project-search').addEventListener('input', renderProjects);
+    byId('project-status').addEventListener('input', renderProjects);
 
     const form = byId('project-form');
     byId('create-project-btn').addEventListener('click', () => byId('project-dialog').showModal());
@@ -39,14 +43,25 @@ export function openProjectsOverview() {
 
 async function fetchAndRenderProjects() {
     const grid = document.querySelector('.project-grid');
+    projects = null;
     showLoading(grid, 'Loading projects…');
     try {
-        const projects = await API.getProjects();
-        if (projects.length) grid.innerHTML = projects.map(renderProject).join('');
-        else showEmpty(grid, 'No projects yet. Create one, or ask an administrator to assign one to you.');
+        projects = await API.getProjects();
+        renderProjects();
     } catch (error) {
         showError(grid, error, fetchAndRenderProjects);
     }
+}
+
+function renderProjects() {
+    if (!projects) return;
+    const grid = document.querySelector('.project-grid');
+    const search = plain(byId('project-search').value.trim());
+    const status = byId('project-status').value;
+    const matches = projects.filter(project =>
+        (!status || project.status === status) && plain(project.projectName || '').includes(search));
+    if (matches.length) grid.innerHTML = matches.map(renderProject).join('');
+    else showEmpty(grid, projects.length ? 'No projects match.' : 'No projects yet. Create one, or ask an administrator to assign one to you.');
 }
 
 function renderProject(project) {
@@ -63,7 +78,7 @@ function renderProject(project) {
                 <span>${progress}%</span>
             </div>
             <div class="project-card-actions">
-                <a href="#" class="view-details" ${data}>View Details</a>
+                <a href="#" class="btn btn-secondary view-details" ${data}>View Details</a>
                 <button class="delete-project-btn" type="button" aria-label="Archive ${name}" ${data}>
                     <i class="ph-duotone ph-trash" aria-hidden="true"></i>
                 </button>
@@ -177,5 +192,8 @@ async function createProject() {
         tasks,
     });
     toast(result.message);
+    // Show the whole list, so the new project is in it.
+    byId('project-search').value = '';
+    byId('project-status').value = '';
     fetchAndRenderProjects();
 }

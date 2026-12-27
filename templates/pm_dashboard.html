@@ -60,6 +60,17 @@
               <i class="ph-duotone ph-plus"></i> Create New Project
             </button>
           </header>
+          <div class="filter-bar">
+            <div class="filter-search">
+              <i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i>
+              <input type="search" id="project-search" placeholder="Search projects" aria-label="Search by project name">
+            </div>
+            <div class="filter-select">
+              <i class="ph-duotone ph-clock" aria-hidden="true"></i>
+              <select id="project-status" aria-label="Filter by status"><option value="">All Statuses</option><option>In Progress</option><option>Planning</option><option>Completed</option></select>
+              <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
+            </div>
+          </div>
           <section class="project-grid"></section>
         </section>
 
