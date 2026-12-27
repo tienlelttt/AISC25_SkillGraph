@@ -85,10 +85,11 @@ async function save(request) {
 }
 
 // Shows one form. `submit` receives the filled values and returns the request.
-function openForm(title, fields, submit) {
+function openForm(title, fields, submit, note = '') {
     const dialog = byId('admin-dialog');
     const form = dialog.querySelector('form');
     byId('dialog-title').textContent = title;
+    byId('dialog-note').textContent = note;
     byId('dialog-error').textContent = '';
     byId('dialog-fields').innerHTML = fields.map(({ name, label, options, value = '', ...attributes }) => {
         const extra = Object.entries(attributes)
@@ -172,13 +173,14 @@ async function managerForm(project) {
     data.accounts = await api('/accounts');
     const managers = data.accounts.filter(account => account.role === 'Project Manager' && !account.locked);
     if (!managers.length) throw new Error('Add a project manager account first.');
-    openForm(`Manager of ${project.projectName}`, [{
+    openForm(project.managerEmail ? 'Change project manager' : 'Assign project manager', [{
         name: 'email', label: 'Project manager', value: project.managerEmail || '', required: true,
         options: [
             ...(project.managerEmail ? [] : [{ value: '', label: 'Choose a project manager' }]),
             ...managers.map(({ email, displayName }) => ({ value: email, label: `${displayName} (${email})` })),
         ],
-    }], form => api(`/projects/${encodeURIComponent(project.projectId)}/manager`, { method: 'PUT', json: values(form) }));
+    }], form => api(`/projects/${encodeURIComponent(project.projectId)}/manager`, { method: 'PUT', json: values(form) }),
+    `Project: ${project.projectName}`);
 }
 
 function importForm() {
