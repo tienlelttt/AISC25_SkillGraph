@@ -54,7 +54,7 @@ def get_filters(driver: Driver):
     return {
         "skills": sorted(row["skills"], key=str.casefold),
         "departments": sorted(row["departments"], key=str.casefold),
-        "availability": ["Available", "Unavailable"],
+        "availability": ["Available", "Busy"],
     }
 
 
@@ -74,7 +74,7 @@ def get_employees(driver: Driver):
                       WHERE v.skill IS NOT NULL] AS skillLevels,
                    collect(DISTINCT coalesce(s.skill_name, s.skillName)) AS skills,
                    CASE WHEN availability > 0
-                        THEN 'Available' ELSE 'Unavailable' END AS status
+                        THEN 'Available' ELSE 'Busy' END AS status
             ORDER BY personName, personId
             """
         ).data()

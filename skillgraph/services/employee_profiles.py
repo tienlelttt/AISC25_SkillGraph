@@ -25,7 +25,7 @@ def get_employee_for_api(employee_id: str, driver):
     data["certifications"] = [
         {"name": name.strip()} for name in (data["certifications"] or "").split(",") if name.strip()
     ]
-    data["projectStatus"] = "Available" if data["available"] > 0 else "Unavailable"
+    data["projectStatus"] = "Available" if data["available"] > 0 else "Busy"
     return data
 
 

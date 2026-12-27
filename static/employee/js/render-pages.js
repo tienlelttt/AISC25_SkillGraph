@@ -17,7 +17,7 @@ function renderSidebarProfile(employeeData) {
 
     const available = employeeData.projectStatus === 'Available';
     const statusBadge = document.getElementById('profile-status');
-    statusBadge.textContent = available ? 'Available' : 'Unavailable';
+    statusBadge.textContent = available ? 'Available' : 'Busy';
     statusBadge.className = `status-badge ${available ? 'available' : 'busy'}`;
 
     document.getElementById('profile-avatar').textContent = getInitials(employeeData.personName);
