@@ -32,7 +32,7 @@ body {
     background-color: var(--sg-primary);
     color: #fff;
 }
-.btn-secondary, .btn-success, .btn-danger {
+.btn-secondary, .btn-success {
     border-color: var(--sg-line-strong);
     background-color: var(--sg-surface);
     color: var(--sg-ink);
@@ -51,7 +51,6 @@ body {
 .btn-primary:hover:not(:disabled) { background-color: var(--sg-primary-hover); }
 .btn-secondary:hover:not(:disabled) { border-color: var(--sg-primary); background-color: var(--sg-primary-soft); color: var(--sg-primary-hover); }
 .btn-success:hover:not(:disabled) { border-color: currentColor; }
-.btn-danger:hover:not(:disabled) { border-color: currentColor; color: var(--sg-danger); }
 .btn-danger-solid:hover:not(:disabled) { background-color: #991b1b; }
 .btn-icon:hover { background-color: var(--sg-primary-soft); color: var(--sg-primary-hover); }
 .btn:disabled { background: #e3e9f4; color: #5b6b85; box-shadow: none; cursor: not-allowed; }

@@ -1,12 +1,13 @@
 import { escapeHtml } from '../../../common/client.js';
 import { getInitials, plain } from '../../../common/format.js';
-import { confirmAction, runAction, showEmpty, showError, showLoading, toast } from '../../../common/ui.js';
+import { bindForm, confirmAction, runAction, showEmpty, showError, showLoading, toast } from '../../../common/ui.js';
 import * as API from '../api.js';
 
 const byId = id => document.getElementById(id);
 const dropdowns = ['skills-dropdown', 'dept-dropdown', 'avail-dropdown'];
 const filterNames = ['Skills', 'Departments', 'Availability'];
 let employees = [];
+let requests = [];
 
 export function initHub() {
     byId('employee-list').addEventListener('click', event => {
@@ -14,6 +15,7 @@ export function initHub() {
         if (button) showEmployee(button.dataset.employee);
     });
     byId('pending-table-body').addEventListener('click', handleDecision);
+    byId('approve-points').addEventListener('input', updateSkillField);
 
     document.addEventListener('click', event => {
         const opened = event.target.closest('[data-dropdown]')?.dataset.dropdown;
@@ -166,17 +168,19 @@ export async function loadRequests() {
     const body = byId('pending-table-body');
     showLoading(body, 'Loading requests…');
     try {
-        const [filters, requests] = await Promise.all([API.getFilters(), API.getPendingRequests()]);
+        const [filters, result] = await Promise.all([API.getFilters(), API.getPendingRequests()]);
+        requests = result;
         showPendingCount(requests.length);
-        const options = filters.skills.map(skill => `<option value="${escapeHtml(skill)}">${escapeHtml(skill)}</option>`).join('');
-        if (requests.length) body.innerHTML = requests.map(request => renderRequest(request, options)).join('');
+        byId('approve-skill').innerHTML = '<option value="">Choose a skill</option>'
+            + filters.skills.map(skill => `<option value="${escapeHtml(skill)}">${escapeHtml(skill)}</option>`).join('');
+        if (requests.length) body.innerHTML = requests.map(renderRequest).join('');
         else showEmpty(body, 'No pending verifications.');
     } catch (error) {
         showError(body, error, loadRequests);
     }
 }
 
-function renderRequest(request, options) {
+function renderRequest(request) {
     const id = escapeHtml(request.requestId);
     const name = escapeHtml(request.certName);
     return `
@@ -188,43 +192,56 @@ function renderRequest(request, options) {
                 ? `<a class="attachment-link" href="/api/requests/${encodeURIComponent(request.requestId)}/evidence">${escapeHtml(request.fileName || 'evidence.pdf')}</a>`
                 : 'No file available'}</td>
             <td>
-                <div class="rating-fields">
-                    <label>Points <input type="number" name="points" value="1" step="0.5" min="0" max="5" placeholder="0–5"></label>
-                    <select name="skill" aria-label="Skill for ${name}"><option value="">Choose a skill</option>${options}</select>
-                </div>
-            </td>
-            <td>
-                <div class="row-actions">
-                    <button type="button" class="btn btn-success" data-decision="Approve">Approve</button>
-                    <button type="button" class="btn btn-danger" data-decision="Reject">Reject</button>
+                <div class="decision">
+                    <button type="button" data-decision="Reject" aria-label="Reject ${name}">Reject</button>
+                    <button type="button" data-decision="Approve" aria-label="Approve ${name}">Approve</button>
+                    <i aria-hidden="true"></i>
                 </div>
             </td>
         </tr>`;
 }
 
-async function handleDecision(event) {
-    const button = event.target.closest('[data-decision]');
-    if (!button) return;
-    const { decision } = button.dataset;
-    const row = button.closest('tr');
-    const points = row.querySelector('[name=points]');
-    const skill = row.querySelector('[name=skill]');
-    const approve = decision === 'Approve';
+/** Moves the knob to the chosen side, or back to the middle without a decision. */
+function showDecision(control, decision = '') {
+    control.dataset.state = decision;
+    control.querySelector('i').className = decision && `ph-duotone ph-${decision === 'Approve' ? 'check' : 'x'}`;
+}
 
-    if (approve && !points.reportValidity()) return;
-    if (approve && Number(points.value) && !skill.value) {
-        toast('Choose the skill that receives the points, or set the points to 0.', 'error');
-        skill.focus();
-        return;
-    }
-    const reward = Number(points.value) ? `${skill.value} gets up to ${points.value} points.` : 'No points are added.';
-    const confirmed = approve
-        ? await confirmAction('Approve this certificate?', `${reward} The employee is notified.`, 'Approve')
-        : await confirmAction('Reject this certificate?', 'The employee is notified.', 'Reject', true);
-    if (!confirmed) return;
-    const saved = await runAction(button, 'Saving…', async () => {
-        await API.processRequest(row.dataset.request, decision, approve ? Number(points.value) : 0, approve ? skill.value : '');
-        toast(approve ? 'Certificate approved.' : 'Certificate rejected.');
+async function handleDecision({ target }) {
+    const button = target.closest('button[data-decision]');
+    if (!button) return;
+    const control = button.parentElement;
+    const request = requests.find(item => item.requestId === button.closest('tr').dataset.request);
+    showDecision(control, button.dataset.decision);
+    if (button.dataset.decision === 'Approve') return openApproval(request, control);
+    const confirmed = await confirmAction('Reject this certificate?',
+        `${request.certName} · ${request.empName}. The employee is notified. This decision cannot be changed later.`, 'Reject', true);
+    const saved = confirmed && await runAction(button, 'Rejecting…', async () => {
+        await API.processRequest(request.requestId, 'Reject', 0, '');
+        toast('Certificate rejected.');
     }, loadRequests);
     if (saved) await loadRequests();
+    else showDecision(control);
+}
+
+function openApproval(request, control) {
+    const dialog = byId('approve-dialog');
+    const form = dialog.querySelector('form');
+    form.reset();
+    updateSkillField();
+    byId('approve-certificate').textContent = request.certName;
+    byId('approve-employee').textContent = `${request.empName} · ${request.empId}`;
+    bindForm(form, 'Approving…', async () => {
+        const points = Number(byId('approve-points').value);
+        await API.processRequest(request.requestId, 'Approve', points, points ? byId('approve-skill').value : '');
+        toast('Certificate approved.');
+        loadRequests();
+    }, loadRequests);
+    dialog.onclose = () => showDecision(control);
+    dialog.showModal();
+}
+
+// With no points only the certificate is recorded, so no skill is needed.
+function updateSkillField() {
+    byId('approve-skill').disabled = !Number(byId('approve-points').value);
 }

@@ -69,9 +69,9 @@
 /* Verification Table */
 .verification-table {
   width: 100%; overflow-x: auto; background: white; border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-top: 20px; border: 1px solid var(--border-color);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid var(--border-color);
 }
-.verification-table table { width: 100%; border-collapse: collapse; min-width: 860px; }
+.verification-table table { width: 100%; border-collapse: collapse; min-width: 740px; }
 .verification-table th {
   background-color: var(--bg-color); color: var(--secondary-text); font-weight: 700; font-size: 11px;
   text-transform: uppercase; padding: 16px; border-bottom: 1px solid var(--border-color); text-align: left;
@@ -79,10 +79,37 @@
 .verification-table td {
   padding: 16px; border-bottom: 1px solid var(--border-color); vertical-align: middle; font-size: 14px;
 }
+.verification-table th:last-child { text-align: center; }
 .attachment-link { color: var(--primary-blue); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
-.rating-fields { display: grid; gap: 6px; min-width: 11rem; }
-.rating-fields label { display: flex; align-items: center; justify-content: space-between; color: var(--sg-muted); font-size: 13px; }
-.rating-fields input { width: 5rem; }
+
+/* One click on a side moves the knob there and asks for confirmation. */
+.decision {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 10.5rem; height: 32px; margin-inline: auto;
+  border-radius: 999px; background: #e8eef8; box-shadow: inset 0 1px 3px rgb(21 35 63 / 10%); transition: background-color .2s;
+}
+.decision button {
+  min-height: 0; padding: 0 14px 0 0; border: 0; border-radius: 999px; background: none; color: var(--sg-danger);
+  font: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: opacity .15s, transform .2s;
+}
+.decision button + button { padding: 0 0 0 14px; color: var(--sg-success); }
+.decision button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.decision i {
+  position: absolute; top: 3px; left: calc(50% - 13px); width: 26px; height: 26px; border-radius: 50%;
+  background: var(--sg-surface); box-shadow: 0 1px 4px rgb(21 35 63 / 25%); color: #fff; font-size: 14px; line-height: 26px; text-align: center;
+  pointer-events: none; transition: left .2s, background-color .2s;
+}
+.decision[data-state="Reject"] { background: var(--sg-danger-soft); }
+.decision[data-state="Approve"] { background: var(--sg-success-soft); }
+.decision[data-state="Reject"] i { left: 3px; background: var(--sg-danger); }
+.decision[data-state="Approve"] i { left: calc(100% - 29px); background: var(--sg-success); }
+.decision[data-state="Reject"] button + button, .decision[data-state="Approve"] button:first-child { opacity: 0; }
+.decision[data-state="Reject"] button:first-child { transform: translateX(50%); }
+.decision[data-state="Approve"] button + button { transform: translateX(-50%); }
+.decision:has(:disabled) { opacity: .6; pointer-events: none; }
+
+#approve-dialog { width: 27rem; }
+.approve-summary { display: grid; margin: 0; }
+.approve-summary span, .approve-note { margin: 0; color: var(--sg-muted); font-size: 13px; }
 
 /* Employee details: one dot per skill, further out and larger for a higher level. */
 #employee-dialog { width: 780px; }
