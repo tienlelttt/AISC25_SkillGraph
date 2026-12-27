@@ -1,12 +1,14 @@
 
 import argparse
 import csv
+import io
 from getpass import getpass
 from pathlib import Path
 
+from neo4j.exceptions import ConstraintError
 from pydantic import ValidationError
 
-from skillgraph.api.auth import PASSWORDS
+from skillgraph.api.auth import ADMIN, EMPLOYEE, PASSWORDS, PROJECT_MANAGER
 from skillgraph.config import DATABASE, ROOT, require_driver
 from skillgraph.schemas import EmployeeRow, EmployeeSkillRow
 from skillgraph.services.skill_analysis import ONTOLOGY
@@ -86,11 +88,18 @@ def create_schema(session):
 
 
 def read_csv(path):
-    with path.open(encoding="utf-8-sig", newline="") as source:
-        rows = list(csv.DictReader(source))
+    return parse_csv(path.name, path.read_bytes())
+
+
+def parse_csv(name, content):
+    try:
+        text = content.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise ValueError(f"{name}: save the file as UTF-8.") from exc
+    rows = list(csv.DictReader(io.StringIO(text, newline="")))
     for number, row in enumerate(rows, 1):
         if None in row:
-            raise ValueError(f"{path.name}, record {number}: more values than columns.")
+            raise ValueError(f"{name}, record {number}: more values than columns.")
     return [
         {field: value.strip() if value and value.strip() else None for field, value in row.items()}
         for row in rows
@@ -121,27 +130,38 @@ def seed_sample_data(session):
     return {table: len(rows) for table, rows in data.items()}
 
 
-def read_employee_rows(path, model, key):
+def employee_rows(name, records, model, key):
     rows, seen = [], set()
-    for number, raw in enumerate(read_csv(path), 1):
+    for number, raw in enumerate(records, 1):
         try:
             row = model.model_validate({field: value for field, value in raw.items() if value}).model_dump(exclude_none=True)
         except ValidationError as exc:
             failure = exc.errors()[0]
             field = ".".join(map(str, failure["loc"]))
-            raise ValueError(f"{path.name}, record {number}: {field}: {failure['msg']}") from exc
+            raise ValueError(f"{name}, record {number}: {field}: {failure['msg']}") from exc
         identity = tuple(row[field].casefold() for field in key)
         if identity in seen:
-            raise ValueError(f"{path.name}, record {number}: duplicate {', '.join(key)}.")
+            raise ValueError(f"{name}, record {number}: duplicate {', '.join(key)}.")
         seen.add(identity)
         rows.append(row)
     return rows
 
 
 def import_employees(session, people_path, skills_path=None):
-    people = read_employee_rows(people_path, EmployeeRow, ("personId",))
-    ratings = read_employee_rows(skills_path, EmployeeSkillRow, ("personId", "skill_name")) if skills_path else []
+    return import_employee_records(
+        session, (people_path.name, read_csv(people_path)),
+        (skills_path.name, read_csv(skills_path)) if skills_path else None,
+    )
 
+
+def import_employee_records(session, people_file, skills_file=None):
+    people = employee_rows(*people_file, EmployeeRow, ("personId",))
+    ratings = employee_rows(*skills_file, EmployeeSkillRow, ("personId", "skill_name")) if skills_file else []
+    return len(people), len(ratings), write_employees(session, people, ratings)
+
+
+def write_employees(session, people, ratings=()):
+    """Save profiles in one transaction and return the new skills missing from the dictionary."""
     def write(tx):
         # Certificates and scores change inside the app, so a later import must not reset them.
         tx.run(
@@ -162,6 +182,16 @@ def import_employees(session, people_path, skills_path=None):
         ).single()
         if shared:
             raise ValueError(f"More than one employee uses the email {shared['email']}.")
+        # Employees sign in with the email on their profile.
+        tx.run(
+            """
+            UNWIND $rows AS row
+            MATCH (a:Account)-[:FOR_EMPLOYEE]->(p:Person {personId: row.personId})
+            WHERE a.email <> toLower(trim(p.gmail))
+            SET a.email = toLower(trim(p.gmail))
+            """,
+            rows=people,
+        ).consume()
 
         names = {
             name.casefold(): name
@@ -191,10 +221,13 @@ def import_employees(session, people_path, skills_path=None):
         ).consume()
         return sorted(skill["skill_name"] for key, skill in added.items() if key not in ONTOLOGY)
 
-    return len(people), len(ratings), session.execute_write(write)
+    try:
+        return session.execute_write(write)
+    except ConstraintError as exc:
+        raise ValueError("Another account already uses this employee's new email.") from exc
 
 
-def save_account(session, email, password, display_name, person_id=None):
+def save_account(session, email, password, display_name, person_id=None, role=None, create_only=False):
     email = email.strip().casefold()
     if "@" not in email or len(email) > 254:
         raise ValueError("Enter a valid account email address.")
@@ -202,19 +235,24 @@ def save_account(session, email, password, display_name, person_id=None):
         raise ValueError("Use a password from 12 to 256 characters.")
     password_hash = PASSWORDS.hash(password)
 
+    role = role or (EMPLOYEE if person_id else PROJECT_MANAGER)
+    if (role == EMPLOYEE) != bool(person_id):
+        raise ValueError("Employee accounts, and only those, need an employee ID.")
+
     def write(tx):
-        role = "Employee" if person_id else "Project Manager"
+        if create_only and tx.run("MATCH (a:Account {email: $email}) RETURN a.email", email=email).single():
+            raise ValueError("An account already uses this email.")
         if person_id:
             person = tx.run(
                 """
                 MATCH (p:Person {personId: $id})
-                WHERE toLower(trim(p.gmail)) = $email
+                WHERE toLower(trim(p.gmail)) = $email AND p.deactivatedAt IS NULL
                 RETURN p.personName AS name
                 """,
                 id=person_id, email=email,
             ).single()
             if not person:
-                raise ValueError("The employee ID and email must match an existing person.")
+                raise ValueError("The employee ID and email must match an active employee.")
 
         row = tx.run(
             """
@@ -233,7 +271,7 @@ def save_account(session, email, password, display_name, person_id=None):
             FOREACH (s IN sessions | DETACH DELETE s)
             RETURN a.email AS email
             """,
-            email=email, role=role, id=person_id, passwordHash=password_hash, name=display_name,
+            email=email, role=role, id=person_id, passwordHash=password_hash, name=display_name or role,
         ).single()
         if not row:
             raise ValueError("An account already uses this email with a different role or employee ID.")
@@ -250,6 +288,24 @@ def save_account(session, email, password, display_name, person_id=None):
     session.execute_write(write)
 
 
+def assign_unmanaged_projects(session, email):
+    """Give every project without a manager to one project manager and return how many changed."""
+    row = session.run(
+        """
+        MATCH (a:Account {email: $email, role: $role}) WHERE a.lockedAt IS NULL
+        OPTIONAL MATCH (p:Project) WHERE NOT EXISTS { (:Account)-[:MANAGES]->(p) }
+        FOREACH (_ IN CASE WHEN p IS NULL THEN [] ELSE [1] END |
+            CREATE (a)-[:MANAGES {assignedAt: datetime(), assignedBy: 'manage_db.py'}]->(p)
+        )
+        RETURN a.email AS email, count(p) AS assigned
+        """,
+        email=email.strip().casefold(), role=PROJECT_MANAGER,
+    ).single()
+    if not row:
+        raise ValueError("Use the email of an active project manager account.")
+    return row["assigned"]
+
+
 def main():
     parser = argparse.ArgumentParser(description="Initialize the SkillGraph database and manage accounts.")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -260,8 +316,11 @@ def main():
     employees.add_argument("--skills", type=Path, help="CSV with the columns of data/sample/rel_person_has_skill.csv.")
     account = subparsers.add_parser("account", help="Create an account or reset its password.")
     account.add_argument("--email", required=True)
-    account.add_argument("--name", default="Project Manager")
+    account.add_argument("--name", help="Display name. Defaults to the role.")
     account.add_argument("--person-id", help="Set for employee accounts. The email must match the employee.")
+    account.add_argument("--admin", action="store_true", help="Create an administrator account.")
+    projects = subparsers.add_parser("projects", help="Give projects without a manager to a project manager.")
+    projects.add_argument("--manager", required=True, help="Email of the project manager account.")
     args = parser.parse_args()
     password = None
     if args.command == "account":
@@ -281,8 +340,12 @@ def main():
                 if unlisted:
                     print(f"New skills outside the skill dictionary, check the spelling: {', '.join(unlisted)}")
             elif args.command == "account":
-                save_account(session, args.email, password, args.name, args.person_id)
+                save_account(
+                    session, args.email, password, args.name, args.person_id, ADMIN if args.admin else None
+                )
                 print(f"Account ready: {args.email}")
+            elif args.command == "projects":
+                print(f"Projects assigned: {assign_unmanaged_projects(session, args.manager)}")
             else:
                 print(f"Schema ready: {DATABASE}")
     except (OSError, ValueError) as exc:

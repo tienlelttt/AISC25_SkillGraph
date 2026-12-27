@@ -17,7 +17,7 @@ from skillgraph.api import auth
 from skillgraph.services.capacity import Schedule, fits_capacity
 from skillgraph.services.course_catalog import COURSES, get_courses_for_gaps
 from skillgraph.services.skill_analysis import ONTOLOGY, analyze_skills
-from skillgraph.tools.database_admin import create_schema, import_employees, save_account
+from skillgraph.tools.database_admin import assign_unmanaged_projects, create_schema, import_employees, save_account
 from skillgraph.services.team_optimizer import calculate_final_match_score, solve_team_optimization_milp
 
 
@@ -523,3 +523,52 @@ def test_employee_import_keeps_scores_and_certificates(graph_clients, tmp_path):
     assert employees[pid]["department"] == "QA"
     assert employees[pid]["certification"] == "Cert A, Cert B"
     assert employees[pid]["skillLevels"] == [{"skill": person["skill"], "level": 3.5}]
+
+
+def sign_in(client, email, password):
+    # A second "with TestClient(app)" would close the shared driver on exit, so extra clients skip it.
+    return client.post("/api/v1/login", json={"email": email, "password": password})
+
+
+@pytest.fixture
+def admin_client(graph_clients):
+    email, password = f"admin-{secrets.token_hex(5)}@skillgraph.test", secrets.token_urlsafe(24)
+    with create_driver() as driver, driver.session(database=DATABASE) as session:
+        save_account(session, email, password, "Test Admin", role="Admin")
+    admin = TestClient(app)
+    assert sign_in(admin, email, password).status_code == 200
+    return admin
+
+
+def add_test_employee(admin, skill, **changes):
+    employee = {
+        "personId": f"QA-{secrets.token_hex(4)}", "personName": "Test Employee", "costPerHour": 10,
+        "position": "Developer", "capacity": 40, **changes,
+    }
+    employee.setdefault("gmail", f"{employee['personId']}@example.test".lower())
+    created = admin.post("/api/admin/employees", json=employee)
+    assert created.status_code == 200, created.text
+    with create_driver() as driver, driver.session(database=DATABASE) as session:
+        session.run(
+            """
+            MATCH (p:Person {personId: $id}), (s:Skill {skill_name: $skill})
+            MERGE (p)-[:HAS_SKILL {levelSkill: 3}]->(s)
+            """,
+            id=employee["personId"], skill=skill,
+        ).consume()
+    return employee
+
+
+def test_admin_imports_csv(graph_clients, admin_client):
+    admin, pid = admin_client, f"QA-{secrets.token_hex(4)}"
+    head = "personId,personName,gmail,costPerHour\n"
+    good = f"{head}{pid},Nhân viên,{pid}@example.test,20\n".encode()
+
+    def send(content):
+        return admin.post("/api/admin/employees/import", files={"people": ("people.csv", content, "text/csv")})
+
+    assert send(good.replace(b",20", b",x")).status_code == 422
+    assert send("personId\nĐ".encode("utf-16")).status_code == 422
+    assert send(head.encode()).status_code == 422
+    assert send(good).status_code == 200
+    assert pid in {row["personId"] for row in admin.get("/api/admin/employees").json()}

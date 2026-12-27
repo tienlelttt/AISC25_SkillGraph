@@ -9,13 +9,14 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from neo4j.exceptions import Neo4jError, ServiceUnavailable, SessionExpired
 
-from skillgraph.api import auth, certificates, profiles, projects, tasks
+from skillgraph.api import admin, auth, certificates, profiles, projects, tasks
 from skillgraph.api.auth import current_account, get_driver
 from skillgraph.config import DATABASE, ROOT, create_driver
 from skillgraph.services.skill_analysis import create_client
 
 logger = logging.getLogger(__name__)
 TEMPLATES = ROOT / "templates"
+HOME_PAGES = {"Admin": "/admin.html", "Project Manager": "/pm-dashboard.html", "Employee": "/index.html"}
 
 
 @asynccontextmanager
@@ -50,14 +51,14 @@ async def apply_request_policy(request: Request, call_next):
 
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
-    if request.url.path.startswith("/api/") or request.url.path in {"/index.html", "/pm-dashboard.html"}:
+    if request.url.path.startswith("/api/") or request.url.path in HOME_PAGES.values():
         response.headers["Cache-Control"] = "no-store"
     return response
 
 
 @app.exception_handler(HTTPException)
 async def handle_api_error(request: Request, exc: HTTPException):
-    if exc.status_code == 401 and request.url.path in {"/index.html", "/pm-dashboard.html"}:
+    if exc.status_code == 401 and request.url.path in HOME_PAGES.values():
         return RedirectResponse("/login.html", status_code=303)
     return JSONResponse({"message": exc.detail}, status_code=exc.status_code, headers=exc.headers)
 
@@ -86,18 +87,25 @@ def read_login():
     return FileResponse(TEMPLATES / "login.html")
 
 
+def home_page(account, role, template):
+    if account["role"] != role:
+        return RedirectResponse(HOME_PAGES[account["role"]], status_code=303)
+    return FileResponse(TEMPLATES / template)
+
+
 @app.get("/index.html")
 def read_employee_dashboard(account=Depends(current_account)):
-    if account["role"] != "Employee":
-        return RedirectResponse("/pm-dashboard.html", status_code=303)
-    return FileResponse(TEMPLATES / "employee_index.html")
+    return home_page(account, "Employee", "employee_index.html")
 
 
 @app.get("/pm-dashboard.html")
 def read_pm_dashboard(account=Depends(current_account)):
-    if account["role"] != "Project Manager":
-        return RedirectResponse("/index.html", status_code=303)
-    return FileResponse(TEMPLATES / "pm_dashboard.html")
+    return home_page(account, "Project Manager", "pm_dashboard.html")
+
+
+@app.get("/admin.html")
+def read_admin_dashboard(account=Depends(current_account)):
+    return home_page(account, "Admin", "admin.html")
 
 
 @app.get("/health")
@@ -109,6 +117,7 @@ def health(driver=Depends(get_driver)):
 
 
 app.include_router(auth.router)
+app.include_router(admin.router)
 app.include_router(profiles.employee_router)
 app.include_router(profiles.pm_router)
 app.include_router(certificates.employee_router)

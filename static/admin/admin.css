@@ -1,0 +1,30 @@
+.pm-page .admin-actions, .row-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.admin-actions input {
+    min-height: 44px;
+    padding: .5rem .75rem;
+    border: 1px solid var(--sg-control);
+    border-radius: 8px;
+}
+.row-actions { flex-wrap: nowrap; }
+.pm-page .task-table .btn { padding: .4rem .7rem; font-size: 13px; white-space: nowrap; }
+.pm-page .task-table { min-width: 40rem; }
+.task-table small { display: block; color: var(--sg-muted); }
+.pm-page .task-table :is(th, td) { padding: .8rem; vertical-align: top; }
+.task-table summary { cursor: pointer; }
+.task-table details li { margin-top: .4rem; }
+.status-tag.active { background: var(--sg-success-soft); color: var(--sg-success); }
+.status-tag.inactive { background: var(--sg-danger-soft); color: var(--sg-danger); }
+.admin-notice { padding: .75rem 1rem; border-radius: 8px; background: var(--sg-success-soft); color: var(--sg-success); }
+.admin-notice.error, .admin-error { color: var(--sg-danger); }
+.admin-notice.error { background: var(--sg-danger-soft); }
+.admin-error { margin: 0; }
+#admin-dialog { padding: 0; border: 0; color: var(--sg-ink); }
+#admin-dialog:not([open]) { display: none; }
+#admin-dialog::backdrop { background: rgb(0 0 0 / 50%); }
+#admin-dialog form { display: flex; flex-direction: column; min-height: 0; }
+#dialog-fields input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--sg-control);
+    border-radius: 8px;
+}
