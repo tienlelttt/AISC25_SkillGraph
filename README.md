@@ -53,6 +53,7 @@ if (-not (Test-Path -LiteralPath .env.local)) {
 docker compose --env-file .env.local up -d --wait
 .\.venv\Scripts\python.exe manage_db.py seed
 .\.venv\Scripts\python.exe manage_db.py account --email pm@skillgraph.vn --name "Project Manager"
+.\.venv\Scripts\python.exe manage_db.py projects --manager pm@skillgraph.vn
 .\.venv\Scripts\python.exe main.py
 ```
 

@@ -15,6 +15,9 @@ Xem [hướng dẫn chạy thử](../README.md#chạy-thử-trên-máy) để c�
 - Chạy `.\.venv\Scripts\python.exe manage_db.py seed` để nạp 9 tệp CSV trong [data/sample](../data/sample). Có thể chạy lại để bổ sung dữ liệu mẫu còn thiếu. Dùng `manage_db.py init` nếu chỉ cần tạo schema.
 - Để nhập nhân viên thật, bỏ qua lệnh `seed` và chạy `.\.venv\Scripts\python.exe manage_db.py employees nhan-vien.csv --skills ky-nang.csv`. Hai tệp lưu dạng UTF-8, dùng cột như [people.csv](../data/sample/people.csv) và [rel_person_has_skill.csv](../data/sample/rel_person_has_skill.csv). Các cột `personId`, `personName`, `gmail` và `costPerHour` là bắt buộc. Tệp có lỗi thì không bản ghi nào được lưu.
 - Chạy lại lệnh `employees` để cập nhật hồ sơ. Ô trống giữ nguyên giá trị cũ. Chứng chỉ và điểm kỹ năng đã có trong hệ thống được giữ nguyên. Lệnh báo các kỹ năng mới nằm ngoài từ điển để kiểm tra chính tả.
+- Tạo tài khoản Admin đầu tiên bằng `manage_db.py account --email <email> --admin`. Sau đó Admin quản lý nhân viên, tài khoản và người phụ trách dự án trên web.
+- Dự án có từ trước chưa có người phụ trách nên PM không thấy. Admin gán từng dự án trên web, hoặc chạy `manage_db.py projects --manager <email PM>` để gán tất cả cho một PM.
+- Đăng nhập sai 5 lần với cùng email và địa chỉ IP sẽ bị chặn đến hết 15 phút kể từ lần sai đầu. Khởi động lại ứng dụng sẽ xóa bộ đếm này.
 - Để tạo tài khoản Employee, thêm `--person-id` vào lệnh `manage_db.py account` và dùng email trùng với hồ sơ nhân viên.
 
 ## Theo dõi và duy trì dữ liệu

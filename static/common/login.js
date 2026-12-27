@@ -15,11 +15,12 @@ document.addEventListener('DOMContentLoaded', () => {
         errorMessage.classList.remove('show');
 
         try {
-            const account = await apiFetch('/api/v1/login', {
+            await apiFetch('/api/v1/login', {
                 method: 'POST',
                 json: { email: email.value, password: password.value },
             });
-            window.location.assign(account.role === 'Project Manager' ? '/pm-dashboard.html' : '/index.html');
+            // The server redirects each role to its own page.
+            window.location.assign('/index.html');
         } catch (error) {
             errorMessage.textContent = error.message;
             errorMessage.classList.add('show');

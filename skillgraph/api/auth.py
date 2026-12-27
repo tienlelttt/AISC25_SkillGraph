@@ -23,6 +23,14 @@ LOGIN_WINDOW = 15 * 60
 LOGIN_ATTEMPTS = {}
 LOGIN_LOCK = Lock()
 
+ADMIN, PROJECT_MANAGER, EMPLOYEE = "Admin", "Project Manager", "Employee"
+# Only an unlocked account with a known role can sign in or keep a session.
+ACTIVE_ACCOUNT = """
+OPTIONAL MATCH (a)-[:FOR_EMPLOYEE]->(p:Person)
+WITH a, p WHERE a.lockedAt IS NULL
+  AND (a.role IN ['Admin', 'Project Manager'] OR (a.role = 'Employee' AND p IS NOT NULL))
+"""
+
 router = APIRouter(prefix="/api/v1")
 
 
@@ -52,12 +60,11 @@ def current_account(request: Request):
 
     with get_driver(request).session(database=DATABASE) as session:
         account = session.run(
-            """
-            MATCH (s:AuthSession {tokenHash: $token})<-[:HAS_SESSION]-(a:Account)
+            f"""
+            MATCH (s:AuthSession {{tokenHash: $token}})<-[:HAS_SESSION]-(a:Account)
             WHERE s.expiresAt > datetime()
-            OPTIONAL MATCH (a)-[:FOR_EMPLOYEE]->(p:Person)
-            WITH a, p WHERE a.role = 'Project Manager' OR (a.role = 'Employee' AND p IS NOT NULL)
-            RETURN coalesce(p.personId, a.email) AS personId,
+            {ACTIVE_ACCOUNT}
+            RETURN a.email AS email, coalesce(p.personId, a.email) AS personId,
                    coalesce(p.personName, a.displayName) AS personName, a.role AS role
             """,
             token=token_hash(token),
@@ -68,19 +75,44 @@ def current_account(request: Request):
 
 
 def require_pm(account=Depends(current_account)):
-    if account["role"] != "Project Manager":
+    if account["role"] != PROJECT_MANAGER:
         raise HTTPException(403, "A project manager account is required.")
     return account
 
 
+def require_admin(account=Depends(current_account)):
+    if account["role"] != ADMIN:
+        raise HTTPException(403, "An administrator account is required.")
+    return account
+
+
+def require_owner(request: Request, account: Annotated[dict, Depends(require_pm)], driver: Driver):
+    """Hide projects and tasks of other project managers on every route that names one."""
+    project_id, task_id = (request.path_params.get(key) for key in ("project_id", "task_id"))
+    if project_id is None and task_id is None:
+        return
+    with driver.session(database=DATABASE) as session:
+        owned = session.run(
+            """
+            RETURN EXISTS {
+                MATCH (:Account {email: $email})-[:MANAGES]->(p:Project)
+                WHERE p.projectId = $project_id OR EXISTS { (p)-[:CONTAIN_TASK]->(:Task {taskId: $task_id}) }
+            }
+            """,
+            email=account["email"], project_id=project_id, task_id=task_id,
+        ).single().value()
+    if not owned:
+        raise HTTPException(404, "Project not found." if task_id is None else "Task not found.")
+
+
 def require_employee(account=Depends(current_account)):
-    if account["role"] != "Employee":
+    if account["role"] != EMPLOYEE:
         raise HTTPException(403, "An employee account is required.")
     return account
 
 
 def require_profile_access(employee_id: str, account=Depends(current_account)):
-    if account["role"] != "Project Manager" and account["personId"] != employee_id:
+    if account["role"] != PROJECT_MANAGER and account["personId"] != employee_id:
         raise HTTPException(403, "You cannot access this employee profile.")
 
 
@@ -104,14 +136,12 @@ def login(data: LoginRequest, request: Request, response: Response, driver=Depen
     email = data.email.casefold()
     with driver.session(database=DATABASE) as session:
         account = session.run(
-            """
-            MATCH (a:Account {email: $email})
-            OPTIONAL MATCH (a)-[:FOR_EMPLOYEE]->(p:Person)
-            WITH a, p WHERE a.role = 'Project Manager' OR (a.role = 'Employee' AND p IS NOT NULL)
+            f"""
+            MATCH (a:Account {{email: $email}})
+            {ACTIVE_ACCOUNT}
             RETURN a.passwordHash AS passwordHash, a.role AS role,
                    coalesce(p.personId, a.email) AS personId,
-                   coalesce(p.personName, a.displayName) AS personName,
-                   p IS NOT NULL AS hasProfile
+                   coalesce(p.personName, a.displayName) AS personName
             """,
             email=email,
         ).single()
@@ -120,7 +150,7 @@ def login(data: LoginRequest, request: Request, response: Response, driver=Depen
         count_login_attempt(attempt)
         password_hash = account["passwordHash"] if account else DUMMY_HASH
         valid = PASSWORDS.verify(data.password, password_hash)
-        if not valid or not account or (account["role"] == "Employee" and not account["hasProfile"]):
+        if not valid or not account:
             raise HTTPException(401, "Invalid email or password.")
         with LOGIN_LOCK:
             LOGIN_ATTEMPTS.pop(attempt, None)
@@ -132,7 +162,7 @@ def login(data: LoginRequest, request: Request, response: Response, driver=Depen
             MATCH (a:Account {email: $email})
             SET a.sessionLock = true
             REMOVE a.sessionLock
-            WITH a WHERE a.passwordHash = $passwordHash
+            WITH a WHERE a.passwordHash = $passwordHash AND a.lockedAt IS NULL
             OPTIONAL MATCH (a)-[:HAS_SESSION]->(old:AuthSession)
             WHERE old.expiresAt <= datetime() OR old.tokenHash = $previous
             WITH a, collect(old) AS expired

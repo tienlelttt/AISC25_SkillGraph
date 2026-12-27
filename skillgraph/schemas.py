@@ -27,6 +27,39 @@ class EmployeeRow(BaseModel):
     capacity: Annotated[float, Field(gt=0, le=168)] | None = None
 
 
+class EmployeeUpdate(EmployeeRow):
+    """Web form for an existing employee. The ID comes from the URL and certificates from approvals."""
+
+    personId: None = Field(default=None, exclude=True)
+    certification: None = Field(default=None, exclude=True)
+
+
+class EmployeeStatus(BaseModel):
+    active: bool
+
+
+class CreateAccountRequest(BaseModel):
+    email: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=254)]
+    password: Annotated[str, StringConstraints(min_length=12, max_length=256)]
+    role: Literal["Admin", "Project Manager", "Employee"]
+    displayName: Name | None = None
+    personId: Identifier | None = None
+
+
+class AccountPassword(BaseModel):
+    email: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=254)]
+    password: Annotated[str, StringConstraints(min_length=12, max_length=256)]
+
+
+class AccountStatus(BaseModel):
+    email: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=254)]
+    locked: bool
+
+
+class ProjectManagerRequest(BaseModel):
+    email: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=254)]
+
+
 class EmployeeSkillRow(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
