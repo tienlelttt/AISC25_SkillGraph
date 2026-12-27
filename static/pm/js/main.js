@@ -4,7 +4,7 @@ import { loadAccount, runAction } from '../../common/ui.js';
 import { initProjects, openProjectsOverview } from './modules/projects.js';
 import { initTasks, loadProjectDetails, openTaskDetailsReadView } from './modules/tasks.js';
 import { initAI, openAIAssistant } from './modules/ai.js';
-import { initHub, loadHubData } from './modules/hub.js';
+import { initHub, loadEmployees, loadPendingCount, loadRequests } from './modules/hub.js';
 import { switchScreen } from './router.js';
 import { state } from './state.js';
 
@@ -12,13 +12,19 @@ const byId = id => document.getElementById(id);
 
 async function openEmployeeHub() {
     switchScreen('employee-hub-view');
-    await loadHubData();
+    await loadEmployees();
+}
+
+async function openVerifications() {
+    switchScreen('verifications-view');
+    await loadRequests();
 }
 
 // Reopens the screen that was active before a page reload.
 async function restoreScreen() {
     const screen = localStorage.getItem('lastScreen');
     if (screen === 'employee-hub-view') return openEmployeeHub();
+    if (screen === 'verifications-view') return openVerifications();
     if (!state.currentProjectId || !byId(screen)) return openProjectsOverview();
 
     const { currentTaskId: taskId, currentTaskName: taskName } = state;
@@ -38,9 +44,11 @@ if (account) {
     byId('sidebar-avatar').textContent = getInitials(account.personName);
     byId('nav-projects').addEventListener('click', openProjectsOverview);
     byId('nav-employees').addEventListener('click', openEmployeeHub);
+    byId('nav-verifications').addEventListener('click', openVerifications);
     initProjects();
     initTasks();
     initAI();
     initHub();
+    loadPendingCount();
     await restoreScreen();
 }

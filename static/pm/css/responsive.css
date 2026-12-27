@@ -139,7 +139,5 @@
     .task-detail-content { padding: .75rem; }
     .detail-grid { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
     .ready-assign-status { margin: 0; font-size: .75rem; }
-    #employee-hub-view .app-container { padding: 0 !important; }
-    #employee-hub-view :is(.tabs, .filter-bar) { flex-wrap: wrap; }
     .form-row { grid-template-columns: minmax(0, 1fr); }
 }

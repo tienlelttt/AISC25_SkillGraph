@@ -323,6 +323,7 @@ input[aria-invalid=true] { border-color: var(--sg-danger); }
     text-align: center;
 }
 .notification-badge[hidden] { display: none; }
+.nav-item .notification-badge { margin-left: auto; }
 
 /* Dialogs */
 .modal-content-container, .confirm-dialog {

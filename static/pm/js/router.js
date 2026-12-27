@@ -1,3 +1,6 @@
+// Every other screen belongs to Projects.
+const navItems = { 'employee-hub-view': 'nav-employees', 'verifications-view': 'nav-verifications' };
+
 export function switchScreen(targetId) {
     // 1. Ẩn tất cả màn hình
     document.querySelectorAll(".screen").forEach((screen) => {
@@ -22,7 +25,7 @@ export function switchScreen(targetId) {
     document.querySelector('.pm-page .skip-link').inert = fullscreen;
     if (fullscreen) target.querySelector('.page-title').focus();
 
-    const destination = targetId === 'employee-hub-view' ? 'nav-employees' : 'nav-projects';
+    const destination = navItems[targetId] || 'nav-projects';
     document.querySelectorAll('.nav-item').forEach(item => {
         const active = item.id === destination;
         item.classList.toggle('active', active);

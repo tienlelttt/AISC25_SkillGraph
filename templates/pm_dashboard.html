@@ -32,6 +32,9 @@
             <li class="nav-item" id="nav-employees">
               <button type="button"><i class="ph-duotone ph-users-three" aria-hidden="true"></i> Employee Hub</button>
             </li>
+            <li class="nav-item" id="nav-verifications">
+              <button type="button"><i class="ph-duotone ph-seal-check" aria-hidden="true"></i> Verifications <span class="notification-badge" id="pending-badge" hidden></span></button>
+            </li>
           </ul>
         </div>
         <div class="sidebar-bottom">
@@ -84,64 +87,51 @@
         </section>
 
         <section id="employee-hub-view" class="screen">
-          <div class="app-container">
-            <header class="main-header"><h2>Employee Hub</h2></header>
-            <div class="tabs">
-              <button type="button" class="tab-link active" id="tab-all-employees">
-                <i class="ph-duotone ph-users-three"></i> All Employees
+          <header class="main-header"><h2>Employee Hub</h2></header>
+          <div class="filter-bar">
+            <div class="filter-dropdown">
+              <button type="button" class="filter-btn" data-dropdown="skills-dropdown" aria-expanded="false" aria-controls="skills-dropdown">
+                <span class="btn-label"><i class="ph-duotone ph-sparkle" aria-hidden="true"></i> All Skills</span>
+                <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
               </button>
-              <button type="button" class="tab-link" id="tab-pending">
-                <i class="ph-duotone ph-seal-check"></i> Pending Verifications
-                <span class="notification-badge" id="pending-badge" hidden></span>
+              <div id="skills-dropdown" class="dropdown-content"></div>
+            </div>
+            <div class="filter-dropdown">
+              <button type="button" class="filter-btn" data-dropdown="dept-dropdown" aria-expanded="false" aria-controls="dept-dropdown">
+                <span class="btn-label"><i class="ph-duotone ph-buildings" aria-hidden="true"></i> All Departments</span>
+                <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
               </button>
+              <div id="dept-dropdown" class="dropdown-content"></div>
             </div>
-            <div id="allEmployees" class="hub-tab-content">
-
-              <div class="filter-bar">
-                <div class="filter-dropdown">
-                  <button type="button" class="filter-btn" data-dropdown="skills-dropdown" aria-expanded="false" aria-controls="skills-dropdown">
-                    <span class="btn-label"><i class="ph-duotone ph-sparkle" aria-hidden="true"></i> All Skills</span>
-                    <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
-                  </button>
-                  <div id="skills-dropdown" class="dropdown-content"></div>
-                </div>
-                <div class="filter-dropdown">
-                  <button type="button" class="filter-btn" data-dropdown="dept-dropdown" aria-expanded="false" aria-controls="dept-dropdown">
-                    <span class="btn-label"><i class="ph-duotone ph-buildings" aria-hidden="true"></i> All Departments</span>
-                    <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
-                  </button>
-                  <div id="dept-dropdown" class="dropdown-content"></div>
-                </div>
-                <div class="filter-dropdown">
-                  <button type="button" class="filter-btn" data-dropdown="avail-dropdown" aria-expanded="false" aria-controls="avail-dropdown">
-                    <span class="btn-label"><i class="ph-duotone ph-user-check" aria-hidden="true"></i> All Availability</span>
-                    <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
-                  </button>
-                  <div id="avail-dropdown" class="dropdown-content"></div>
-                </div>
-              </div>
-
-              <div class="employee-grid" id="employee-grid-container"></div>
+            <div class="filter-dropdown">
+              <button type="button" class="filter-btn" data-dropdown="avail-dropdown" aria-expanded="false" aria-controls="avail-dropdown">
+                <span class="btn-label"><i class="ph-duotone ph-user-check" aria-hidden="true"></i> All Availability</span>
+                <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
+              </button>
+              <div id="avail-dropdown" class="dropdown-content"></div>
             </div>
-            <div id="pending" class="hub-tab-content" hidden>
-              <div class="verification-table" role="region" aria-label="Pending certifications" tabindex="0">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>EMPLOYEE NAME</th>
-                      <th>CERTIFICATE/SKILL</th>
-                      <th>SUBMITTED DATE</th>
-                      <th>ATTACHMENT</th>
-                      <th>PM RATING (+pts)</th>
-                      <th>ACTIONS</th>
-                    </tr>
-                  </thead>
-                  <tbody id="pending-table-body">
+          </div>
+          <div class="employee-grid" id="employee-grid-container"></div>
+        </section>
 
-                  </tbody>
-                </table>
-              </div>
-            </div>
+        <section id="verifications-view" class="screen">
+          <header class="main-header"><h2>Pending Verifications</h2></header>
+          <div class="verification-table" role="region" aria-label="Pending certifications" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th>EMPLOYEE NAME</th>
+                  <th>CERTIFICATE/SKILL</th>
+                  <th>SUBMITTED DATE</th>
+                  <th>ATTACHMENT</th>
+                  <th>PM RATING (+pts)</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="pending-table-body">
+
+              </tbody>
+            </table>
           </div>
         </section>
 

@@ -8,8 +8,6 @@ const dropdowns = ['skills-dropdown', 'dept-dropdown', 'avail-dropdown'];
 let employees = [];
 
 export function initHub() {
-    byId('tab-all-employees').addEventListener('click', () => openTab('allEmployees'));
-    byId('tab-pending').addEventListener('click', () => openTab('pending'));
     byId('employee-grid-container').addEventListener('click', event => {
         const button = event.target.closest('[data-employee]');
         if (button) showEmployee(button.dataset.employee);
@@ -29,24 +27,8 @@ export function initHub() {
     for (const id of dropdowns) byId(id).addEventListener('change', handleFilterChange);
 }
 
-function openTab(name) {
-    for (const [tab, button] of [['allEmployees', 'tab-all-employees'], ['pending', 'tab-pending']]) {
-        byId(tab).hidden = tab !== name;
-        byId(button).classList.toggle('active', tab === name);
-        byId(button).setAttribute('aria-pressed', String(tab === name));
-    }
-    if (name === 'pending') loadRequests();
-    else loadEmployees();
-}
-
-export async function loadHubData() {
-    openTab('allEmployees');
-    // The badge is a hint. The Pending tab reports its own errors.
-    await API.getPendingRequests().then(requests => showPendingCount(requests.length), () => {});
-}
-
 // --- Employees ---
-async function loadEmployees() {
+export async function loadEmployees() {
     const grid = byId('employee-grid-container');
     showLoading(grid, 'Loading employees…');
     try {
@@ -130,7 +112,10 @@ function showPendingCount(count) {
     byId('pending-badge').hidden = !count;
 }
 
-async function loadRequests() {
+// The count in the sidebar is a hint. The Verifications screen reports its own errors.
+export const loadPendingCount = () => API.getPendingRequests().then(requests => showPendingCount(requests.length), () => {});
+
+export async function loadRequests() {
     const body = byId('pending-table-body');
     showLoading(body, 'Loading requests…');
     try {
