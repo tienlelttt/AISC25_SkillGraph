@@ -37,45 +37,36 @@ function renderSidebarProfile(employeeData) {
     }
 }
 
-const skillGroups = [
-    { label: 'Advanced', from: 4 },
-    { label: 'Proficient', from: 3 },
-    { label: 'Developing', from: 0 },
-];
-
 function renderSidebarSkills(skills) {
-    const items = skills.filter(skill => skill.skill_name)
-        .map(skill => ({ name: skill.skill_name, trend: Number(skill.trend) || 0, score: Number(skill.score) || 0 }));
+    const items = skills.filter(skill => skill.skill_name);
     document.getElementById('skills-count').textContent = items.length || '';
-    let rest = items;
-    document.getElementById('skills-list-container').innerHTML = skillGroups.map(({ label, from }) => {
-        const group = rest.filter(skill => skill.score >= from);
-        rest = rest.filter(skill => skill.score < from);
-        return group.length ? `<h4>${label}</h4><ul class="skill-levels">${group.map(renderSkillLevel).join('')}</ul>` : '';
-    }).join('') || '<p>No skills recorded yet.</p>';
+    document.getElementById('skills-list-container').innerHTML = items.length
+        ? `<ul class="skill-progress">${items.map(renderSkillLevel).join('')}</ul>` : '<p>No skills recorded yet.</p>';
 }
 
-function renderSkillLevel({ name, score, trend }) {
+function renderSkillLevel(skill) {
+    const score = Number(skill.score) || 0;
+    const trend = Number(skill.trend) || 0;
     return `
         <li>
-            <span class="skill-level-name">${escapeHtml(name)}
+            <span>${escapeHtml(skill.skill_name)}
                 ${trend > 0 ? `<span class="trend" title="Latest increase">+${escapeHtml(trend)}</span>` : ''}</span>
-            <span class="level-meter" style="--level: ${Math.min(score, 5)}" aria-hidden="true"></span>
-            <span class="skill-level-score">${Number.isInteger(score) ? score : score.toFixed(1)}<span class="visually-hidden"> of 5</span></span>
+            <span class="skill-score"><b>${score.toFixed(1)}</b> / 5</span>
+            <div class="progress-bar" aria-hidden="true"><div class="progress" style="width: ${Math.min(score, 5) * 20}%"></div></div>
         </li>`;
 }
 
 // === 2. CÁC HÀM RENDER CONTENT (Giữ nguyên) ===
 
-function renderProjectHistory(history, possessedSkills = []) {
+function renderProjectHistory(history) {
     if (!history.length) return '<div class="state"><i class="ph-duotone ph-tray" aria-hidden="true"></i><p>No project history yet.</p></div>';
-    return `<div class="history-list card">${history.map(project => `
-        <section class="history-project">
+    return `<div class="list-card card">${history.map(project => `
+        <section class="list-group">
             <header>
                 <h3>${escapeHtml(project.projectName)}</h3>
                 <span>${projectYears(project)}</span>
             </header>
-            ${project.tasksDone.map(task => renderHistoryTask(task, possessedSkills)).join('')}
+            ${project.tasksDone.map(renderHistoryTask).join('')}
         </section>`).join('')}</div>`;
 }
 
@@ -84,45 +75,24 @@ function projectYears({ pStartDate, pEndDate }) {
     return [...new Set(years)].join(' – ');
 }
 
-function renderHistoryTask(task, possessedSkills) {
+function renderHistoryTask(task) {
     const running = ['In-Progress', 'In Progress'].includes(task.status);
-    const skills = (task.skills || []).map(skill =>
-        `<span class="skill-tag ${possessedSkills.includes(skill) ? 'matched' : ''}">${escapeHtml(skill)}</span>`).join('');
+    const skills = (task.skills || []).map(skill => `<span class="skill-tag">${escapeHtml(skill)}</span>`).join('');
     return `
-        <details class="history-task">
+        <details class="list-item">
             <summary>
-                <span class="history-task-name">${escapeHtml(task.taskName || 'Unnamed task')} <span class="record-id" title="${escapeHtml(task.taskId)}">${escapeHtml(task.taskId)}</span></span>
+                <span class="list-name">${escapeHtml(task.taskName || 'Unnamed task')} <span class="record-id" title="${escapeHtml(task.taskId)}">${escapeHtml(task.taskId)}</span></span>
                 <span class="status-badge ${running ? 'in-progress' : 'completed'}">${escapeHtml(task.status)}${task.archived ? ' · Archived' : ''}</span>
                 <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
             </summary>
-            <dl>
+            <dl class="list-panel">
                 <dt>Required skills</dt>
-                <dd class="skill-tag-list">${skills || 'No specific skills required.'}</dd>
+                <dd>${skills || 'No specific skills required.'}</dd>
                 <dt>Feedback</dt>
                 <dd>${escapeHtml(task.feedback || 'No feedback yet.')}</dd>
             </dl>
         </details>`;
 }
-
-// =================================================================
-// === BẮT ĐẦU SỬA (GOM NHÓM VÀ SỬA HTML) ===
-// =================================================================
-
-/**
- * (HÀM TRỢ GIÚP) Gom nhóm một danh sách khóa học theo 'course.skill'
- */
-function _groupCoursesBySkill(courseList) {
-    const groups = {};
-    courseList.forEach(course => {
-        const skill = course.skill;
-        if (!groups[skill]) {
-            groups[skill] = [];
-        }
-        groups[skill].push(course);
-    });
-    return Object.values(groups);
-}
-
 
 /* ================================================================== */
 /* === BẮT ĐẦU: KHỐI CODE LEARNING PATH MỚI (THAY THẾ HÀM CŨ) === */
@@ -148,7 +118,7 @@ function _renderMentorsList(mentors) {
                 </div>
                 <div class="mentor-email">${escapeHtml(mentor.mentorEmail)}</div>
             </div>
-            <a class="contact-btn" href="mailto:${escapeHtml(encodeURIComponent(mentor.mentorEmail || ''))}">
+            <a class="btn btn-primary" href="mailto:${escapeHtml(encodeURIComponent(mentor.mentorEmail || ''))}">
                 <i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i>
                 Contact
             </a>
@@ -164,7 +134,7 @@ function renderCourseLink(course) {
     if (!course.url) return '<span class="course-link-unavailable">Link unavailable</span>';
     const labels = { course: 'Open course', search: 'Find course', catalog: 'Browse catalog', resource: 'Open resource' };
     const label = labels[course.linkKind] || 'Open';
-    return `<a class="contact-btn" href="${escapeHtml(course.url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+    return `<a class="btn btn-primary" href="${escapeHtml(course.url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 }
 
 function _renderLmsCourses(courses) {

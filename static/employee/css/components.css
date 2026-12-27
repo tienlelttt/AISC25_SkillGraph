@@ -4,26 +4,3 @@
 .sidebar > .card:last-child {
     margin-bottom: 0;
 }
-
-hr.divider {
-    border: none;
-    border-top: 1px solid var(--border-color);
-    margin: 20px 0;
-}
-
-/* Thẻ Tag (ví dụ: Python, React) */
-.skill-tag {
-    background-color: var(--primary-light);
-    color: var(--primary-color);
-    padding: 4px 10px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 500;
-}
-
-/* Sửa: Thêm style cho skill đã có */
-.skill-tag.matched {
-    background-color: var(--green-light);
-    color: var(--green-dark);
-    font-weight: 600;
-}

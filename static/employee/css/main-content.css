@@ -1,22 +1,20 @@
 
 /* === HẾT PHẦN SỬA LỖI VIỀN TAB === */
 
-.skill-tag-list { display: flex; flex-wrap: wrap; gap: .4rem; }
-
-/* Project history: one surface, a heading per project, one row per task. */
-.history-list.card { margin: 0; padding: .35rem 0; overflow: hidden; }
-.history-project + .history-project { border-top: 1px solid var(--sg-line); }
-.history-project > header {
+/* One surface for the history and the learning path: a heading per group, one row per item, details on click. */
+.list-card.card { margin: 0; padding: .35rem 0; overflow: hidden; }
+.list-group { padding-bottom: .5rem; }
+.list-group + .list-group { border-top: 1px solid var(--sg-line); }
+.list-group > header {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
     padding: .9rem 1.25rem .4rem;
 }
-.history-project h3 { font-size: 15px; overflow-wrap: anywhere; }
-.history-project > header span { color: var(--sg-muted); font-size: 13px; white-space: nowrap; }
-.history-project { padding-bottom: .5rem; }
-.history-task summary {
+.list-group h3 { font-size: 15px; overflow-wrap: anywhere; }
+.list-group > header span { color: var(--sg-muted); font-size: 13px; white-space: nowrap; }
+.list-item summary {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
@@ -28,28 +26,26 @@
     cursor: pointer;
     transition: background-color .15s;
 }
-.history-task summary::-webkit-details-marker { display: none; }
-.history-task summary:hover, .history-task[open] summary { background: #f5f9ff; }
-.history-task summary:focus-visible { outline-offset: -3px; }
-.history-task summary i { color: var(--sg-muted); font-size: 16px; transition: transform .2s; }
-.history-task[open] summary i { transform: rotate(180deg); }
-.history-task-name { overflow-wrap: anywhere; }
-.history-task-name .record-id { margin-left: .35rem; }
-.history-task dl {
+.list-item summary::-webkit-details-marker { display: none; }
+.list-item summary:hover { background: #f5f9ff; }
+.list-item summary:focus-visible { outline-offset: -3px; }
+.list-item summary i { color: var(--sg-muted); font-size: 16px; transition: transform .2s; }
+.list-item[open] summary i { transform: rotate(180deg); }
+.list-name { overflow-wrap: anywhere; }
+.list-name small { display: block; color: var(--sg-muted); font-size: 12px; }
+.list-name .record-id { margin-left: .35rem; }
+/* Two short lines under the task, no box. */
+.list-panel {
     display: grid;
-    grid-template-columns: 8rem minmax(0, 1fr);
-    gap: .6rem 1rem;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    gap: .5rem 1rem;
     margin: 0;
-    padding: .75rem 1.25rem 1rem;
-    background: #f5f9ff;
-    font-size: 14px;
+    padding: .15rem 1.25rem .9rem;
+    font-size: 13px;
 }
-.history-task dt { color: var(--sg-muted); }
-.history-task dd { margin: 0; overflow-wrap: anywhere; }
-@media (max-width: 580px) {
-    .history-task dl { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
-    .history-task dd + dt { margin-top: .5rem; }
-}
+.list-panel dt { color: var(--sg-muted); }
+.list-panel dd { display: flex; flex-wrap: wrap; gap: .35rem; min-width: 0; margin: 0; overflow-wrap: anywhere; }
 
 /* ================================================================== */
 /* === BẮT ĐẦU: CSS CHO LEARNING PATH MỚI (ĐÃ ĐỒNG BỘ VAR) === */
@@ -114,18 +110,22 @@
 }
 
 /* Thanh màu theo độ ưu tiên */
+/* Fills the card so the stripe follows its rounded corners. */
 .priority-indicator {
-    width: 6px;
-    flex-shrink: 0;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, currentColor 6px, transparent 0);
+    pointer-events: none;
 }
 .priority-high .priority-indicator {
-    background: var(--red-dark);
+    color: var(--red-dark);
 }
 .priority-medium .priority-indicator {
-    background: var(--orange-dark); /* Dùng màu cam */
+    color: var(--orange-dark); /* Dùng màu cam */
 }
 .priority-low .priority-indicator {
-    background: var(--green-dark);
+    color: var(--green-dark);
 }
 
 .skill-card:hover {
@@ -135,14 +135,13 @@
 
 .skill-content {
     flex: 1;
-    padding: 20px;
+    padding: 16px 20px 16px 26px;
 }
 
 .skill-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 12px;
 }
 
 .skill-name {
@@ -328,11 +327,13 @@
     color: var(--text-color);
     margin-bottom: 2px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 2px 8px;
 }
 
 .mentor-level-badge {
+    white-space: nowrap;
     font-size: 0.7rem; /* 11.2px */
     font-weight: 600;
     padding: 2px 6px;
@@ -348,12 +349,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
-.contact-btn i {
-    font-size: 14px;
-    margin-right: 0;
-    top: 0;
-}
-
 .course-meta {
     display: flex;
     flex-wrap: wrap;

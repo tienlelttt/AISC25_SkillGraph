@@ -43,27 +43,25 @@
     <div class="app-container">
         <aside class="sidebar">
             <div class="profile-card card">
-                <div class="profile-avatar" id="profile-avatar">...</div>
-                <h2 id="profile-name">…</h2>
-                <p class="profile-title" id="profile-title">...</p>
-                <span class="status-badge" id="profile-status">...</span>
-
-                <hr class="divider">
-
-                <div class="profile-details">
-                    <div><strong>Employee ID:</strong> <span id="profile-id">...</span></div>
-                    <div><strong>Email:</strong> <span id="profile-email">...</span></div>
-                    <div><strong>Department:</strong> <span id="profile-department">...</span></div>
-                    <div><strong>Experience:</strong> <span id="profile-experience">...</span></div>
-
-                    <div class="profile-certifications">
-                        <strong>Certifications:</strong>
-                        <ul id="profile-certifications-list">
-                        </ul>
+                <header>
+                    <div class="profile-avatar" id="profile-avatar" aria-hidden="true"></div>
+                    <div>
+                        <h2 id="profile-name">…</h2>
+                        <p id="profile-title"></p>
                     </div>
-                </div>
-
-                <button id="open-certification" type="button" class="btn btn-primary btn-full-width">Submit certification</button>
+                </header>
+                <dl class="profile-details">
+                    <div><dt>Status</dt><dd><span class="status-badge" id="profile-status">…</span></dd></div>
+                    <div><dt>Employee ID</dt><dd id="profile-id"></dd></div>
+                    <div><dt>Email</dt><dd id="profile-email"></dd></div>
+                    <div><dt>Department</dt><dd id="profile-department"></dd></div>
+                    <div><dt>Experience</dt><dd id="profile-experience"></dd></div>
+                </dl>
+                <section class="profile-certifications" aria-labelledby="certifications-title">
+                    <h3 id="certifications-title">Certifications</h3>
+                    <ul id="profile-certifications-list"></ul>
+                    <button id="open-certification" type="button" class="btn btn-primary">Submit certification</button>
+                </section>
             </div>
 
             <div class="skills-card card">

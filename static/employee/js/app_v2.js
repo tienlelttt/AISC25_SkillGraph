@@ -78,10 +78,8 @@ async function start() {
     initNotifications(account.personId);
 
     const id = account.personId;
-    let skills;
     try {
-        const [profile, result] = await Promise.all([fetchEmployeeData(id), fetchSkillsData(id)]);
-        skills = result;
+        const [profile, skills] = await Promise.all([fetchEmployeeData(id), fetchSkillsData(id)]);
         renderSidebarProfile(profile);
         renderSidebarSkills(skills);
     } catch (error) {
@@ -89,9 +87,8 @@ async function start() {
         return;
     }
 
-    const owned = skills.map(skill => skill.skill_name);
     const views = {
-        history: { fetch: fetchProjectHistory, render: data => renderProjectHistory(data, owned) },
+        history: { fetch: fetchProjectHistory, render: renderProjectHistory },
         learning: { fetch: fetchLearningPath, render: renderLearningPath },
     };
     const requests = new Map();

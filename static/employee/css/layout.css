@@ -12,7 +12,7 @@
 }
 .app-header .brand { margin-right: auto; font-size: 1.35rem; }
 .header-user { display: flex; align-items: center; gap: .65rem; margin-right: .5rem; }
-.notification-button { position: relative; padding: 0; width: 44px; }
+.notification-button { position: relative; padding: 0; width: var(--sg-control-height); }
 .notification-button .notification-badge { position: absolute; top: -6px; right: -6px; }
 .notification-panel {
     position: fixed;
@@ -43,12 +43,8 @@
     padding: clamp(1rem, 3vw, 2rem);
 }
 .sidebar, .main-content { min-inline-size: 0; }
-.profile-details, .mentor-info, .course-info {
-    min-inline-size: 0;
-    overflow-wrap: anywhere;
-}
-.tabs-nav { position: sticky; top: 4.9rem; z-index: 10; margin-bottom: 1.25rem; }
-.tab-item { flex: 1; }
+.mentor-info, .course-info { min-inline-size: 0; overflow-wrap: anywhere; }
+.tabs-nav { margin-bottom: 1rem; }
 
 @media (max-width: 900px) {
     .app-container { grid-template-columns: minmax(0, 1fr); }
@@ -89,25 +85,24 @@
 }
 .action-menu { position: relative; flex-shrink: 0; }
 .employee-page .menu-toggle {
-    width: 44px;
-    height: 44px;
+    width: var(--sg-control-height);
+    height: var(--sg-control-height);
     display: grid;
     place-items: center;
     border: 1px solid var(--sg-line);
-    border-radius: .5rem;
+    border-radius: var(--sg-radius-control);
     background: var(--sg-surface);
     color: var(--sg-ink);
 }
 .menu-toggle i { margin: 0; }
 .employee-page .menu-item {
     width: 100%;
-    min-height: 44px;
+    min-height: var(--sg-control-height);
     text-align: left;
     border: 0;
     background: transparent;
     color: var(--sg-ink);
 }
-.employee-page input:focus-visible,
 .employee-page .menu-toggle:focus-visible,
 .employee-page .tab-item:focus-visible {
     outline: 3px solid var(--sg-focus);
