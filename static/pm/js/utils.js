@@ -11,6 +11,8 @@ export const formatYMDtoDMY = (ymd) => {
     return `${parts[2]}/${parts[1]}/${parts[0]}`; // dd/mm/yyyy
 };
 
+export const formatMoney = value => Number(value).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+
 export const getInitials = (fullName) => {
     if (!fullName) return "??";
     const parts = fullName.split(' ');

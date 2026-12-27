@@ -175,7 +175,11 @@ export async function openTaskDetailsReadView(taskId, taskName) {
                             </div>
                         </div>
                         <span class="match-score ${scoreClass}">${m.skillMatch == null ? '—' : m.skillMatch + '% Match'}</span>
+                        ${running ? `<button type="button" class="btn btn-secondary replace-member-btn" data-id="${escapeHtml(m.employeeId)}" data-name="${escapeHtml(m.fullName)}">Replace</button>` : ''}
                     </div>`;
+            });
+            teamList.querySelectorAll('.replace-member-btn').forEach(button => {
+                button.addEventListener('click', () => showReplacements(button, taskId, taskName));
             });
         } else {
             teamList.innerHTML = "<p class='text-gray-500 italic'>Chưa có team được gán.</p>";
@@ -273,6 +277,41 @@ export async function openTaskDetailsReadView(taskId, taskName) {
     } finally {
         loader.style.display = "none";
         content.classList.remove("hidden-by-loader");
+    }
+}
+
+// --- Replace a member while the task is running ---
+async function showReplacements(button, taskId, taskName) {
+    const { id, name } = button.dataset;
+    const item = button.closest('.team-member-item');
+    document.querySelector('.replace-panel')?.remove();
+    button.disabled = true;
+    try {
+        const options = await API.getReplacements(taskId, id);
+        const panel = document.createElement('div');
+        panel.className = 'replace-panel';
+        panel.innerHTML = options.length ? `
+            <label for="replacement">Replace ${escapeHtml(name)} with</label>
+            <select id="replacement">${options.map(option =>
+                `<option value="${escapeHtml(option.employeeId)}">${escapeHtml(option.fullName)} · ${option.skillMatch}% match · $${escapeHtml(option.costPerHour)}/hr</option>`).join('')}</select>
+            <button type="button" class="btn btn-primary">Replace</button>` : `
+            <p role="status">Không có nhân viên nào đủ kỹ năng và còn công suất cho các ngày còn lại.</p>`;
+        item.after(panel);
+        panel.querySelector('select')?.focus();
+        panel.querySelector('button')?.addEventListener('click', async event => {
+            event.currentTarget.disabled = true;
+            try {
+                await API.replaceMember(taskId, id, panel.querySelector('select').value);
+                await openTaskDetailsReadView(taskId, taskName);
+            } catch (error) {
+                alert(error.message);
+                panel.remove();
+            }
+        });
+    } catch (error) {
+        alert(error.message);
+    } finally {
+        button.disabled = false;
     }
 }
 

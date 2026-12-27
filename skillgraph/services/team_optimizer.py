@@ -23,7 +23,7 @@ TOLERANCE = 1e-7
 STRATEGIES = ("coverage_team", "cost_effective_team", "balanced_team")
 
 
-def get_task_requirements_and_candidates(task_id, driver=None, *, tx=None, employee_ids=None):
+def get_task_requirements_and_candidates(task_id, driver=None, *, tx=None, employee_ids=None, schedule=None):
     if tx is None:
         with driver.session(database=DATABASE) as session:
             return session.execute_read(
@@ -56,7 +56,7 @@ def get_task_requirements_and_candidates(task_id, driver=None, *, tx=None, emplo
     people = tx.run(
         """
         MATCH (p:Person)-[h:HAS_SKILL]->(s:Skill)
-        WHERE p.personId IS NOT NULL AND ($ids IS NULL OR p.personId IN $ids)
+        WHERE p.personId IS NOT NULL AND p.deactivatedAt IS NULL AND ($ids IS NULL OR p.personId IN $ids)
         OPTIONAL MATCH (s)-[e:IS_EQUIVALENT_TO]->(target:Skill)
         WHERE toLower(coalesce(target.skill_name, target.skillName)) IN $targets
         WITH p, h, s, e, target
@@ -76,7 +76,7 @@ def get_task_requirements_and_candidates(task_id, driver=None, *, tx=None, emplo
         ids=employee_ids,
         targets=targets,
     ).data()
-    schedule = Schedule.from_values(
+    schedule = schedule or Schedule.from_values(
         data["start_date"], data["end_date"], data["workload_hours"], data["team_size"]
     )
     conflicts = employees_over_capacity(tx, [person["person_id"] for person in people], schedule, task_id)
@@ -249,6 +249,10 @@ def solve_team_optimization_milp(data, team_size=1, alpha=0.6, max_skills_per_pe
     return results
 
 
+def estimate_cost(team, workload_hours):
+    return round(team["total_cost_per_hour"] * workload_hours / len(team["team_ids"]), 2)
+
+
 def save_recommendations_to_neo4j(task_id, workload_hours, results, driver, revision):
     recommendations = []
     for key in STRATEGIES:
@@ -257,7 +261,7 @@ def save_recommendations_to_neo4j(task_id, workload_hours, results, driver, revi
             recommendations.append({
                 **result,
                 "strategy": key.removesuffix("_team"),
-                "total_cost_estimate": round(result["total_cost_per_hour"] * workload_hours / len(result["team_ids"]), 2),
+                "total_cost_estimate": estimate_cost(result, workload_hours),
             })
 
     def write(tx):

@@ -269,6 +269,14 @@ def test_capacity_counts_working_days():
     assert not fits_capacity(book(9, 9, 1), [book(9, 10, 16)], 40)
 
 
+def test_remaining_schedule_keeps_the_daily_load():
+    week = Schedule(date(2027, 1, 4), date(2027, 1, 8), 40, 1)
+    assert week.remaining(date(2027, 1, 1)) == week
+    rest = week.remaining(date(2027, 1, 7))
+    assert (rest.start, rest.hours, rest.hours_per_person_day) == (date(2027, 1, 7), 16, 8)
+    assert week.remaining(date(2027, 1, 9)) is None
+
+
 def test_displayed_availability_matches_assignment_rule(graph_clients):
     pm, _, person = graph_clients
     start = date.today() - timedelta(days=3)
@@ -620,6 +628,71 @@ def test_admin_imports_csv(graph_clients, admin_client):
     assert send(head.encode()).status_code == 422
     assert send(good).status_code == 200
     assert pid in {row["personId"] for row in admin.get("/api/admin/employees").json()}
+
+
+def test_task_rules_and_budget_warning(graph_clients, admin_client):
+    pm, _, person = graph_clients
+    member = add_test_employee(admin_client, person["skill"], costPerHour=10)
+    project = create_test_project(pm, budget=100)
+    outside = {"taskName": "Late", "startDate": "2027-01-30", "endDate": "2027-02-01"}
+    assert pm.post(f"/api/project/{project}/addTask", json=outside).status_code == 422
+    _, first = add_test_task(pm, project, person["skill"], hours=8)
+    _, second = add_test_task(pm, project, person["skill"], start="2027-01-11", end="2027-01-15", hours=3)
+    assert pm.put(first, json=outside).status_code == 422
+    members = {"employee_ids": [member["personId"]]}
+
+    assert pm.post(first + "/assign_team", json=members).status_code == 200
+    teams = pm.post(second + "/recommend_teams").json()
+    # 8 hours at 10 USD are committed, so 3 more hours at 10 USD or more exceed the budget of 100 USD.
+    assert teams
+    for team in teams:
+        projected = 80 + team["estimatedCost"]
+        assert team["budgetWarning"] == ({"budget": 100, "projected": projected} if projected > 100 else None)
+    assert any(team["budgetWarning"] for team in teams)
+    assert pm.post(second + "/assign_team", json=members).status_code == 200
+
+    assert pm.post(first + "/complete").status_code == 200
+    edit = {"taskName": "Changed", "startDate": "2027-01-04", "endDate": "2027-01-05"}
+    assert pm.put(first, json=edit).status_code == 409
+    assert pm.delete(f"/api/project/{project}").status_code == 200
+
+
+def test_replacing_a_member_moves_the_remaining_work(graph_clients, admin_client):
+    pm, _, person = graph_clients
+    leaving, joining, busy = (add_test_employee(admin_client, person["skill"])["personId"] for _ in range(3))
+    start, end = date.today() - timedelta(days=7), date.today() + timedelta(days=13)
+    project = create_test_project(pm, start.isoformat(), end.isoformat())
+    days = Schedule(start, end, 0, 1).workdays
+    dates = {"start": start.isoformat(), "end": end.isoformat(), "hours": days * 8}
+    task_id, task = add_test_task(pm, project, person["skill"], **dates)
+    _, other = add_test_task(pm, project, person["skill"], **dates)
+    change = {"leavingId": leaving, "joiningId": joining}
+    assert pm.post(task + "/replace_member", json=change).status_code == 409
+    assert pm.post(task + "/assign_team", json={"employee_ids": [leaving]}).status_code == 200
+    assert pm.post(other + "/assign_team", json={"employee_ids": [busy]}).status_code == 200
+
+    options = {row["employeeId"] for row in pm.get(f"{task}/replacements/{leaving}").json()}
+    assert joining in options and not options & {leaving, busy}
+    assert pm.post(task + "/replace_member", json={**change, "joiningId": busy}).status_code == 409
+    replaced = pm.post(task + "/replace_member", json=change)
+    assert replaced.status_code == 200, replaced.text
+    team = pm.get(task + "/details_view").json()["assignedTeam"]
+    assert [member["employeeId"] for member in team] == [joining]
+
+    def percent(pid):
+        return next(row["availabilityPercent"] for row in pm.get("/api/employees").json() if row["personId"] == pid)
+
+    assert (percent(leaving), percent(joining)) == (100, 0)
+    assert pm.post(task + "/complete").status_code == 200
+
+    def level(pid):
+        rows = pm.get(f"/api/v1/employees/{pid}/skills").json()
+        return next(row["score"] for row in rows if row["skill_name"] == person["skill"])
+
+    assert (level(leaving), level(joining)) == (3, pytest.approx(3.3))
+    past = pm.get(f"/api/v1/employees/{leaving}/project-history").json()[0]["tasksDone"]
+    assert [(item["taskId"], item["status"]) for item in past] == [(task_id, "Left team")]
+    assert pm.delete(f"/api/project/{project}").status_code == 200
 
 
 def test_projects_without_a_manager_get_one(graph_clients):

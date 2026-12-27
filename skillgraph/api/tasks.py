@@ -2,7 +2,14 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 
 from skillgraph.api.auth import Driver, require_owner, require_pm
 from skillgraph.config import DATABASE
-from skillgraph.schemas import AddTaskRequest, AssignTeamRequest, ChatAnalyzeRequest, SaveSkillsBulkRequest, SkillBulkItem
+from skillgraph.schemas import (
+    AddTaskRequest,
+    AssignTeamRequest,
+    ChatAnalyzeRequest,
+    ReplaceMemberRequest,
+    SaveSkillsBulkRequest,
+    SkillBulkItem,
+)
 from skillgraph.services.capacity import Schedule
 from skillgraph.services.skill_analysis import ONTOLOGY, analyze_skills
 from skillgraph.services.task_service import (
@@ -11,8 +18,11 @@ from skillgraph.services.task_service import (
     assign_team,
     check_project_dates,
     complete_task,
+    find_replacements,
     invalidate_recommendations,
     lock_task,
+    project_costs,
+    replace_member,
     replace_task_skills,
     require_planning,
     validate_schedule_change,
@@ -20,6 +30,7 @@ from skillgraph.services.task_service import (
 )
 from skillgraph.services.team_optimizer import (
     calculate_final_match_score,
+    estimate_cost,
     get_task_requirements_and_candidates,
     save_recommendations_to_neo4j,
     solve_team_optimization_milp,
@@ -138,6 +149,9 @@ def recommend_teams(task_id: str, request: Request, driver: Driver):
     if "error" in results:
         raise HTTPException(422, results["error"])
 
+    with driver.session(database=DATABASE) as session:
+        projects = project_costs(session, task_id)
+
     members = {}
     for candidate in data["candidates"]:
         employee_id = candidate["person_id"]
@@ -151,11 +165,17 @@ def recommend_teams(task_id: str, request: Request, driver: Driver):
     for key, name, description in STRATEGIES:
         result = results.get(key, {})
         if "team_ids" in result:
+            estimate = estimate_cost(result, data["workload_hours"])
+            over = [row for row in projects if row["committed"] + estimate > row["budget"]]
             teams.append({
                 "teamName": name,
                 "teamSize": len(result["team_ids"]),
                 "skillMatch": result["match_score"],
                 "cost": f"${result['total_cost_per_hour']:,.2f}/hr",
+                "estimatedCost": estimate,
+                "budgetWarning": over and {
+                    "budget": over[0]["budget"], "projected": round(over[0]["committed"] + estimate, 2),
+                } or None,
                 "description": description,
                 "members": [members[person_id] for person_id in result["team_ids"]],
             })
@@ -170,6 +190,19 @@ def handle_assign_team(task_id: str, req: AssignTeamRequest, driver: Driver):
     with driver.session(database=DATABASE) as session:
         session.execute_write(assign_team, task_id, req.employee_ids)
     return {"message": "Team assigned."}
+
+
+@router.get("/task/{task_id}/replacements/{employee_id}")
+def get_replacements(task_id: str, employee_id: str, driver: Driver):
+    with driver.session(database=DATABASE) as session:
+        return session.execute_read(find_replacements, task_id, employee_id)
+
+
+@router.post("/task/{task_id}/replace_member")
+def handle_replace_member(task_id: str, req: ReplaceMemberRequest, driver: Driver, account=Depends(require_pm)):
+    with driver.session(database=DATABASE) as session:
+        session.execute_write(replace_member, task_id, req.leavingId, req.joiningId, account["email"])
+    return {"message": "Team member replaced."}
 
 
 @router.post("/task/{task_id}/complete")

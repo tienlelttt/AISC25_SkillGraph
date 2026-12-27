@@ -40,6 +40,16 @@ class Schedule:
         # A task scheduled only on a weekend uses its calendar days.
         return self.hours / self.team_size / (self.workdays or (self.end - self.start).days + 1)
 
+    def remaining(self, day):
+        """The part from `day` on at the same daily load, or None once the schedule has ended."""
+        if day <= self.start:
+            return self
+        if day > self.end:
+            return None
+        rest = Schedule(day, self.end, 0, self.team_size)
+        days = rest.workdays if self.workdays else (self.end - day).days + 1
+        return Schedule(day, self.end, self.hours_per_person_day * self.team_size * days, self.team_size)
+
 
 def next_workday(day):
     return day + timedelta(days=7 - day.weekday() if day.weekday() >= WORKDAYS_PER_WEEK else 0)
@@ -73,17 +83,17 @@ def employees_over_capacity(tx, employee_ids, schedule, task_id):
         """
         MATCH (p:Person)
         WHERE p.personId IN $ids
-        OPTIONAL MATCH (p)-[:WORK_ON|WORKED_ON]->(active:Task)
+        OPTIONAL MATCH (p)-[w:WORK_ON|WORKED_ON]->(active:Task)
         WHERE active.taskId <> $task_id
           AND active.archivedAt IS NULL
           AND active.status IN ['In-Progress', 'In Progress']
           AND active.tStartDate <= $end AND active.tEndDate >= $start
-        WITH DISTINCT p, active
+        WITH p, active, max(w.joinedDate) AS joined
         RETURN p.personId AS id, coalesce(toFloat(p.capacity), $default_capacity) AS capacity,
                coalesce(toFloat(p.available), 100.0) AS availability,
                collect(CASE WHEN active IS NOT NULL THEN {
                    start: active.tStartDate, end: active.tEndDate,
-                   hours: active.workloadHours, team_size: active.teamSize
+                   hours: active.workloadHours, team_size: active.teamSize, joined: joined
                } END) AS bookings
         """,
         ids=employee_ids, task_id=task_id, start=schedule.start, end=schedule.end,
@@ -91,7 +101,14 @@ def employees_over_capacity(tx, employee_ids, schedule, task_id):
     )
     conflicts = set(employee_ids)
     for row in rows:
-        bookings = [Schedule.from_values(**booking) for booking in row["bookings"]]
+        bookings = []
+        for booking in row["bookings"]:
+            joined = booking.pop("joined")
+            whole = Schedule.from_values(**booking)
+            # A replacement member is only booked from the day they joined.
+            part = whole.remaining(joined.to_native()) if whole and joined else whole
+            if part or not whole:
+                bookings.append(part)
         if all(bookings) and fits_capacity(schedule, bookings, row["capacity"], row["availability"]):
             conflicts.remove(row["id"])
     return conflicts
