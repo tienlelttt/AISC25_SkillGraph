@@ -615,6 +615,54 @@ def test_projects_belong_to_one_manager(graph_clients, admin_client):
     assert other.delete(f"/api/project/{project}").status_code == 200
 
 
+def test_admin_manages_employees_and_accounts(graph_clients, admin_client):
+    pm, _, person = graph_clients
+    admin = admin_client
+    employee = add_test_employee(admin, person["skill"])
+    pid, path = employee["personId"], f"/api/admin/employees/{employee['personId']}"
+    assert admin.post("/api/admin/employees", json=employee).status_code == 409
+    password = secrets.token_urlsafe(24)
+    account = {"email": employee["gmail"], "password": password, "role": "Employee", "personId": pid}
+    assert admin.post("/api/admin/accounts", json={**account, "email": "wrong@example.test"}).status_code == 422
+    assert admin.post("/api/admin/accounts", json=account).status_code == 200
+
+    # The sign-in email follows the profile, and an empty field is cleared.
+    email = "new-" + employee["gmail"]
+    changed = {"personName": "Renamed", "gmail": email, "costPerHour": 12, "position": None}
+    assert admin.put(path, json=changed).status_code == 200
+    row = next(item for item in admin.get("/api/admin/employees").json() if item["personId"] == pid)
+    assert (row["personName"], row["position"], row["capacity"], row["hasAccount"]) == ("Renamed", None, 40, True)
+
+    worker = TestClient(app)
+    assert sign_in(worker, email, password).status_code == 200
+    lock = {"email": email, "locked": True}
+    assert admin.put("/api/admin/accounts/status", json=lock).status_code == 200
+    assert worker.get("/api/v1/session").status_code == 401
+    assert sign_in(worker, email, password).status_code == 401
+    assert admin.put("/api/admin/accounts/status", json={**lock, "locked": False}).status_code == 200
+    password = secrets.token_urlsafe(24)
+    assert admin.put("/api/admin/accounts/password", json={"email": email, "password": password}).status_code == 200
+    assert sign_in(worker, email, password).status_code == 200
+
+    project = create_test_project(pm)
+    _, task = add_test_task(pm, project, person["skill"])
+    members = {"employee_ids": [pid]}
+    assert pm.post(task + "/assign_team", json=members).status_code == 200
+    busy = admin.put(path + "/status", json={"active": False})
+    assert busy.status_code == 409 and "Regression task" in busy.json()["message"]
+    assert pm.post(task + "/complete").status_code == 200
+    assert admin.put(path + "/status", json={"active": False}).status_code == 200
+    assert worker.get("/api/v1/session").status_code == 401
+    assert admin.put("/api/admin/accounts/status", json={**lock, "locked": False}).status_code == 409
+    assert pid not in {row["personId"] for row in pm.get("/api/employees").json()}
+    _, later = add_test_task(pm, project, person["skill"])
+    assert pm.post(later + "/assign_team", json=members).status_code == 409
+    assert pm.delete(f"/api/project/{project}").status_code == 200
+
+    own = admin.get("/api/v1/session").json()["personId"]
+    assert admin.put("/api/admin/accounts/status", json={"email": own, "locked": True}).status_code == 409
+
+
 def test_admin_imports_csv(graph_clients, admin_client):
     admin, pid = admin_client, f"QA-{secrets.token_hex(4)}"
     head = "personId,personName,gmail,costPerHour\n"
@@ -693,6 +741,30 @@ def test_replacing_a_member_moves_the_remaining_work(graph_clients, admin_client
     past = pm.get(f"/api/v1/employees/{leaving}/project-history").json()[0]["tasksDone"]
     assert [(item["taskId"], item["status"]) for item in past] == [(task_id, "Left team")]
     assert pm.delete(f"/api/project/{project}").status_code == 200
+
+
+def test_zero_point_approval_adds_no_skill(graph_clients):
+    pm, employee, person = graph_clients
+    with create_driver() as driver, driver.session(database=DATABASE) as session:
+        missing = session.run(
+            """
+            MATCH (p:Person {personId: $id}), (s:Skill)
+            WHERE s.skill_name IS NOT NULL AND NOT EXISTS { (p)-[:HAS_SKILL]->(s) }
+            RETURN s.skill_name LIMIT 1
+            """,
+            id=person["id"],
+        ).single().value()
+    name = f"Attendance {secrets.token_hex(4)}"
+    sent = employee.post(
+        "/api/request-certification", data={"certName": name},
+        files={"evidence": ("qa.pdf", b"%PDF-1.4\n%%EOF", "application/pdf")},
+    )
+    decision = {"requestId": sent.json()["requestId"], "action": "Approve", "points": 0, "targetSkill": missing}
+    assert pm.post("/api/process-request", json=decision).status_code == 200
+    profile = f"/api/v1/employees/{person['id']}"
+    assert missing not in {row["skill_name"] for row in employee.get(profile + "/skills").json()}
+    assert name in employee.get(profile).text
+    assert "được cộng" not in employee.post(f"/api/notifications/{person['id']}").json()[0]["message"]
 
 
 def test_projects_without_a_manager_get_one(graph_clients):

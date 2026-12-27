@@ -45,7 +45,7 @@ def get_filters(driver: Driver):
                 RETURN collect(DISTINCT coalesce(s.skill_name, s.skillName)) AS skills
             }
             CALL () {
-                MATCH (p:Person)
+                MATCH (p:Person) WHERE p.deactivatedAt IS NULL
                 RETURN collect(DISTINCT p.department) AS departments
             }
             RETURN skills, departments
@@ -63,7 +63,7 @@ def get_employees(driver: Driver):
     with driver.session(database=DATABASE) as session:
         return session.run(
             f"""
-            MATCH (p:Person)
+            MATCH (p:Person) WHERE p.deactivatedAt IS NULL
             {AVAILABILITY}
             OPTIONAL MATCH (p)-[h:HAS_SKILL]->(s:Skill)
             WITH p, s, availability, max(h.levelSkill) AS level
