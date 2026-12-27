@@ -41,19 +41,21 @@ def get_skills_for_api(employee_id: str, driver):
         ).data()
 
 
-def get_history_for_api(employee_id: str, driver):
+def get_history_for_api(employee_id: str, driver, manager=None):
     with driver.session(database=DATABASE) as session:
         return session.run(
             """
-            MATCH (:Person {personId: $id})-[w:WORK_ON|WORKED_ON]->(t:Task)
+            MATCH (:Person {personId: $id})-[w:WORK_ON|WORKED_ON|LEFT_TASK]->(t:Task)
             WHERE t.status IN ['In-Progress', 'In Progress', 'Completed']
-            WITH t, max(w.feedback) AS feedback
+            WITH t, max(w.feedback) AS feedback,
+                 CASE WHEN 'LEFT_TASK' IN collect(type(w)) THEN 'Left team' ELSE t.status END AS status
             MATCH (p:Project)-[:CONTAIN_TASK]->(t)
+            WHERE $manager IS NULL OR EXISTS { (:Account {email: $manager})-[:MANAGES]->(p) }
             OPTIONAL MATCH (t)-[:REQUIRES]->(s:Skill)
-            WITH p, t, feedback, collect(DISTINCT coalesce(s.skill_name, s.skillName)) AS skills
+            WITH p, t, feedback, status, collect(DISTINCT coalesce(s.skill_name, s.skillName)) AS skills
             ORDER BY t.tStartDate, t.taskId
             WITH p, collect({
-                taskId: t.taskId, taskName: t.taskName, status: t.status,
+                taskId: t.taskId, taskName: t.taskName, status: status,
                 feedback: feedback, skills: skills,
                 archived: t.archivedAt IS NOT NULL OR p.archivedAt IS NOT NULL
             }) AS tasksDone
@@ -64,7 +66,7 @@ def get_history_for_api(employee_id: str, driver):
                         ELSE 'Completed' END AS projectStatus, tasksDone
             ORDER BY projectStatus DESC, pEndDate DESC, projectName
             """,
-            id=employee_id,
+            id=employee_id, manager=manager,
         ).data()
 
 

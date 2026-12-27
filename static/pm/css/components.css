@@ -18,6 +18,8 @@
   text-decoration: none;
 }
 
+.btn[hidden] { display: none; }
+
 .btn-primary {
   background-color: var(--primary-blue);
   color: white;

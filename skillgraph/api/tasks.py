@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, Request
 
-from skillgraph.api.auth import Driver, require_pm
+from skillgraph.api.auth import Driver, require_owner, require_pm
 from skillgraph.config import DATABASE
 from skillgraph.schemas import AddTaskRequest, AssignTeamRequest, ChatAnalyzeRequest, SaveSkillsBulkRequest, SkillBulkItem
 from skillgraph.services.capacity import Schedule
@@ -9,6 +9,7 @@ from skillgraph.services.task_service import (
     ASSIGNABLE_STATUSES,
     archive_task,
     assign_team,
+    check_project_dates,
     complete_task,
     invalidate_recommendations,
     lock_task,
@@ -24,7 +25,7 @@ from skillgraph.services.team_optimizer import (
     solve_team_optimization_milp,
 )
 
-router = APIRouter(prefix="/api", dependencies=[Depends(require_pm)])
+router = APIRouter(prefix="/api", dependencies=[Depends(require_owner)])
 STRATEGIES = (
     ("coverage_team", "Best Coverage Team", "Đội hình bao phủ kỹ năng tốt nhất."),
     ("cost_effective_team", "Cost Effective Team", "Chi phí thấp nhất với độ phù hợp từ 60%."),
@@ -204,6 +205,16 @@ def get_task_details(task_id: str, driver: Driver):
 def update_task(task_id: str, task: AddTaskRequest, driver: Driver):
     def write(tx):
         existing = lock_task(tx, task_id)
+        if existing.get("status") == "Completed":
+            raise HTTPException(409, "A completed task cannot be changed.")
+        for start, end in tx.run(
+            """
+            MATCH (p:Project)-[:CONTAIN_TASK]->(:Task {taskId: $id})
+            WHERE p.archivedAt IS NULL RETURN p.pStartDate, p.pEndDate
+            """,
+            id=task_id,
+        ).values():
+            check_project_dates(start, end, task.startDate, task.endDate)
         if existing.get("status") not in ASSIGNABLE_STATUSES | {None} and (
             task.teamSize != (existing.get("teamSize") or 1)
         ):

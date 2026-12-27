@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends
 
-from skillgraph.api.auth import Driver, require_pm, require_profile_access
+from skillgraph.api.auth import PROJECT_MANAGER, Driver, current_account, require_employee, require_pm, require_profile_access
 from skillgraph.config import AVAILABILITY, DATABASE
 from skillgraph.services.employee_profiles import (
     get_employee_for_api,
@@ -24,11 +24,13 @@ def get_employee_skills(employee_id: str, driver: Driver):
 
 
 @employee_router.get("/{employee_id}/project-history")
-def get_employee_history(employee_id: str, driver: Driver):
-    return get_history_for_api(employee_id, driver)
+def get_employee_history(employee_id: str, driver: Driver, account=Depends(current_account)):
+    # A project manager only sees work in their own projects.
+    manager = account["email"] if account["role"] == PROJECT_MANAGER else None
+    return get_history_for_api(employee_id, driver, manager)
 
 
-@employee_router.get("/{employee_id}/learning-path")
+@employee_router.get("/{employee_id}/learning-path", dependencies=[Depends(require_employee)])
 def get_employee_learning_path(employee_id: str, driver: Driver):
     return get_learning_path_for_api(employee_id, driver)
 
