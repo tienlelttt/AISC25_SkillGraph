@@ -97,6 +97,8 @@ def decide_certification(tx, req, reviewer):
 
     name = row["name"]
     approve = req.action == "Approve"
+    # Approving with no points records the certificate only.
+    skill = req.targetSkill if approve and req.points else None
     actual_points = 0.0
     if approve:
         tx.run(
@@ -113,7 +115,7 @@ def decide_certification(tx, req, reviewer):
             """,
             id=req.requestId, name=name,
         ).consume()
-        if req.targetSkill:
+        if skill:
             updated = tx.run(
                 f"""
                 MATCH (p:Person)-[:SUBMITTED]->(:Request {{requestId: $id}})
@@ -125,14 +127,14 @@ def decide_certification(tx, req, reviewer):
                 {APPLY_SKILL_POINTS}
                 RETURN awarded
                 """,
-                id=req.requestId, skill=req.targetSkill, points=req.points, maxLevel=MAX_SKILL_LEVEL,
+                id=req.requestId, skill=skill, points=req.points, maxLevel=MAX_SKILL_LEVEL,
             ).single()
             if not updated:
                 raise HTTPException(422, "Choose an existing skill.")
             actual_points = updated["awarded"]
         message = f"APPROVED: Chứng chỉ '{name}' đã được duyệt."
-        if req.targetSkill and actual_points:
-            message += f" Kỹ năng '{req.targetSkill}' được cộng {actual_points:g} điểm."
+        if actual_points:
+            message += f" Kỹ năng '{skill}' được cộng {actual_points:g} điểm."
     else:
         message = f"REJECTED: Yêu cầu cập nhật '{name}' bị từ chối."
 
@@ -144,7 +146,7 @@ def decide_certification(tx, req, reviewer):
         CREATE (p)-[:HAS_NOTIF]->(:Notification {message: $message, date: datetime()})
         """,
         id=req.requestId, status=status, reviewer=reviewer,
-        skill=req.targetSkill if approve else None, points=actual_points,
+        skill=skill, points=actual_points,
         requestedPoints=req.points if approve else 0,
         message=message,
     ).consume()
