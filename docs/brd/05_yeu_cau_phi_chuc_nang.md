@@ -23,7 +23,9 @@
 
 ## 5.2 Giao diện
 
-- Bốn màn hình đăng nhập, Admin, PM và Employee dùng chung bảng màu với nền `#F8FAFC`, chữ `#1E293B` và nút chính `#2563EB`, định nghĩa trong [theme.css](../../static/common/theme.css).
+- Bốn màn hình đăng nhập, Admin, PM và Employee dùng chung bảng màu với nền `#F6F9FF`, chữ `#15233F` và nút chính `#2456E6`, định nghĩa trong [theme.css](../../static/common/theme.css). Nút, icon, biểu mẫu, hộp thoại và thông báo dùng chung [ui.css](../../static/common/ui.css) và [ui.js](../../static/common/ui.js).
+- Khi mất mạng, hết giờ chờ, lỗi máy chủ hoặc dữ liệu đã bị người khác thay đổi, trang nêu lý do, giữ nội dung đang nhập và cho thử lại. Hết phiên hoặc mất kết nối cơ sở dữ liệu khi mở trang thì chuyển về trang đăng nhập kèm lý do.
+- Khi máy chủ có bản mới, trang đang mở hiện thông báo để người dùng tự tải lại.
 - Màn hình PM có điều hướng cạnh danh sách dự án. Trên màn hình hẹp, điều hướng chuyển lên đầu, bảng công việc cuộn trong vùng riêng, hai cột của trợ lý AI xếp dọc.
 - Màn hình Employee có hai tab là **Project history** và **My learning path**. Phím mũi tên chuyển tab. Phím Escape đóng hộp thoại và đưa tiêu điểm về nút đã mở.
 - Màn hình Admin dùng lại thành phần của màn hình PM, có ba mục **Projects**, **Employees** và **Accounts**. Mục **Projects** ghi PM phụ trách và nhân viên của từng dự án.
