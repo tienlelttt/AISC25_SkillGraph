@@ -45,7 +45,14 @@ git merge develop
 ## Trước khi đẩy lên GitHub
 
 1. Chọn riêng các tệp thuộc đầu việc. Đọc lại `git diff --cached` và chạy `git diff --cached --check`.
-2. Giữ khóa API, mật khẩu, cấu hình `.env.local`, bản sao Neo4j và dữ liệu kiểm thử riêng tư ở môi trường cục bộ. Dùng giá trị giả trong `.env.example`.
+2. Tuyệt đối không commit khóa API, mật khẩu, `.env`, `.env.local`, bản sao Neo4j hoặc dữ liệu cá nhân. Mã nguồn đọc các giá trị này từ biến môi trường. Để trống chúng trong `.env.example`.
+3. Chạy lệnh sau để tìm khóa và mật khẩu trong phần sắp commit. Xem lại từng dòng được in ra. Mật khẩu giả trong `tests` là hợp lệ.
+
+```powershell
+git diff --cached | Select-String -Pattern '^\+.*(AIza|AQ\.|databases\.neo4j\.io|PRIVATE KEY|(password|secret|token|api_?key)[''"]?\s*[:=]\s*[''"]?[^\s''"]{8,})'
+```
+
+Nếu một khóa đã lên GitHub, đổi hoặc hủy khóa đó ngay rồi mới xử lý lịch sử Git. Repo đang công khai nên xem như người khác đã đọc được.
 
 ## Chạy kiểm thử trên máy
 
