@@ -76,12 +76,26 @@ def test_login_pages_work_without_database(offline_client):
     assert offline_client.get("/health").status_code == 503
 
 
+def test_pages_can_notice_an_update(offline_client):
+    style = offline_client.get("/static/common/ui.css")
+    assert style.headers["cache-control"] == "no-cache"
+    assert style.headers["x-app-version"] == offline_client.get("/health").headers["x-app-version"]
+
+
 def test_anonymous_access_requires_a_session(offline_client):
     assert offline_client.get("/api/projects").status_code == 401
     assert offline_client.get("/api/v1/employees/E0001").status_code == 401
     page = offline_client.get("/pm-dashboard.html", follow_redirects=False)
     assert page.status_code == 303
     assert page.headers["location"] == "/login.html"
+    # Without a database nobody can be recognised, so the sign-in page explains why.
+    offline_client.cookies.set(auth.COOKIE_NAME, "x" * 43)
+    page = offline_client.get("/pm-dashboard.html", follow_redirects=False)
+    assert page.headers["location"] == "/login.html?reason=unavailable"
+    offline_client.cookies.set(auth.COOKIE_NAME, "too-short")
+    page = offline_client.get("/pm-dashboard.html", follow_redirects=False)
+    assert page.headers["location"] == "/login.html?reason=expired"
+    offline_client.cookies.clear()
     response = offline_client.post(
         "/api/v1/login", json={"email": "pm@skillgraph.vn", "password": "invalid"}
     )
@@ -230,7 +244,12 @@ def test_evidence_download_and_single_approval(graph_clients):
         assert approved.status_code == 200, approved.text
     assert rid not in {row["requestId"] for row in pm.get("/api/pending-requests").json()}
     endpoint = f"/api/notifications/{person['id']}"
+    # Counting does not mark anything as read. Opening the list does.
+    unread = [employee.get(endpoint + "/unread").json()["unread"] for _ in range(2)]
+    assert unread[0] == unread[1] >= 1
+    assert employee.get("/api/notifications/someone-else/unread").status_code == 403
     first, second = (employee.post(endpoint).json() for _ in range(2))
+    assert employee.get(endpoint + "/unread").json() == {"unread": max(0, unread[0] - 50)}
     assert first[0]["unread"] is True
     assert "Test certificate" in first[0]["message"]
     assert second == [{**item, "unread": False} for item in first]

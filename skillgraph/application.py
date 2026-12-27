@@ -1,3 +1,4 @@
+import hashlib
 import logging
 import os
 from contextlib import asynccontextmanager
@@ -17,6 +18,19 @@ from skillgraph.services.skill_analysis import create_client
 logger = logging.getLogger(__name__)
 TEMPLATES = ROOT / "templates"
 HOME_PAGES = {"Admin": "/admin.html", "Project Manager": "/pm-dashboard.html", "Employee": "/index.html"}
+
+
+def read_version():
+    """Identify the deployed files, so that pages opened before an update can ask for a reload."""
+    digest = hashlib.sha256()
+    for folder in ("skillgraph", "static", "templates"):
+        for path in sorted((ROOT / folder).rglob("*")):
+            if path.is_file() and path.suffix != ".pyc":
+                digest.update(path.read_bytes())
+    return digest.hexdigest()[:12]
+
+
+APP_VERSION = read_version()
 
 
 @asynccontextmanager
@@ -51,23 +65,34 @@ async def apply_request_policy(request: Request, call_next):
 
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-App-Version"] = APP_VERSION
     if request.url.path.startswith("/api/") or request.url.path in HOME_PAGES.values():
         response.headers["Cache-Control"] = "no-store"
+    else:
+        # Browsers must check for new styles and scripts; unchanged files still answer 304.
+        response.headers["Cache-Control"] = "no-cache"
     return response
+
+
+def answer_failure(request: Request, message: str, status: int, headers=None):
+    """Send people who open a page to the sign-in page with a reason. API callers get JSON."""
+    if request.url.path not in HOME_PAGES.values():
+        return JSONResponse({"message": message}, status_code=status, headers=headers)
+    reason = "unavailable" if status >= 500 else "expired" if auth.COOKIE_NAME in request.cookies else None
+    return RedirectResponse("/login.html" + (f"?reason={reason}" if reason else ""), status_code=303)
 
 
 @app.exception_handler(HTTPException)
 async def handle_api_error(request: Request, exc: HTTPException):
-    if exc.status_code == 401 and request.url.path in HOME_PAGES.values():
-        return RedirectResponse("/login.html", status_code=303)
-    return JSONResponse({"message": exc.detail}, status_code=exc.status_code, headers=exc.headers)
+    return answer_failure(request, exc.detail, exc.status_code, exc.headers)
 
 
 @app.exception_handler(RequestValidationError)
 async def handle_invalid_input(request: Request, exc: RequestValidationError):
     failure = exc.errors()[0]
     field = ".".join(str(part) for part in failure["loc"] if part not in {"body", "path", "query"})
-    message = f"{field}: {failure['msg']}" if field else failure["msg"]
+    text = failure["msg"].removeprefix("Value error, ")
+    message = f"{field}: {text}" if field else text
     return JSONResponse({"message": message}, status_code=422)
 
 
@@ -77,8 +102,8 @@ async def handle_invalid_input(request: Request, exc: RequestValidationError):
 async def handle_database_error(request: Request, exc: Exception):
     logger.error("Neo4j request failed (%s)", type(exc).__name__)
     if isinstance(exc, (ServiceUnavailable, SessionExpired)) or getattr(exc, "is_retryable", lambda: False)():
-        return JSONResponse({"message": "Database is temporarily unavailable."}, status_code=503)
-    return JSONResponse({"message": "Database operation failed."}, status_code=500)
+        return answer_failure(request, "Database is temporarily unavailable.", 503)
+    return answer_failure(request, "Database operation failed.", 500)
 
 
 @app.get("/")
