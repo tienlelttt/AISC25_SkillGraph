@@ -767,6 +767,22 @@ def test_zero_point_approval_adds_no_skill(graph_clients):
     assert "được cộng" not in employee.post(f"/api/notifications/{person['id']}").json()[0]["message"]
 
 
+def test_shared_learning_needs_match_the_position(graph_clients, admin_client):
+    _, _, person = graph_clients
+    designer = add_test_employee(admin_client, person["skill"], position="UI/UX Designer")
+    account = {"email": designer["gmail"], "password": secrets.token_urlsafe(24), "role": "Employee"}
+    created = admin_client.post("/api/admin/accounts", json={**account, "personId": designer["personId"]})
+    assert created.status_code == 200, created.text
+    client = TestClient(app)
+    assert sign_in(client, account["email"], account["password"]).status_code == 200
+    gaps = client.get(f"/api/v1/employees/{designer['personId']}/learning-path").json()["skillsGap"]
+    with create_driver() as driver, driver.session(database=DATABASE) as session:
+        used = set(session.run(
+            "MATCH (:Person {position: 'UI/UX Designer'})-[:HAS_SKILL]->(s:Skill) RETURN DISTINCT s.skill_name"
+        ).value())
+    assert gaps and {gap["skillName"] for gap in gaps} <= used
+
+
 def test_projects_without_a_manager_get_one(graph_clients):
     pm, _, _ = graph_clients
     project = create_test_project(pm)

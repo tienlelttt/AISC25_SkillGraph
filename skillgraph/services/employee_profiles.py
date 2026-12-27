@@ -78,7 +78,7 @@ def _get_mentors_for_gaps(session, person_id, list_of_gap_objects):
     UNWIND $gaps AS gap
     MATCH (s:Skill {skill_name: gap.skillName})
     MATCH (m:Person)-[h:HAS_SKILL]->(s)
-    WHERE m.personId <> $person_id AND h.levelSkill >= gap.requiredLevel
+    WHERE m.personId <> $person_id AND m.deactivatedAt IS NULL AND h.levelSkill >= gap.requiredLevel
     WITH s, m, h ORDER BY h.levelSkill DESC, m.personId
     RETURN s.skill_name AS skillName,
            collect(DISTINCT {
@@ -321,6 +321,11 @@ def get_learning_path_for_api(employee_id: str, driver):
          avg(r.priority) AS avgPriority
 
     MATCH (p:Person {personId: $id})
+    // Chỉ gợi ý kỹ năng nhân viên đã có hoặc đồng nghiệp cùng vị trí đang dùng
+    WHERE p.position IS NULL OR EXISTS {
+        MATCH (peer:Person)-[:HAS_SKILL]->(skill)
+        WHERE peer = p OR (peer.position = p.position AND peer.deactivatedAt IS NULL)
+    }
 
     // FIX 1: Dùng OPTIONAL MATCH để tìm kỹ năng, kể cả khi user chưa học
     OPTIONAL MATCH (p)-[h:HAS_SKILL]->(s:Skill {skill_name: skill.skill_name})
