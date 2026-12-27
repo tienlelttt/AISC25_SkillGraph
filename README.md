@@ -71,7 +71,7 @@ Xem cách cấu hình Neo4j riêng cho [kiểm thử tích hợp](CONTRIBUTING.m
 
 ## Tài liệu dự án
 
-- [Phân tích và thiết kế](docs/phan-tich-thiet-ke.md) trình bày kiến trúc, mô hình dữ liệu, nghiệp vụ, giao diện và tiêu chí nghiệm thu.
+- [Tài liệu nghiệp vụ](docs/brd/README.md) trình bày nghiệp vụ, use case, sơ đồ, kiến trúc, mô hình dữ liệu và các điểm còn mở.
 - [Vận hành và bảo trì](docs/van-hanh.md) hướng dẫn quản trị tài khoản, cấu hình, theo dõi, sao lưu và phục hồi Neo4j.
 - [Hướng dẫn đóng góp](CONTRIBUTING.md) quy định cách làm việc với `develop`, chia nhánh theo module và viết commit.
 
