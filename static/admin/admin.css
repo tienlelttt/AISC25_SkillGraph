@@ -1,5 +1,4 @@
 .pm-page .admin-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-.pm-page .task-table .btn { padding: .4rem .85rem; font-size: 13px; white-space: nowrap; }
 .pm-page .task-table { min-width: 44rem; }
 .task-table summary { cursor: pointer; white-space: nowrap; }
 .task-table details li { margin-top: .4rem; }
@@ -9,4 +8,3 @@
 #dialog-note:empty { display: none; }
 #dialog-note { margin: 0; overflow-wrap: anywhere; }
 #dialog-fields { display: grid; gap: 1rem; }
-#employee-search { width: 14rem; max-width: 100%; }

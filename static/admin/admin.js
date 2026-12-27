@@ -1,16 +1,19 @@
 import { apiFetch, escapeHtml, signOut } from '../common/client.js';
-import { formatYMDtoDMY, getInitials } from '../common/format.js';
+import { formatYMDtoDMY, getInitials, plain } from '../common/format.js';
 import {
     addPasswordToggles, bindForm, confirmAction, loadAccount, runAction, showEmpty, showError, showLoading, toast,
 } from '../common/ui.js';
 
 const api = (path, options) => apiFetch('/api/admin' + path, options);
 const byId = id => document.getElementById(id);
-const data = { projects: [], employees: [], accounts: [] };
+const data = { projects: null, employees: null, accounts: null }; // null until the list has loaded
 
 const tag = (ok, yes, no) => `<span class="status-tag ${ok ? 'active' : 'inactive'}">${ok ? yes : no}</span>`;
-const action = (name, id, label, style = 'btn-secondary') =>
-    `<button type="button" class="btn ${style}" data-action="${name}" data-id="${escapeHtml(id)}">${label}</button>`;
+const action = (name, id, label) =>
+    `<button type="button" class="btn btn-secondary" data-action="${name}" data-id="${escapeHtml(id)}">${label}</button>`;
+const iconAction = (name, id, label, icon, danger = false) =>
+    `<button type="button" class="icon-btn ${danger ? 'icon-btn-danger' : ''}" data-action="${name}" data-id="${escapeHtml(id)}"
+        title="${label}" aria-label="${label} ${escapeHtml(id)}"><i class="ph-duotone ph-${icon}" aria-hidden="true"></i></button>`;
 
 const person = (name, details) => `<div class="person"><span class="avatar" aria-hidden="true">${escapeHtml(getInitials(name))}</span>
     <div><strong>${escapeHtml(name)}</strong><small>${details}</small></div></div>`;
@@ -39,36 +42,68 @@ const rows = {
         <td>${person(item.personName, `${escapeHtml(item.personId)} · ${escapeHtml(item.gmail)}`)}</td>
         <td>${escapeHtml(item.position || '')}<small>${escapeHtml(item.department || '')}</small></td>
         <td>$${escapeHtml(item.costPerHour)}</td>
-        <td>${tag(item.active, 'Active', 'Inactive')}<small>${item.hasAccount ? 'Has an account' : 'No account'}</small></td>
-        <td><div class="row-actions">${action('edit', item.personId, 'Edit')}
+        <td>${item.hasAccount ? 'Yes' : 'No'}</td>
+        <td>${tag(item.active, 'Active', 'Inactive')}</td>
+        <td><div class="row-actions">${iconAction('edit', item.personId, 'Edit', 'pencil-simple')}
             ${item.active
-                ? action('status', item.personId, 'Deactivate', 'btn-danger')
-                : action('status', item.personId, 'Reactivate', 'btn-success')}</div></td>`,
+                ? iconAction('status', item.personId, 'Deactivate', 'user-minus', true)
+                : iconAction('status', item.personId, 'Reactivate', 'user-check')}</div></td>`,
     accounts: item => `
         <td>${person(item.displayName, escapeHtml(item.email))}</td>
         <td>${escapeHtml(item.role)}</td>
         <td>${item.role === 'Project Manager' ? item.projects : ''}</td>
         <td>${tag(!item.locked, 'Active', 'Locked')}</td>
-        <td><div class="row-actions">${action('password', item.email, 'Reset password')}
+        <td><div class="row-actions">${iconAction('password', item.email, 'Reset password', 'key')}
             ${item.locked
-                ? action('lock', item.email, 'Unlock', 'btn-success')
-                : action('lock', item.email, 'Lock', 'btn-danger')}</div></td>`,
+                ? iconAction('lock', item.email, 'Unlock', 'lock-key-open')
+                : iconAction('lock', item.email, 'Lock', 'lock-key', true)}</div></td>`,
 };
 
 const tableBody = view => document.querySelector(`#${view} tbody`);
 
+const searched = {
+    projects: item => [item.projectName, item.clientName, item.managerName, item.managerEmail],
+    employees: item => [item.personName, item.personId, item.gmail, item.position, item.department],
+    accounts: item => [item.displayName, item.email, item.personId, item.role],
+};
+
+// The same rule as the status in `/api/projects`.
+function projectStatus({ tasks, done, members }) {
+    if (tasks && done === tasks) return 'Completed';
+    return done || members.some(member => member.working) ? 'In Progress' : 'Planning';
+}
+
+// One entry for each filter above a list, under the name of its <select>.
+const filters = {
+    projects: { status: projectStatus, manager: item => item.managerEmail ? 'Assigned' : 'Not assigned' },
+    employees: { status: item => item.active ? 'Active' : 'Inactive', department: item => item.department },
+    accounts: { role: item => item.role, status: item => item.locked ? 'Locked' : 'Active' },
+};
+
+function fillDepartments() {
+    const select = document.querySelector('#employees [name=department]');
+    const chosen = select.value;
+    const names = [...new Set(data.employees.map(item => item.department).filter(Boolean))].sort();
+    select.innerHTML = '<option value="">All Departments</option>'
+        + names.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
+    select.value = names.includes(chosen) ? chosen : '';
+}
+
 function render(view) {
-    const search = view === 'employees' ? byId('employee-search').value.trim().toLowerCase() : '';
-    const items = data[view].filter(item => !search
-        || [item.personName, item.personId, item.gmail, item.position, item.department].join(' ').toLowerCase().includes(search));
+    if (!data[view]) return;
+    const choices = [...document.querySelectorAll(`#${view} .filter-bar select`)].filter(select => select.value);
+    const search = plain(document.querySelector(`#${view} [type=search]`).value.trim());
+    const items = data[view].filter(item => choices.every(({ name, value }) => filters[view][name](item) === value)
+        && plain(searched[view](item).join(' ')).includes(search));
     if (items.length) tableBody(view).innerHTML = items.map(item => `<tr>${rows[view](item)}</tr>`).join('');
-    else showEmpty(tableBody(view), search ? 'No employees match this search.' : 'Nothing here yet.');
+    else showEmpty(tableBody(view), data[view].length ? `No ${view} match.` : 'Nothing here yet.');
 }
 
 // Never throws, so a failed refresh is not mistaken for a failed save.
 async function load(view) {
     try {
         data[view] = await api('/' + view);
+        if (view === 'employees') fillDepartments();
         render(view);
     } catch (error) {
         showError(tableBody(view), error, () => load(view));
@@ -214,10 +249,11 @@ const actions = {
 
 byId('admin-main').addEventListener('click', event => {
     const button = event.target.closest('[data-action]');
-    if (button) runAction(button, 'Working…', async () => actions[button.dataset.action](button.dataset.id), refresh);
+    if (button) runAction(button, button.matches('.icon-btn') ? '…' : 'Working…', async () => actions[button.dataset.action](button.dataset.id), refresh);
 });
 document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => open(button.dataset.view)));
-byId('employee-search').addEventListener('input', () => render('employees'));
+document.querySelectorAll('.filter-bar').forEach(bar =>
+    bar.addEventListener('input', () => render(bar.closest('.screen').id)));
 byId('add-employee').addEventListener('click', () => employeeForm());
 byId('import-employees').addEventListener('click', importForm);
 byId('add-account').addEventListener('click', event => runAction(event.currentTarget, 'Opening…', accountForm));

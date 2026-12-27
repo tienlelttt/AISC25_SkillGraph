@@ -44,6 +44,22 @@
       <main class="main-content" id="admin-main">
         <section id="projects" class="screen">
           <header class="main-header"><h2>Projects</h2></header>
+          <div class="filter-bar">
+            <div class="filter-search">
+              <i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i>
+              <input type="search" placeholder="Search projects" aria-label="Search projects">
+            </div>
+            <div class="filter-select">
+              <i class="ph-duotone ph-clock" aria-hidden="true"></i>
+              <select name="status" aria-label="Filter by status"><option value="">All Statuses</option><option>In Progress</option><option>Planning</option><option>Completed</option></select>
+              <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
+            </div>
+            <div class="filter-select">
+              <i class="ph-duotone ph-user-gear" aria-hidden="true"></i>
+              <select name="manager" aria-label="Filter by project manager"><option value="">All Managers</option><option>Assigned</option><option>Not assigned</option></select>
+              <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
+            </div>
+          </div>
           <div class="table-scroll" role="region" aria-label="Projects" tabindex="0">
             <table class="task-table">
               <thead><tr><th>Project</th><th>Project manager</th><th>Employees</th><th>Tasks done</th><th>Actions</th></tr></thead>
@@ -56,14 +72,29 @@
           <header class="main-header">
             <h2>Employees</h2>
             <div class="admin-actions">
-              <input type="search" id="employee-search" placeholder="e.g., Nguyễn or E0001" aria-label="Search employees">
               <button type="button" class="btn btn-secondary" id="import-employees"><i class="ph-duotone ph-upload-simple" aria-hidden="true"></i> Import CSV</button>
               <button type="button" class="btn btn-primary" id="add-employee"><i class="ph-duotone ph-plus" aria-hidden="true"></i> Add employee</button>
             </div>
           </header>
+          <div class="filter-bar">
+            <div class="filter-search">
+              <i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i>
+              <input type="search" placeholder="Search employees" aria-label="Search employees">
+            </div>
+            <div class="filter-select">
+              <i class="ph-duotone ph-user-check" aria-hidden="true"></i>
+              <select name="status" aria-label="Filter by status"><option value="">All Statuses</option><option>Active</option><option>Inactive</option></select>
+              <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
+            </div>
+            <div class="filter-select">
+              <i class="ph-duotone ph-buildings" aria-hidden="true"></i>
+              <select name="department" aria-label="Filter by department"><option value="">All Departments</option></select>
+              <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
+            </div>
+          </div>
           <div class="table-scroll" role="region" aria-label="Employees" tabindex="0">
             <table class="task-table">
-              <thead><tr><th>Employee</th><th>Position</th><th>Cost per hour</th><th>Status</th><th>Actions</th></tr></thead>
+              <thead><tr><th>Employee</th><th>Position</th><th>Cost per hour</th><th>Account</th><th>Status</th><th>Actions</th></tr></thead>
               <tbody></tbody>
             </table>
           </div>
@@ -74,6 +105,22 @@
             <h2>Accounts</h2>
             <button type="button" class="btn btn-primary" id="add-account"><i class="ph-duotone ph-plus" aria-hidden="true"></i> Add account</button>
           </header>
+          <div class="filter-bar">
+            <div class="filter-search">
+              <i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i>
+              <input type="search" placeholder="Search accounts" aria-label="Search accounts">
+            </div>
+            <div class="filter-select">
+              <i class="ph-duotone ph-identification-badge" aria-hidden="true"></i>
+              <select name="role" aria-label="Filter by role"><option value="">All Roles</option><option>Admin</option><option>Project Manager</option><option>Employee</option></select>
+              <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
+            </div>
+            <div class="filter-select">
+              <i class="ph-duotone ph-lock-key" aria-hidden="true"></i>
+              <select name="status" aria-label="Filter by status"><option value="">All Statuses</option><option>Active</option><option>Locked</option></select>
+              <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
+            </div>
+          </div>
           <div class="table-scroll" role="region" aria-label="Accounts" tabindex="0">
             <table class="task-table">
               <thead><tr><th>Account</th><th>Role</th><th>Projects</th><th>Status</th><th>Actions</th></tr></thead>
