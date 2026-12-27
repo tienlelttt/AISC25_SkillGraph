@@ -21,7 +21,7 @@
 | FR-13 | Đổi thành viên khi task đang chạy | UC09 | `GET /api/task/{task_id}/replacements/{employee_id}`, `POST /api/task/{task_id}/replace_member` | Có |
 | FR-14 | Thêm, sửa, nhập CSV, ngừng hoạt động nhân viên trên web | UC10 | `GET`, `POST /api/admin/employees`, `PUT /api/admin/employees/{employee_id}`, `POST /api/admin/employees/import`, `PUT /api/admin/employees/{employee_id}/status` | Có |
 | FR-15 | Xem, lọc danh sách nhân viên | UC11 | `GET /api/employees`, `GET /api/filters` | Có |
-| FR-16 | Xem hồ sơ, kỹ năng, lịch sử dự án, thông báo | UC12 | `GET /api/v1/employees/{employee_id}`, `GET /api/v1/employees/{employee_id}/skills`, `GET /api/v1/employees/{employee_id}/project-history`, `POST /api/notifications/{personId}` | Có |
+| FR-16 | Xem hồ sơ, kỹ năng, lịch sử dự án, thông báo | UC12 | `GET /api/v1/employees/{employee_id}`, `GET /api/v1/employees/{employee_id}/skills`, `GET /api/v1/employees/{employee_id}/project-history`, `GET /api/notifications/{personId}/unread`, `POST /api/notifications/{personId}` | Có |
 | FR-17 | Gửi chứng chỉ kèm PDF | UC13 | `POST /api/request-certification` | Có |
 | FR-18 | Xem minh chứng, duyệt hoặc từ chối chứng chỉ | UC14 | `GET /api/pending-requests`, `GET /api/requests/{request_id}/evidence`, `POST /api/process-request` | Có |
 | FR-19 | Xem kỹ năng còn thiếu, khóa học, người hướng dẫn | UC15 | `GET /api/v1/employees/{employee_id}/learning-path` | Có |

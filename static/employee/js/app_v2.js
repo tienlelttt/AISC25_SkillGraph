@@ -1,4 +1,7 @@
-import { apiFetch, getSession, signOut } from '../../common/client.js';
+import { apiFetch, signOut } from '../../common/client.js';
+import { getInitials } from '../../common/format.js';
+import { bindForm, loadAccount, runAction, showError, showLoading, toast } from '../../common/ui.js';
+import { initNotifications } from './notifications.js';
 import {
     renderSidebarProfile, renderSidebarSkills, renderProjectHistory, renderLearningPath
 } from './render-pages.js';
@@ -42,79 +45,47 @@ function initLearningOptions(panel) {
     });
 }
 
-function initCertificationForm(feedback) {
-    const opener = document.getElementById('open-certification');
-    const dialog = document.getElementById('updateProfileModal');
-    const form = document.getElementById('certification-form');
-    const errorMessage = document.getElementById('certification-error');
-    const cancel = form.querySelector('.btn-cancel');
-    const submit = form.querySelector('[type="submit"]');
-
-    opener.addEventListener('click', () => dialog.showModal());
-    cancel.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('cancel', event => {
-        if (submit.disabled) event.preventDefault();
-    });
-    dialog.addEventListener('close', () => {
-        form.reset();
-        errorMessage.textContent = '';
-        opener.focus();
-    });
-
-    form.addEventListener('submit', async event => {
-        event.preventDefault();
-        errorMessage.textContent = '';
-        const body = new FormData(form);
-        const name = body.get('certName').trim();
-        const file = body.get('evidence');
-
-        if (!name || !file?.size) {
-            errorMessage.textContent = 'Enter a certification name and choose a PDF.';
-            return;
-        }
-        if (file.size > 5 * 1024 * 1024 || !file.name.toLowerCase().endsWith('.pdf')) {
-            errorMessage.textContent = 'Choose a PDF of up to 5 MiB.';
-            return;
-        }
-
-        body.set('certName', name);
-        submit.disabled = true;
-        cancel.disabled = true;
-        submit.textContent = 'Uploading…';
-        try {
-            await apiFetch('/api/request-certification', { method: 'POST', body });
-            feedback.textContent = 'Sent for review: ' + name;
-            dialog.close();
-        } catch (error) {
-            errorMessage.textContent = error.message;
-        } finally {
-            submit.disabled = false;
-            cancel.disabled = false;
-            submit.textContent = 'Submit request';
-        }
-    });
+async function submitCertification(form) {
+    const body = new FormData(form);
+    const name = body.get('certName').trim();
+    const file = body.get('evidence');
+    if (!name || !file?.size) throw new Error('Enter a certification name and choose a PDF.');
+    if (file.size > 5 * 1024 * 1024 || !file.name.toLowerCase().endsWith('.pdf')) {
+        throw new Error('Choose a PDF of up to 5 MiB.');
+    }
+    body.set('certName', name);
+    await apiFetch('/api/request-certification', { method: 'POST', body });
+    toast('Sent for review: ' + name);
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
-    const tabs = [...document.querySelectorAll('[role="tab"]')];
-    const panel = document.getElementById('main-content-container');
-    const feedback = document.getElementById('profile-feedback');
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const panel = document.getElementById('main-content-container');
+const logout = document.getElementById('logout');
 
-    document.querySelector('.logout-btn').addEventListener('click', () => {
-        signOut().catch(error => { feedback.textContent = error.message; });
-    });
-    initCertificationForm(feedback);
-    initLearningOptions(panel);
+logout.addEventListener('click', () => runAction(logout, 'Signing out…', signOut));
+document.getElementById('open-certification').addEventListener('click', () => {
+    document.getElementById('certification-dialog').showModal();
+});
+bindForm(document.getElementById('certification-form'), 'Uploading…', submitCertification);
+initLearningOptions(panel);
 
-    let id, skills;
+async function start() {
+    showLoading(panel, 'Loading your profile…');
+    const account = await loadAccount(panel);
+    if (!account) return;
+    document.getElementById('header-name').textContent = account.personName;
+    document.getElementById('header-avatar').textContent = getInitials(account.personName);
+    initNotifications(account.personId);
+
+    const id = account.personId;
+    let skills;
     try {
-        id = (await getSession()).personId;
         const [profile, result] = await Promise.all([fetchEmployeeData(id), fetchSkillsData(id)]);
         skills = result;
         renderSidebarProfile(profile);
         renderSidebarSkills(skills);
     } catch (error) {
-        panel.textContent = error.message;
+        showError(panel, error, () => window.location.reload());
         return;
     }
 
@@ -136,14 +107,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         panel.setAttribute('aria-labelledby', tab.id);
         panel.setAttribute('aria-busy', 'true');
-        panel.textContent = 'Loading…';
+        showLoading(panel);
         if (!requests.has(page)) requests.set(page, views[page].fetch(id));
         try {
             const data = await requests.get(page);
             if (currentTab === tab) panel.innerHTML = views[page].render(data);
         } catch (error) {
             requests.delete(page);
-            if (currentTab === tab) panel.textContent = error.message;
+            if (currentTab === tab) showError(panel, error, () => showTab(tab));
         } finally {
             if (currentTab === tab) panel.setAttribute('aria-busy', 'false');
         }
@@ -167,18 +138,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     await showTab(tabs[0]);
-    try {
-        const notifications = await apiFetch('/api/notifications/' + encodeURIComponent(id), { method: 'POST' });
-        const unread = notifications.filter(item => item.unread);
-        if (unread.length) feedback.textContent = unread.map(item => item.message).join('\n\n');
-        const history = document.getElementById('notification-history');
-        history.hidden = !notifications.length;
-        history.querySelector('ul').replaceChildren(...notifications.map(item => {
-            const entry = document.createElement('li');
-            entry.textContent = new Date(item.date).toLocaleDateString('vi-VN') + ' · ' + item.message;
-            return entry;
-        }));
-    } catch (error) {
-        feedback.textContent = error.message;
-    }
-});
+}
+
+start();

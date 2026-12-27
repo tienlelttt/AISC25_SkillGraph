@@ -1,20 +1,6 @@
-/* VAI TRÒ: File "Linh Kiện" (Components)
-  CHỨC NĂNG:
-  - (ĐÃ CẬP NHẬT) Cập nhật viền nút Logout cho đồng bộ.
-  - Định nghĩa kiểu cho các thành phần nhỏ, TÁI SỬ DỤNG ở nhiều nơi.
-*/
 
-/* Thẻ "Card" chung (cho Sidebar và Project) */
-.card {
-    background-color: var(--white);
-    border-radius: var(--border-radius);
-    /* SỬA: Hoàn tác - Thêm viền trở lại */
-    border: 1px solid var(--border-color);
-    padding: 24px;
-    margin-bottom: 24px;
-    box-shadow: var(--card-shadow);
-}
 /* Card cuối cùng trong sidebar thì bỏ margin */
+.card { margin-bottom: 24px; padding: 24px; }
 .sidebar > .card:last-child {
     margin-bottom: 0;
 }
@@ -24,14 +10,6 @@ hr.divider {
     border-top: 1px solid var(--border-color);
     margin: 20px 0;
 }
-
-.progress-bar {
-    height: 6px;
-    background-color: #e9ecef;
-    border-radius: 3px;
-    overflow: hidden;
-}
-.progress { height: 100%; background-color: var(--primary-color); }
 
 /* Thẻ Tag (ví dụ: Python, React) */
 .skill-tag {
@@ -49,130 +27,3 @@ hr.divider {
     color: var(--green-dark);
     font-weight: 600;
 }
-
-
-.course-tag {
-    background-color: var(--white);
-    color: var(--primary-color);
-    border: 1px solid var(--primary-color);
-    padding: 4px 10px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 500;
-    flex-shrink: 0; /* Không bị co lại */
-}
-
-.status-badge, .match-badge {
-    padding: 4px 10px;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 600;
-    margin-left: 8px;
-}
-.status-badge.on-project { background-color: var(--green-light); color: var(--green-dark); }
-.status-badge.active-hiring { background-color: var(--green-light); color: var(--green-dark); }
-.status-badge.completed { background-color: var(--green-light); color: var(--green-dark); }
-.status-badge.in-progress { background-color: var(--orange-light); color: var(--orange-dark); }
-.match-badge {
-    background-color: var(--orange-light);
-    color: var(--orange-dark);
-    border: 1px solid var(--orange-dark);
-}
-
-.btn {
-    padding: 10px 18px;
-    font-size: 14px;
-    font-weight: 600;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    transition: all 0.2s ease;
-    flex-shrink: 0; /* Không bị co lại */
-}
-.btn:active { transform: scale(0.98); }
-.btn-primary { background-color: var(--primary-color); color: var(--white); }
-.btn-primary:hover { background-color: var(--sg-primary-hover); }
-.btn-secondary {
-    background-color: var(--white);
-    color: var(--primary-color);
-    border: 1px solid var(--primary-color);
-}
-.btn-secondary:hover { background-color: #f8fafd; }
-.btn-full-width { width: 100%; }
-
-.logout-btn {
-    background-color: var(--white);
-    color: var(--text-color); 
-    /* SỬA: Dùng màu viền nhạt mới */
-    border: 1px solid var(--border-color); 
-    font-weight: 600; 
-}
-
-.logout-btn:hover {
-    background-color: var(--background-color);
-    color: var(--text-color);
-    /* SỬA: Dùng màu viền đậm hơn 1 chút khi hover */
-    border-color: #dde3e8; 
-}
-
-
-.certificate-dialog {
-    width: min(30rem, calc(100% - 2rem));
-    max-height: calc(100dvh - 2rem);
-    padding: clamp(1rem, 4vw, 2rem);
-    border: 1px solid var(--sg-line);
-    border-radius: var(--sg-radius);
-    color: var(--sg-ink);
-    background: var(--sg-surface);
-    box-shadow: 0 16px 42px rgb(15 23 42 / 18%);
-}
-.certificate-dialog::backdrop { background: rgb(15 23 42 / 55%); }
-.certificate-dialog h2 { margin-bottom: 1.15rem; }
-.certificate-dialog .form-group { margin: 0 0 1rem; }
-.certificate-dialog label {
-    display: block;
-    font-weight: 650;
-    margin-bottom: .3rem;
-}
-.certificate-dialog input {
-    width: 100%;
-    min-height: 44px;
-    padding: .55rem .7rem;
-    border: 1px solid var(--sg-control);
-    border-radius: .55rem;
-    color: var(--sg-ink);
-    background: var(--sg-surface);
-}
-#certification-help { margin-top: .35rem; }
-.modal-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: .5rem;
-}
-.modal-buttons .btn { width: auto; min-height: 44px; }
-.btn-cancel {
-    background: var(--sg-surface);
-    color: var(--sg-ink);
-    border: 1px solid var(--sg-control);
-}
-.certificate-error:not(:empty),
-.profile-feedback:not(:empty) {
-    margin: .65rem 0;
-    padding: .55rem .7rem;
-    border-radius: .5rem;
-    white-space: pre-line;
-    overflow-wrap: anywhere;
-}
-.certificate-error:not(:empty) { background: var(--sg-danger-soft); color: var(--sg-danger); }
-.profile-feedback:not(:empty) { background: var(--sg-primary-soft); color: var(--sg-ink); }
-
-.notification-history { margin-top: 12px; text-align: left; font-size: 13px; }
-.notification-history summary { padding: 8px 0; cursor: pointer; font-weight: 600; }
-.notification-history ul { max-height: 240px; margin: 0; padding-left: 18px; overflow-y: auto; }
-.notification-history li { margin-bottom: 8px; overflow-wrap: anywhere; }

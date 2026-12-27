@@ -1,13 +1,19 @@
-import { apiFetch, escapeHtml, getSession, signOut } from '../common/client.js';
-import { formatYMDtoDMY, getInitials } from '../pm/js/utils.js';
+import { apiFetch, escapeHtml, signOut } from '../common/client.js';
+import { formatYMDtoDMY, getInitials } from '../common/format.js';
+import {
+    addPasswordToggles, bindForm, confirmAction, loadAccount, runAction, showEmpty, showError, showLoading, toast,
+} from '../common/ui.js';
 
 const api = (path, options) => apiFetch('/api/admin' + path, options);
 const byId = id => document.getElementById(id);
 const data = { projects: [], employees: [], accounts: [] };
 
 const tag = (ok, yes, no) => `<span class="status-tag ${ok ? 'active' : 'inactive'}">${ok ? yes : no}</span>`;
-const action = (name, id, label) =>
-    `<button type="button" class="btn btn-secondary" data-action="${name}" data-id="${escapeHtml(id)}">${label}</button>`;
+const action = (name, id, label, style = 'btn-secondary') =>
+    `<button type="button" class="btn ${style}" data-action="${name}" data-id="${escapeHtml(id)}">${label}</button>`;
+
+const person = (name, details) => `<div class="person"><span class="avatar" aria-hidden="true">${escapeHtml(getInitials(name))}</span>
+    <div><strong>${escapeHtml(name)}</strong><small>${details}</small></div></div>`;
 
 function employeeList(members) {
     if (!members.length) return 'None yet';
@@ -22,48 +28,54 @@ const rows = {
             <small>${escapeHtml(formatYMDtoDMY(item.startDate) || '')} – ${escapeHtml(formatYMDtoDMY(item.endDate) || '')}</small></td>
         <td>${item.managerEmail
             ? `${escapeHtml(item.managerName || item.managerEmail)}<small>${escapeHtml(item.managerEmail)}</small>`
-            : '<span class="status-tag inactive">Not assigned</span>'}</td>
+            : '<span class="status-tag pending">Not assigned</span>'}</td>
         <td>${employeeList(item.members)}</td>
-        <td>${item.done}/${item.tasks}</td>
-        <td>${action('manager', item.projectId, item.managerEmail ? 'Change manager' : 'Assign manager')}</td>`,
+        <td>${item.done}/${item.tasks}
+            <div class="progress-bar" aria-hidden="true"><div class="progress" style="width: ${item.tasks ? item.done / item.tasks * 100 : 0}%"></div></div></td>
+        <td>${item.managerEmail
+            ? action('manager', item.projectId, 'Change manager')
+            : action('manager', item.projectId, 'Assign manager')}</td>`,
     employees: item => `
-        <td><strong>${escapeHtml(item.personName)}</strong><small>${escapeHtml(item.personId)} · ${escapeHtml(item.gmail)}</small></td>
+        <td>${person(item.personName, `${escapeHtml(item.personId)} · ${escapeHtml(item.gmail)}`)}</td>
         <td>${escapeHtml(item.position || '')}<small>${escapeHtml(item.department || '')}</small></td>
         <td>$${escapeHtml(item.costPerHour)}</td>
         <td>${tag(item.active, 'Active', 'Inactive')}<small>${item.hasAccount ? 'Has an account' : 'No account'}</small></td>
         <td><div class="row-actions">${action('edit', item.personId, 'Edit')}
-            ${action('status', item.personId, item.active ? 'Deactivate' : 'Reactivate')}</div></td>`,
+            ${item.active
+                ? action('status', item.personId, 'Deactivate', 'btn-danger')
+                : action('status', item.personId, 'Reactivate', 'btn-success')}</div></td>`,
     accounts: item => `
-        <td><strong>${escapeHtml(item.displayName)}</strong><small>${escapeHtml(item.email)}</small></td>
+        <td>${person(item.displayName, escapeHtml(item.email))}</td>
         <td>${escapeHtml(item.role)}</td>
         <td>${item.role === 'Project Manager' ? item.projects : ''}</td>
         <td>${tag(!item.locked, 'Active', 'Locked')}</td>
         <td><div class="row-actions">${action('password', item.email, 'Reset password')}
-            ${action('lock', item.email, item.locked ? 'Unlock' : 'Lock')}</div></td>`,
+            ${item.locked
+                ? action('lock', item.email, 'Unlock', 'btn-success')
+                : action('lock', item.email, 'Lock', 'btn-danger')}</div></td>`,
 };
 
-function notify(message, failed = false) {
-    const notice = byId('admin-notice');
-    notice.textContent = message;
-    notice.classList.toggle('error', failed);
-    notice.hidden = !message;
-}
+const tableBody = view => document.querySelector(`#${view} tbody`);
 
 function render(view) {
     const search = view === 'employees' ? byId('employee-search').value.trim().toLowerCase() : '';
     const items = data[view].filter(item => !search
         || [item.personName, item.personId, item.gmail, item.position, item.department].join(' ').toLowerCase().includes(search));
-    document.querySelector(`#${view} tbody`).innerHTML = items.map(item => `<tr>${rows[view](item)}</tr>`).join('')
-        || '<tr><td colspan="6">Nothing to show.</td></tr>';
+    if (items.length) tableBody(view).innerHTML = items.map(item => `<tr>${rows[view](item)}</tr>`).join('');
+    else showEmpty(tableBody(view), search ? 'No employees match this search.' : 'Nothing here yet.');
 }
 
+// Never throws, so a failed refresh is not mistaken for a failed save.
 async function load(view) {
-    data[view] = await api('/' + view);
-    render(view);
+    try {
+        data[view] = await api('/' + view);
+        render(view);
+    } catch (error) {
+        showError(tableBody(view), error, () => load(view));
+    }
 }
 
 async function open(view) {
-    notify('');
     document.querySelectorAll('.screen').forEach(screen => screen.classList.toggle('active', screen.id === view));
     document.querySelectorAll('[data-view]').forEach(button => {
         const active = button.dataset.view === view;
@@ -72,16 +84,17 @@ async function open(view) {
         else button.removeAttribute('aria-current');
     });
     history.replaceState(null, '', '#' + view);
-    await load(view).catch(error => notify(error.message, true));
+    showLoading(tableBody(view));
+    await load(view);
 }
 
-const currentView = () => document.querySelector('.screen.active').id;
+const refresh = () => load(document.querySelector('.screen.active').id);
 
 async function save(request) {
     const result = await request;
-    await load(currentView());
-    notify([result.message, result.unlistedSkills?.length
+    toast([result.message, result.unlistedSkills?.length
         && `New skills outside the dictionary, check the spelling: ${result.unlistedSkills.join(', ')}.`].filter(Boolean).join(' '));
+    refresh();
 }
 
 // Shows one form. `submit` receives the filled values and returns the request.
@@ -90,7 +103,6 @@ function openForm(title, fields, submit, note = '') {
     const form = dialog.querySelector('form');
     byId('dialog-title').textContent = title;
     byId('dialog-note').textContent = note;
-    byId('dialog-error').textContent = '';
     byId('dialog-fields').innerHTML = fields.map(({ name, label, options, value = '', ...attributes }) => {
         const extra = Object.entries(attributes)
             .map(([key, setting]) => setting === true ? key : setting === false ? '' : `${key}="${escapeHtml(setting)}"`).join(' ');
@@ -100,19 +112,8 @@ function openForm(title, fields, submit, note = '') {
             : `<input id="field-${name}" name="${name}" value="${escapeHtml(value)}" ${extra}>`;
         return `<div class="form-group"><label for="field-${name}">${label}${attributes.required ? ' *' : ''}</label>${control}</div>`;
     }).join('');
-    form.onsubmit = async event => {
-        event.preventDefault();
-        const button = form.querySelector('[type=submit]');
-        button.disabled = true;
-        try {
-            await save(submit(new FormData(form)));
-            dialog.close();
-        } catch (error) {
-            byId('dialog-error').textContent = error.message;
-        } finally {
-            button.disabled = false;
-        }
-    };
+    addPasswordToggles(form);
+    bindForm(form, 'Saving…', () => save(submit(new FormData(form))), refresh);
     dialog.showModal();
 }
 
@@ -123,23 +124,23 @@ function employeeForm(employee) {
     const field = (name, label, attributes = {}) => ({ name, label, value: employee?.[name] ?? '', ...attributes });
     const number = { type: 'number', step: 'any', min: 0 };
     openForm(employee ? `Edit ${employee.personName}` : 'Add employee', [
-        ...(employee ? [] : [field('personId', 'Employee ID', { required: true, maxlength: 160 })]),
-        field('personName', 'Full name', { required: true, maxlength: 200 }),
-        field('gmail', 'Email', { type: 'email', required: true, maxlength: 254 }),
-        field('position', 'Position', { maxlength: 200 }),
-        field('department', 'Department', { maxlength: 200 }),
-        field('competencyLevels', 'Competency level', { maxlength: 200 }),
-        field('experienceYears', 'Years of experience', { ...number, max: 80 }),
-        field('costPerHour', 'Cost per hour (USD)', { ...number, required: true }),
-        field('capacity', 'Hours per week', { ...number, max: 168 }),
-        field('available', 'Time available for projects (%)', { ...number, max: 100 }),
+        ...(employee ? [] : [field('personId', 'Employee ID', { placeholder: 'e.g., E0081', required: true, maxlength: 160 })]),
+        field('personName', 'Full name', { placeholder: 'e.g., Nguyễn Minh Anh', required: true, maxlength: 200 }),
+        field('gmail', 'Email', { placeholder: 'e.g., anh.nguyen@company.com', type: 'email', required: true, maxlength: 254 }),
+        field('position', 'Position', { placeholder: 'e.g., Software Engineer', maxlength: 200 }),
+        field('department', 'Department', { placeholder: 'e.g., Frontend Team', maxlength: 200 }),
+        field('competencyLevels', 'Competency level', { placeholder: 'e.g., Senior', maxlength: 200 }),
+        field('experienceYears', 'Years of experience', { placeholder: 'e.g., 3', ...number, max: 80 }),
+        field('costPerHour', 'Cost per hour (USD)', { placeholder: 'e.g., 26', ...number, required: true }),
+        field('capacity', 'Hours per week', { placeholder: 'e.g., 40', ...number, max: 168 }),
+        field('available', 'Time available for projects (%)', { placeholder: 'e.g., 100', ...number, max: 100 }),
     ], form => employee
         ? api('/employees/' + encodeURIComponent(employee.personId), { method: 'PUT', json: values(form) })
         : api('/employees', { method: 'POST', json: values(form) }));
 }
 
 const passwordField = {
-    name: 'password', label: 'Password (at least 12 characters)', type: 'password',
+    name: 'password', label: 'Password', placeholder: 'At least 12 characters', type: 'password',
     required: true, minlength: 12, maxlength: 256, autocomplete: 'new-password',
 };
 
@@ -149,8 +150,8 @@ async function accountForm() {
     openForm('Add account', [
         { name: 'role', label: 'Role', options: ['Project Manager', 'Employee', 'Admin'].map(role => ({ value: role, label: role })) },
         { name: 'personId', label: 'Employee', options: people.map(({ personId, personName }) => ({ value: personId, label: `${personName} (${personId})` })) },
-        { name: 'displayName', label: 'Full name', required: true, maxlength: 200 },
-        { name: 'email', label: 'Email', type: 'email', required: true, maxlength: 254 },
+        { name: 'displayName', label: 'Full name', placeholder: 'e.g., Trần Hải Yến', required: true, maxlength: 200 },
+        { name: 'email', label: 'Email', placeholder: 'e.g., yen.tran@company.com', type: 'email', required: true, maxlength: 254 },
         passwordField,
     ], form => api('/accounts', { method: 'POST', json: {
         ...values(form),
@@ -196,36 +197,35 @@ function importForm() {
 const actions = {
     manager: id => managerForm(data.projects.find(item => item.projectId === id)),
     edit: id => employeeForm(data.employees.find(item => item.personId === id)),
-    status: id => {
+    status: async id => {
         const { active, personName } = data.employees.find(item => item.personId === id);
-        if (active && !confirm(`Deactivate ${personName}? Their account is locked and they are no longer suggested for teams.`)) return;
+        if (active && !await confirmAction(`Deactivate ${personName}?`,
+            'Their account is locked and they are no longer suggested for teams.', 'Deactivate', true)) return;
         return save(api(`/employees/${encodeURIComponent(id)}/status`, { method: 'PUT', json: { active: !active } }));
     },
     password: email => openForm(`Reset password for ${email}`, [passwordField],
         form => api('/accounts/password', { method: 'PUT', json: { email, ...values(form) } })),
-    lock: email => {
+    lock: async email => {
         const { locked } = data.accounts.find(item => item.email === email);
-        if (!locked && !confirm(`Lock ${email}? They are signed out at once.`)) return;
+        if (!locked && !await confirmAction(`Lock ${email}?`, 'They are signed out at once.', 'Lock', true)) return;
         return save(api('/accounts/status', { method: 'PUT', json: { email, locked: !locked } }));
     },
 };
 
-const run = task => Promise.resolve().then(task).catch(error => notify(error.message, true));
-
 byId('admin-main').addEventListener('click', event => {
     const button = event.target.closest('[data-action]');
-    if (button) run(() => actions[button.dataset.action](button.dataset.id));
+    if (button) runAction(button, 'Working…', async () => actions[button.dataset.action](button.dataset.id), refresh);
 });
 document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => open(button.dataset.view)));
 byId('employee-search').addEventListener('input', () => render('employees'));
 byId('add-employee').addEventListener('click', () => employeeForm());
 byId('import-employees').addEventListener('click', importForm);
-byId('add-account').addEventListener('click', () => run(accountForm));
-byId('dialog-cancel').addEventListener('click', () => byId('admin-dialog').close());
-byId('admin-logout').addEventListener('click', () => run(signOut));
+byId('add-account').addEventListener('click', event => runAction(event.currentTarget, 'Opening…', accountForm));
+byId('admin-logout').addEventListener('click', event => runAction(event.currentTarget, 'Signing out…', signOut));
 
-getSession().then(account => {
+const account = await loadAccount(byId('admin-main'));
+if (account) {
     byId('admin-name').textContent = account.personName;
     byId('admin-avatar').textContent = getInitials(account.personName);
-    return open(location.hash.slice(1) in data ? location.hash.slice(1) : 'projects');
-}).catch(() => window.location.assign('/login.html'));
+    await open(location.hash.slice(1) in data ? location.hash.slice(1) : 'projects');
+}

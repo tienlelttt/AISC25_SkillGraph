@@ -159,10 +159,26 @@ def process_request(req: DecisionRequest, driver: Driver, account=Depends(requir
         return session.execute_write(decide_certification, req, account["personId"])
 
 
-@employee_router.post("/notifications/{personId}")
-def check_notifications(personId: str, driver: Driver, account=Depends(require_employee)):
+def require_own_notifications(personId: str, account=Depends(require_employee)):
     if account["personId"] != personId:
         raise HTTPException(403, "You cannot access these notifications.")
+
+
+@employee_router.get("/notifications/{personId}/unread", dependencies=[Depends(require_own_notifications)])
+def count_unread_notifications(personId: str, driver: Driver):
+    with driver.session(database=DATABASE) as session:
+        return session.run(
+            """
+            MATCH (:Person {personId: $id})-[:HAS_NOTIF]->(n:Notification)
+            WHERE n.readAt IS NULL
+            RETURN count(n) AS unread
+            """,
+            id=personId,
+        ).single().data()
+
+
+@employee_router.post("/notifications/{personId}", dependencies=[Depends(require_own_notifications)])
+def read_notifications(personId: str, driver: Driver):
     with driver.session(database=DATABASE) as session:
         return session.run(
             """

@@ -4,43 +4,44 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Administration · SkillGraph</title>
+    <link rel="icon" href="/static/common/logo.svg" type="image/svg+xml">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/common/icons/style.css">
     <link rel="stylesheet" href="/static/common/theme.css" />
     <link rel="stylesheet" href="/static/pm/css/variables.css" />
     <link rel="stylesheet" href="/static/pm/css/layout.css" />
     <link rel="stylesheet" href="/static/pm/css/components.css" />
     <link rel="stylesheet" href="/static/pm/css/tasks.css" />
     <link rel="stylesheet" href="/static/pm/css/responsive.css" />
+    <link rel="stylesheet" href="/static/common/ui.css" />
     <link rel="stylesheet" href="/static/admin/admin.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
   </head>
   <body class="pm-page">
     <a class="skip-link" href="#admin-main">Skip to content</a>
     <div class="dashboard-container">
       <nav class="sidebar" aria-label="Administration">
         <div class="sidebar-top">
-          <h1 class="logo">SkillGraph</h1>
+          <h1 class="logo brand"><img src="/static/common/logo.svg" alt="" width="36" height="36"> SkillGraph</h1>
           <ul class="nav-menu">
-            <li class="nav-item"><button type="button" data-view="projects"><i class="bi bi-grid-fill" aria-hidden="true"></i> Projects</button></li>
-            <li class="nav-item"><button type="button" data-view="employees"><i class="bi bi-people-fill" aria-hidden="true"></i> Employees</button></li>
-            <li class="nav-item"><button type="button" data-view="accounts"><i class="bi bi-person-lock" aria-hidden="true"></i> Accounts</button></li>
+            <li class="nav-item"><button type="button" data-view="projects"><i class="ph-duotone ph-squares-four" aria-hidden="true"></i> Projects</button></li>
+            <li class="nav-item"><button type="button" data-view="employees"><i class="ph-duotone ph-users-three" aria-hidden="true"></i> Employees</button></li>
+            <li class="nav-item"><button type="button" data-view="accounts"><i class="ph-duotone ph-lock-key" aria-hidden="true"></i> Accounts</button></li>
           </ul>
         </div>
         <div class="sidebar-bottom">
           <hr class="sidebar-divider">
           <div class="user-profile-section">
-            <div class="user-avatar-circle" id="admin-avatar">AD</div>
+            <div class="user-avatar-circle" id="admin-avatar"></div>
             <div class="user-info-text">
-              <span class="user-name" id="admin-name">Loading...</span>
+              <span class="user-name" id="admin-name"></span>
               <span class="user-role">Administrator</span>
             </div>
           </div>
-          <button id="admin-logout" type="button" class="logout-link-btn"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout</button>
+          <button id="admin-logout" type="button" class="logout-link-btn"><i class="ph-duotone ph-sign-out" aria-hidden="true"></i> Logout</button>
         </div>
       </nav>
 
       <main class="main-content" id="admin-main">
-        <p id="admin-notice" class="admin-notice" role="status" hidden></p>
-
         <section id="projects" class="screen">
           <header class="main-header"><h2>Projects</h2></header>
           <div class="table-scroll" role="region" aria-label="Projects" tabindex="0">
@@ -55,9 +56,9 @@
           <header class="main-header">
             <h2>Employees</h2>
             <div class="admin-actions">
-              <input type="search" id="employee-search" placeholder="Search employees" aria-label="Search employees">
-              <button type="button" class="btn btn-secondary" id="import-employees"><i class="bi bi-upload" aria-hidden="true"></i> Import CSV</button>
-              <button type="button" class="btn btn-primary" id="add-employee"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add employee</button>
+              <input type="search" id="employee-search" placeholder="e.g., Nguyễn or E0001" aria-label="Search employees">
+              <button type="button" class="btn btn-secondary" id="import-employees"><i class="ph-duotone ph-upload-simple" aria-hidden="true"></i> Import CSV</button>
+              <button type="button" class="btn btn-primary" id="add-employee"><i class="ph-duotone ph-plus" aria-hidden="true"></i> Add employee</button>
             </div>
           </header>
           <div class="table-scroll" role="region" aria-label="Employees" tabindex="0">
@@ -71,7 +72,7 @@
         <section id="accounts" class="screen">
           <header class="main-header">
             <h2>Accounts</h2>
-            <button type="button" class="btn btn-primary" id="add-account"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add account</button>
+            <button type="button" class="btn btn-primary" id="add-account"><i class="ph-duotone ph-plus" aria-hidden="true"></i> Add account</button>
           </header>
           <div class="table-scroll" role="region" aria-label="Accounts" tabindex="0">
             <table class="task-table">
@@ -89,10 +90,10 @@
         <div class="modal-body">
           <p id="dialog-note"></p>
           <div id="dialog-fields"></div>
-          <p id="dialog-error" class="admin-error" role="alert"></p>
+          <p class="form-error" role="alert"></p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" id="dialog-cancel">Cancel</button>
+          <button type="reset" class="btn btn-secondary" data-close>Cancel</button>
           <button type="submit" class="btn btn-primary">Save</button>
         </div>
       </form>

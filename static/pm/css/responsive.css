@@ -1,8 +1,4 @@
-.pm-page {
-    background: var(--sg-bg);
-    color: var(--sg-ink);
-    line-height: 1.5;
-}
+
 .dashboard-container {
     grid-template-columns: 14.5rem minmax(0, 1fr);
     min-height: 100dvh;
@@ -32,12 +28,9 @@
 }
 .nav-menu .nav-item button:hover { background: var(--sg-bg); color: var(--sg-ink); }
 .nav-menu .nav-item.active button {
-    border-color: #dbeafe;
-    background: var(--sg-primary-soft);
     color: var(--sg-primary-hover);
 }
 .pm-page .logout-link-btn,
-.pm-page .nav-link-btn,
 .pm-page .btn {
     min-height: 44px;
 }

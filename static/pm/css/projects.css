@@ -30,20 +30,6 @@
   color: var(--secondary-text);
 }
 
-.progress-bar {
-  width: 100%;
-  height: 8px;
-  background-color: var(--bg-color);
-  border-radius: 4px;
-  overflow: hidden;
-  margin-top: 8px;
-}
-
-.progress {
-  height: 100%;
-  background-color: var(--primary-blue);
-}
-
 .task-info {
   display: flex;
   justify-content: space-between;
@@ -71,30 +57,16 @@
   text-decoration: underline;
 }
 
-.delete-project-btn {
-  background: none;
-  border: none;
-  color: var(--secondary-text);
-  cursor: pointer;
-  font-size: 16px;
-}
-.delete-project-btn:hover {
-  color: var(--danger-red);
-}
-
-.project-card .status {
-  align-self: flex-start;
-  width: fit-content;
-  display: inline-block;
-}
-
 /* Create Project Modal Specifics */
 .modal-task-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 8px;
+  min-height: 44px;
 }
+.modal-task-header h4, .task-area p { margin: 0; }
+.task-area p { margin-bottom: 10px; color: var(--sg-muted); }
+.project-dialog { width: 700px; }
 .task-area {
   border: 1px dashed var(--border-color);
   border-radius: 8px;
@@ -125,15 +97,10 @@
   flex-direction: column;
   gap: 16px;
 }
-.delete-task-btn {
-  background: none; border: none; color: var(--secondary-text); cursor: pointer;
-}
-.delete-task-btn:hover { color: var(--danger-red); }
-
 /* Style cho Task con bên trong Modal Project */
 .task-card {
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  background: var(--sg-bg);
+  border: 1px solid var(--sg-line);
   border-radius: 8px;
   margin-bottom: 16px;
   padding: 16px;
@@ -145,7 +112,7 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 12px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--sg-line);
   padding-bottom: 8px;
 }
 
@@ -153,16 +120,5 @@
   margin: 0;
   font-size: 14px;
   font-weight: 700;
-  color: #374151;
-}
-
-/* Nút xóa task con */
-.delete-task-sub-btn {
-  background: none;
-  border: none;
-  color: #9ca3af;
-  cursor: pointer;
-}
-.delete-task-sub-btn:hover {
-  color: #ef4444;
+  color: var(--sg-ink);
 }
