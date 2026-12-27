@@ -21,8 +21,7 @@ export function switchScreen(targetId) {
     }
 
     const fullscreen = target?.classList.contains('fullscreen-modal') ?? false;
-    document.querySelector('.pm-page .sidebar').inert = fullscreen;
-    document.querySelector('.pm-page .skip-link').inert = fullscreen;
+    document.querySelectorAll('.pm-page :is(.sidebar, .menu-bar, .skip-link)').forEach(part => { part.inert = fullscreen; });
     if (fullscreen) target.querySelector('.page-title').focus();
 
     const destination = navItems[targetId] || 'nav-projects';

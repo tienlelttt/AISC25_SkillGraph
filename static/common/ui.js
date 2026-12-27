@@ -218,3 +218,10 @@ window.addEventListener('online', () => {
 window.addEventListener('app-updated', () => showBanner('update-banner', 'SkillGraph was updated. Reload to use the new version.', {
     label: 'Reload', run: () => window.location.reload(),
 }));
+
+// On small screens the sidebar is a popover. Choosing a page or widening the window closes it.
+const sidebar = document.getElementById('sidebar');
+sidebar?.addEventListener('click', event => {
+    if (event.target.closest('.nav-item button')) sidebar.hidePopover();
+});
+matchMedia('(max-width: 900px)').addEventListener('change', () => sidebar?.hidePopover());

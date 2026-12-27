@@ -1,4 +1,5 @@
 
+.menu-bar { display: none; }
 .dashboard-container {
     grid-template-columns: 14.5rem minmax(0, 1fr);
     min-height: 100dvh;
@@ -89,28 +90,47 @@
 .team-detail-panel.open { visibility: visible; }
 
 @media (max-width: 900px) {
-    .dashboard-container { grid-template-columns: minmax(0, 1fr); }
-    .pm-page .sidebar {
-        position: static;
-        height: auto;
-        padding: 1rem;
-        border-right: 0;
-        border-bottom: 1px solid var(--sg-line);
-        gap: .6rem;
-    }
-    .pm-page .logo { margin: 0 0 .45rem; }
-    .pm-page .nav-menu { display: flex; gap: .5rem; flex-wrap: wrap; }
-    .nav-menu .nav-item button { margin: 0; }
-    .pm-page .sidebar-bottom {
+    .dashboard-container { grid-template: auto 1fr / minmax(0, 1fr); }
+    .menu-bar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: .75rem;
-        padding: 0;
+        gap: .25rem;
+        padding: .4rem .6rem;
+        border-bottom: 1px solid var(--sg-line);
+        background: var(--sg-surface);
     }
-    .pm-page .sidebar-divider { display: none; }
-    .pm-page .user-profile-section { margin: 0; padding: 0; min-width: 0; }
-    .pm-page .logout-link-btn { width: auto; flex-shrink: 0; }
+    .menu-bar .brand { font-size: 18px; }
+    .menu-bar .brand img { width: 1.75rem; height: 1.75rem; }
+    /* The count sits inside the closed menu, so the button carries a dot. */
+    .pm-page:has(#pending-badge:not([hidden])) .menu-bar .btn { position: relative; }
+    .pm-page:has(#pending-badge:not([hidden])) .menu-bar .btn::after {
+        content: '';
+        position: absolute;
+        top: 7px;
+        right: 5px;
+        width: 9px;
+        height: 9px;
+        border: 2px solid var(--sg-surface);
+        border-radius: 50%;
+        background: var(--sg-danger);
+        box-sizing: content-box;
+    }
+    .pm-page nav.sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: min(17rem, 85vw);
+        max-height: none;
+        background: var(--sg-surface);
+        translate: -100%;
+        transition: translate .2s, display .2s allow-discrete, overlay .2s allow-discrete;
+    }
+    .pm-page nav.sidebar:not(:popover-open) { display: none; }
+    .pm-page nav.sidebar:popover-open { translate: 0; box-shadow: 0 0 40px rgb(21 35 63 / 25%); }
+    @starting-style { .pm-page nav.sidebar:popover-open { translate: -100%; } }
+    .sidebar::backdrop { background: rgb(21 35 63 / 40%); }
     .task-detail-layout { grid-template-columns: minmax(0, 1fr); }
 }
 

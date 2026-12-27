@@ -22,7 +22,11 @@
   <body class="pm-page">
     <a class="skip-link" href="#pm-main">Skip to content</a>
     <div class="dashboard-container">
-      <nav class="sidebar" aria-label="Project manager workspace">
+      <div class="menu-bar">
+        <button type="button" class="btn btn-icon" popovertarget="sidebar" aria-label="Menu"><i class="ph-duotone ph-list" aria-hidden="true"></i></button>
+        <span class="brand"><img src="/static/common/logo.svg" alt=""> SkillGraph</span>
+      </div>
+      <nav class="sidebar" id="sidebar" popover aria-label="Project manager workspace">
         <div class="sidebar-top">
           <h1 class="logo brand"><img src="/static/common/logo.svg" alt="" width="36" height="36"> SkillGraph</h1>
           <ul class="nav-menu">
