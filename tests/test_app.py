@@ -69,11 +69,18 @@ def graph_clients(monkeypatch):
 
 
 def test_login_pages_work_without_database(offline_client):
-    for path in ("/", "/login.html"):
+    for path in ("/", "/login"):
         response = offline_client.get(path)
         assert response.status_code == 200
         assert "SkillGraph" in response.text
     assert offline_client.get("/health").status_code == 503
+
+
+def test_old_page_addresses_still_open(offline_client):
+    for old, new in (("login", "/login"), ("admin", "/admin"), ("pm-dashboard", "/pm"), ("index", "/employee")):
+        response = offline_client.get(f"/{old}.html", follow_redirects=False)
+        assert (response.status_code, response.headers["location"]) == (303, new)
+    assert offline_client.get("/unknown.html").status_code == 404
 
 
 def test_pages_can_notice_an_update(offline_client):
@@ -85,16 +92,16 @@ def test_pages_can_notice_an_update(offline_client):
 def test_anonymous_access_requires_a_session(offline_client):
     assert offline_client.get("/api/projects").status_code == 401
     assert offline_client.get("/api/v1/employees/E0001").status_code == 401
-    page = offline_client.get("/pm-dashboard.html", follow_redirects=False)
+    page = offline_client.get("/pm", follow_redirects=False)
     assert page.status_code == 303
-    assert page.headers["location"] == "/login.html"
+    assert page.headers["location"] == "/login"
     # Without a database nobody can be recognised, so the sign-in page explains why.
     offline_client.cookies.set(auth.COOKIE_NAME, "x" * 43)
-    page = offline_client.get("/pm-dashboard.html", follow_redirects=False)
-    assert page.headers["location"] == "/login.html?reason=unavailable"
+    page = offline_client.get("/pm", follow_redirects=False)
+    assert page.headers["location"] == "/login?reason=unavailable"
     offline_client.cookies.set(auth.COOKIE_NAME, "too-short")
-    page = offline_client.get("/pm-dashboard.html", follow_redirects=False)
-    assert page.headers["location"] == "/login.html?reason=expired"
+    page = offline_client.get("/pm", follow_redirects=False)
+    assert page.headers["location"] == "/login?reason=expired"
     offline_client.cookies.clear()
     response = offline_client.post(
         "/api/v1/login", json={"email": "pm@skillgraph.vn", "password": "invalid"}
@@ -600,8 +607,8 @@ def test_projects_belong_to_one_manager(graph_clients, admin_client):
     assert sign_in(other, email, password).status_code == 200
     for client in (pm, employee):
         assert client.get("/api/admin/projects").status_code == 403
-        assert client.get("/admin.html", follow_redirects=False).status_code == 303
-    assert admin.get("/admin.html").status_code == 200
+        assert client.get("/admin", follow_redirects=False).status_code == 303
+    assert admin.get("/admin").status_code == 200
     assert admin.get("/api/projects").status_code == 403
 
     def denied(client):

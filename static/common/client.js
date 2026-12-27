@@ -47,7 +47,7 @@ export async function apiFetch(url, { method = 'GET', json, body, changesData = 
     if (version && version !== appVersion) window.dispatchEvent(new Event('app-updated'));
 
     if (response.ok) return result;
-    if (response.status === 401 && url !== '/api/v1/login') window.location.assign('/login.html?reason=expired');
+    if (response.status === 401 && url !== '/api/v1/login') window.location.assign('/login?reason=expired');
     throw new RequestError(result?.message || (response.status >= 500
         ? 'Something went wrong on the server. Try again in a moment.'
         : `The request was not accepted (${response.status}).`), response.status);
@@ -60,5 +60,5 @@ export async function signOut() {
     for (const key of ['personId', 'personName', 'lastScreen', 'lastProjectId', 'lastProjectName', 'lastTaskId', 'lastTaskName']) {
         localStorage.removeItem(key);
     }
-    window.location.assign('/login.html');
+    window.location.assign('/login');
 }

@@ -17,7 +17,9 @@ from skillgraph.services.skill_analysis import create_client
 
 logger = logging.getLogger(__name__)
 TEMPLATES = ROOT / "templates"
-HOME_PAGES = {"Admin": "/admin.html", "Project Manager": "/pm-dashboard.html", "Employee": "/index.html"}
+HOME_PAGES = {"Admin": "/admin", "Project Manager": "/pm", "Employee": "/employee"}
+# Bookmarks and open tabs from before the addresses were shortened.
+OLD_PAGES = {"login": "/login", "admin": "/admin", "pm-dashboard": "/pm", "index": "/employee"}
 
 
 def read_version():
@@ -79,7 +81,7 @@ def answer_failure(request: Request, message: str, status: int, headers=None):
     if request.url.path not in HOME_PAGES.values():
         return JSONResponse({"message": message}, status_code=status, headers=headers)
     reason = "unavailable" if status >= 500 else "expired" if auth.COOKIE_NAME in request.cookies else None
-    return RedirectResponse("/login.html" + (f"?reason={reason}" if reason else ""), status_code=303)
+    return RedirectResponse("/login" + (f"?reason={reason}" if reason else ""), status_code=303)
 
 
 @app.exception_handler(HTTPException)
@@ -107,7 +109,7 @@ async def handle_database_error(request: Request, exc: Exception):
 
 
 @app.get("/")
-@app.get("/login.html")
+@app.get("/login")
 def read_login():
     return FileResponse(TEMPLATES / "login.html")
 
@@ -118,19 +120,26 @@ def home_page(account, role, template):
     return FileResponse(TEMPLATES / template)
 
 
-@app.get("/index.html")
+@app.get("/employee")
 def read_employee_dashboard(account=Depends(current_account)):
     return home_page(account, "Employee", "employee_index.html")
 
 
-@app.get("/pm-dashboard.html")
+@app.get("/pm")
 def read_pm_dashboard(account=Depends(current_account)):
     return home_page(account, "Project Manager", "pm_dashboard.html")
 
 
-@app.get("/admin.html")
+@app.get("/admin")
 def read_admin_dashboard(account=Depends(current_account)):
     return home_page(account, "Admin", "admin.html")
+
+
+@app.get("/{page}.html")
+def read_old_page(page: str):
+    if page not in OLD_PAGES:
+        raise HTTPException(404, "Not Found")
+    return RedirectResponse(OLD_PAGES[page], status_code=303)
 
 
 @app.get("/health")

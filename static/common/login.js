@@ -35,7 +35,7 @@ form.addEventListener('submit', async event => {
             method: 'POST', changesData: false, json: { email: email.value, password: password.value },
         });
         // The server redirects each role to its own page.
-        window.location.assign('/index.html');
+        window.location.assign('/employee');
     } catch (error) {
         showMessage(error.message);
         if (error.status === 401) {
