@@ -41,7 +41,7 @@
 }
 .login-subtitle { margin: 0 0 1.75rem; color: var(--sg-muted); }
 #login-form { display: grid; gap: 1.1rem; }
-#login-form :is(input, .btn) { min-block-size: 48px; font-size: 1rem; }
+#login-form :is(input, .btn) { min-block-size: 44px; font-size: 1rem; }
 
 .error-message { margin: 0; }
 .error-message.show {

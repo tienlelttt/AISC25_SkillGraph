@@ -17,8 +17,8 @@
     gap: .65rem;
     text-align: left;
     width: 100%;
-    min-height: 44px;
-    padding: .55rem .7rem;
+    min-height: 40px;
+    padding: .4rem .7rem;
     margin-bottom: .4rem;
     border: 1px solid transparent;
     border-radius: .6rem;
@@ -29,10 +29,6 @@
 .nav-menu .nav-item button:hover { background: var(--sg-bg); color: var(--sg-ink); }
 .nav-menu .nav-item.active button {
     color: var(--sg-primary-hover);
-}
-.pm-page .logout-link-btn,
-.pm-page .btn {
-    min-height: 44px;
 }
 .pm-page .main-content {
     min-width: 0;
@@ -73,7 +69,7 @@
     border-radius: var(--sg-radius);
 }
 .pm-page .task-table { min-width: 52rem; }
-.pm-page :is(button, input, select, textarea, a, [tabindex]):focus-visible {
+.pm-page :is(button, a, [tabindex]):focus-visible {
     outline: 3px solid var(--sg-focus);
     outline-offset: 3px;
 }
@@ -93,7 +89,6 @@
 .coverage-card span { display: block; }
 .team-detail-panel { width: min(100%, 28rem); visibility: hidden; }
 .team-detail-panel.open { visibility: visible; }
-.pm-page :is(.btn-icon, .send-btn) { min-width: 44px; min-height: 44px; }
 
 @media (max-width: 900px) {
     .dashboard-container { grid-template-columns: minmax(0, 1fr); }

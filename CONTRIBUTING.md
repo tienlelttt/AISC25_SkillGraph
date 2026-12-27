@@ -57,6 +57,7 @@ Các phần dùng chung trong `static/common/`:
 - `client.js`: gọi API bằng `apiFetch`. Hàm này xử lý mất mạng, hết giờ chờ, hết phiên và lỗi máy chủ, nên không gọi `fetch` trực tiếp.
 - `ui.js`: `showLoading`, `showEmpty`, `showError` cho danh sách; `bindForm` cho biểu mẫu trong hộp thoại; `runAction` cho nút bấm; `toast` và `confirmAction` thay cho `alert` và `confirm`.
 - `theme.css` giữ màu, `ui.css` giữ nút, icon, biểu mẫu, bảng và hộp thoại. Tệp CSS của từng màn hình chỉ chứa phần bố cục riêng.
+- Mỗi vùng có một nút `btn-primary`, các nút khác dùng `btn-secondary`, nút trong dòng bảng dùng `icon-btn` kèm `title` và `aria-label`. Trạng thái dùng `status-tag` với lớp `active`, `in-progress`, `planning` hoặc `inactive`; icon và màu do `ui.css` lo.
 - `icons/`: bộ Phosphor Duotone. Tra tên icon tại [phosphoricons.com](https://phosphoricons.com).
 
 Trước khi coi một tính năng là xong:
