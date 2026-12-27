@@ -148,8 +148,8 @@ const html = `
                 </select>
             </div>
 
-            <button type="button" class="btn-icon delete-skill-btn" aria-label="Remove ${escapeHtml(name)}">
-                <i class="ph-duotone ph-trash text-red-500"></i>
+            <button type="button" class="icon-btn icon-btn-danger delete-skill-btn" title="Remove" aria-label="Remove ${escapeHtml(name)}">
+                <i class="ph-duotone ph-trash"></i>
             </button>
         </div>
     </div>

@@ -13,6 +13,9 @@
 }
 
 #detail-task-list td:not(:nth-child(2)) { white-space: nowrap; }
+/* The archive button keeps its place when a finished task has no edit button. */
+#detail-task-list .row-actions { display: grid; grid-template-columns: auto repeat(2, auto); justify-content: start; }
+#detail-task-list .delete-task-btn { grid-column: 3; }
 
 /* ============================== */
 /* FULLSCREEN MODAL (CHAT & DETAIL) */
@@ -59,11 +62,11 @@
 .chat-input-area { padding: 15px; border-top: 1px solid var(--border-color); background-color: white; }
 .input-field {
   display: flex; background-color: var(--bg-color); border: 1px solid var(--border-color);
-  border-radius: 24px; padding: 4px 4px 4px 16px;
+  border-radius: var(--sg-radius-control); padding: 4px;
 }
 .input-field input { background: transparent; border: none; flex-grow: 1; outline: none; }
 .send-btn {
-  background-color: var(--primary-blue); border-radius: 50%; width: 36px; height: 36px;
+  background-color: var(--primary-blue); border-radius: 7px; width: 36px; height: 36px;
   display: flex; align-items: center; justify-content: center; color: white; border: none; cursor: pointer;
 }
 
@@ -290,14 +293,6 @@
   gap: 8px;
 }
 
-.skill-priority-input {
-  width: 50px;
-  padding: 4px;
-  border: 1px solid var(--sg-line);
-  border-radius: 4px;
-  text-align: center;
-}
-
 /* Selected Team Card */
 .coverage-card.selected {
   border-color: var(--sg-primary);
@@ -324,6 +319,6 @@
   padding: 0 16px 16px;
 }
 .replace-panel select {
-  flex: 1 1 14rem; min-width: 0; min-height: 44px; padding: 8px;
+  flex: 1 1 14rem; min-width: 0; padding: 8px;
   border: 1px solid var(--sg-control); border-radius: 8px;
 }

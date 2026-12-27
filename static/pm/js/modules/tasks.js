@@ -39,9 +39,11 @@ export async function loadProjectDetails(projectName, projectId) {
                     <td>${teamSizeLabel(task.teamSize)}</td>
                     <td>${formatYMDtoDMY(task.startDate)}</td>
                     <td>${formatYMDtoDMY(task.endDate)}</td>
-                    <td><a href="#" class="view-details">View Detail</a></td>
-                    <td>${task.status === 'Completed' ? '' : '<button class="btn-edit-task" type="button" aria-label="Edit task"><i class="ph-duotone ph-pencil-simple"></i></button>'}</td>
-                    <td><button class="delete-task-btn" type="button" aria-label="Archive task"><i class="ph-duotone ph-trash"></i></button></td>
+                    <td><div class="row-actions">
+                        <a href="#" class="btn btn-secondary view-details">View Details</a>
+                        ${task.status === 'Completed' ? '' : '<button class="btn-edit-task" type="button" title="Edit" aria-label="Edit task"><i class="ph-duotone ph-pencil-simple"></i></button>'}
+                        <button class="delete-task-btn" type="button" title="Archive" aria-label="Archive task"><i class="ph-duotone ph-trash"></i></button>
+                    </div></td>
                 </tr>`;
             listEl.insertAdjacentHTML("beforeend", html);
         });

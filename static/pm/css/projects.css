@@ -47,16 +47,6 @@
   border-top: 1px solid var(--border-color);
 }
 
-.view-details {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--primary-blue);
-  cursor: pointer;
-}
-.view-details:hover {
-  text-decoration: underline;
-}
-
 /* Create Project Modal Specifics */
 .modal-task-header {
   display: flex;
