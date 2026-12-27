@@ -1,12 +1,14 @@
 import { escapeHtml } from '../../../common/client.js';
+import { formatMoney, getInitials } from '../../../common/format.js';
+import { runAction, showEmpty, showError, showLoading, toast } from '../../../common/ui.js';
 import * as API from '../api.js';
 import { state, setState } from '../state.js';
 import { switchScreen } from '../router.js';
-import { formatMoney } from '../utils.js';
 import { openTaskDetailsReadView } from './tasks.js'; // Import chéo để chuyển màn hình sau khi assign
 
 let savedSkills = '[]';
 let teamRequest = 0;
+const updateLabel = '<i class="ph-duotone ph-arrows-clockwise" aria-hidden="true"></i> Update Skills';
 
 // --- 1. KHỞI TẠO (Sự kiện & Reset) ---
 export function initAI() {
@@ -37,14 +39,14 @@ export async function openAIAssistant(taskId, taskName) {
     // Update Header
     document.getElementById('chat-task-name').textContent = taskName;
 
-    // Reset UI
     resetAIUI();
-
-    // Load Saved Skills (Persistence)
-    await loadSavedSkills(taskId);
-    if (state.currentTaskId !== taskId) return;
-
     switchScreen('task-chat-assistant');
+    await loadSavedSkills(taskId);
+}
+
+// Saving replaces every skill of the task, so nothing can be added or saved before the saved ones are loaded.
+function setSkillsReady(ready) {
+    for (const id of ['ai-chat-send-btn', 'ai-add-skill-btn', 'done-skills-btn']) document.getElementById(id).disabled = !ready;
 }
 
 function resetAIUI() {
@@ -53,7 +55,7 @@ function resetAIUI() {
         <div class="message-group">
             <p class="message-time">System</p>
             <div class="chat-bubble chat-ai">
-                Mô tả yêu cầu của task để tôi gợi ý kỹ năng.
+                Describe the task and I will suggest the skills it needs.
             </div>
         </div>`;
 
@@ -64,10 +66,8 @@ function resetAIUI() {
     savedSkills = '[]';
     document.getElementById('ai-skills-container').innerHTML = '';
     document.getElementById('find-teams-btn').disabled = true;
-    const doneBtn = document.getElementById('done-skills-btn');
-    doneBtn.textContent = 'Done';
-    doneBtn.classList.remove('btn-success');
-    doneBtn.disabled = false;
+    document.getElementById('done-skills-btn').textContent = 'Save Skills';
+    setSkillsReady(false);
 }
 
 function clearTeamSelection() {
@@ -86,35 +86,29 @@ function clearTeamSelection() {
 async function loadSavedSkills(taskId) {
     const container = document.getElementById('ai-skills-container');
 
-    container.innerHTML = '<div class="loader-container">Loading saved skills...</div>';
-
+    showLoading(container, 'Loading saved skills…');
     try {
         const skills = await API.getTaskSkills(taskId);
         if (state.currentTaskId !== taskId) return;
-        container.innerHTML = '';
-
         if (skills.length > 0) {
+            container.innerHTML = '';
             skills.forEach(s => renderSkillItem(s.skillName, s.priority, s.requiredLevel));
-            // Enable buttons
-            const doneBtn = document.getElementById('done-skills-btn');
-            doneBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Update Skills';
-            doneBtn.classList.add('btn-success'); // Style xanh lá
+            document.getElementById('done-skills-btn').innerHTML = updateLabel;
         } else {
-            container.innerHTML = '<p class="text-gray-500 italic text-center mt-4">Chưa có kỹ năng. Hãy chat với AI hoặc thêm thủ công.</p>';
+            showEmpty(container, 'No skills yet. Describe the task in the chat or add skills yourself.');
         }
         savedSkills = JSON.stringify(readSkills());
+        setSkillsReady(true);
         updateSkillState();
-    } catch (e) {
-        if (state.currentTaskId !== taskId) return;
-        container.innerHTML = `<p class="text-red-500">Lỗi: ${escapeHtml(e.message)}</p>`;
+    } catch (error) {
+        if (state.currentTaskId === taskId) showError(container, error, () => loadSavedSkills(taskId));
     }
 }
 
 function renderSkillItem(name, priority, level) {
     const container = document.getElementById('ai-skills-container');
 
-    // Xóa dòng thông báo rỗng nếu có
-    if (container.querySelector('p')) container.innerHTML = '';
+    container.querySelector('.state')?.remove();
 
     // Kiểm tra trùng lặp
     const id = `skill-${String(name).toLowerCase().replace(/\s+/g, '-')}`;
@@ -141,13 +135,12 @@ const html = `
 
             <div style="display:flex; align-items:center; gap:5px;">
                 <span class="text-xs text-gray-500">Level:</span>
-                <input type="number" class="skill-level-input" aria-label="Required level for ${escapeHtml(name)}" value="${l}" step="0.5" min="1" max="5"
-                    style="width: 50px; padding: 4px; border: 1px solid #d1d5db; border-radius: 4px; text-align: center;">
+                <input type="number" class="skill-level-input" aria-label="Required level for ${escapeHtml(name)}" value="${l}" step="0.5" min="1" max="5" style="width: 4.5rem;">
             </div>
 
             <div style="display:flex; align-items:center; gap:5px;">
                 <span class="text-xs text-gray-500">Priority:</span>
-                <select class="skill-priority-input" aria-label="Priority for ${escapeHtml(name)}" style="width: 45px; padding: 4px; border: 1px solid #d1d5db; border-radius: 4px; cursor: pointer;">
+                <select class="skill-priority-input" aria-label="Priority for ${escapeHtml(name)}" style="width: 4rem;">
                     <option value="3" ${p === 3 ? 'selected' : ''}>3</option>
                     <option value="2" ${p === 2 ? 'selected' : ''}>2</option>
                     <option value="1" ${p === 1 ? 'selected' : ''}>1</option>
@@ -155,8 +148,8 @@ const html = `
                 </select>
             </div>
 
-            <button type="button" class="btn-icon delete-skill-btn" aria-label="Remove ${escapeHtml(name)}" style="background:none; border:none; cursor:pointer;">
-                <i class="fas fa-trash-alt text-red-500"></i>
+            <button type="button" class="btn-icon delete-skill-btn" aria-label="Remove ${escapeHtml(name)}">
+                <i class="ph-duotone ph-trash text-red-500"></i>
             </button>
         </div>
     </div>
@@ -185,7 +178,7 @@ function readSkills() {
 function updateSkillState() {
     const skills = readSkills();
     const unsaved = JSON.stringify(skills) !== savedSkills;
-    document.getElementById('skill-count-label').textContent = `${skills.length} skills ${unsaved ? '(chưa lưu)' : 'saved'}`;
+    document.getElementById('skill-count-label').textContent = `${skills.length} skills ${unsaved ? '(not saved)' : 'saved'}`;
     document.getElementById('find-teams-btn').disabled = unsaved || !skills.some(skill => skill.priority > 0);
     if (unsaved) {
         clearTeamSelection();
@@ -203,51 +196,33 @@ function handleAddManualSkill() {
     }
 }
 
-// Hàm xử lý nút DONE (Lưu vào DB)
-export async function handleDoneSkills() {
+async function handleDoneSkills() {
     const taskId = state.currentTaskId;
-    const skillsData = readSkills();
-
-    const btn = document.getElementById('done-skills-btn');
-    const originalText = btn.innerHTML;
-    btn.textContent = "Saving...";
-    btn.disabled = true;
-
-    try {
-        await API.saveSkillsBulk(taskId, skillsData);
-        if (state.currentTaskId !== taskId) return;
-        savedSkills = JSON.stringify(skillsData);
-        clearTeamSelection();
-        document.getElementById('team-recommendations-grid').replaceChildren();
-
-        btn.innerHTML = '<i class="fas fa-check"></i> Saved';
-        btn.classList.add('btn-success');
-        updateSkillState();
-
-        setTimeout(() => {
-            if (state.currentTaskId !== taskId) return;
-            btn.innerHTML = '<i class="fas fa-sync-alt"></i> Update Skills';
-            btn.disabled = false;
-        }, 2000);
-
-    } catch (e) {
-        alert("Lỗi lưu skill: " + e.message);
-        if (state.currentTaskId !== taskId) return;
-        btn.innerHTML = originalText;
-        btn.disabled = false;
-    }
+    const skills = readSkills();
+    const button = document.getElementById('done-skills-btn');
+    const saved = await runAction(button, 'Saving…', async () => {
+        toast((await API.saveSkillsBulk(taskId, skills)).message);
+    });
+    if (!saved || state.currentTaskId !== taskId) return;
+    savedSkills = JSON.stringify(skills);
+    clearTeamSelection();
+    document.getElementById('team-recommendations-grid').replaceChildren();
+    button.innerHTML = updateLabel;
+    updateSkillState();
 }
 
 // --- 3. LOGIC CHAT AI ---
 async function sendChatMessage() {
     const input = document.getElementById('ai-chat-input');
     const message = input.value.trim();
-    if (!message) return;
+    const sendButton = document.getElementById('ai-chat-send-btn');
+    if (!message || sendButton.disabled) return;
 
     appendChatBubble(message, 'user');
     input.value = '';
+    sendButton.disabled = true;
 
-    const loadingBubble = appendChatBubble('Đang phân tích...', 'ai');
+    const loadingBubble = appendChatBubble('Analyzing…', 'ai');
     const taskId = state.currentTaskId;
 
     try {
@@ -257,18 +232,15 @@ async function sendChatMessage() {
         appendChatBubble(res.reply, 'ai');
 
         if (res.skills_suggested && res.skills_suggested.length > 0) {
-            // AI bây giờ trả về list object: [{name: "Java", level: 4.0}, ...]
-            res.skills_suggested.forEach(item => {
-                // Kiểm tra xem item là string (cũ) hay object (mới) để xử lý
-                const skillName = item.name || item;
-                const skillLevel = item.level || 3.0;
-                const skillPriority = item.priority ?? 3;
-                renderSkillItem(skillName, skillPriority, skillLevel);
-            });
+            res.skills_suggested.forEach(item => renderSkillItem(item.name, item.priority, item.level));
             updateSkillState();
         }
     } catch (e) {
-        loadingBubble.textContent = "Lỗi kết nối AI: " + e.message;
+        if (state.currentTaskId !== taskId) return;
+        loadingBubble.textContent = e.message;
+        input.value ||= message;
+    } finally {
+        if (state.currentTaskId === taskId) sendButton.disabled = false;
     }
 }
 
@@ -288,9 +260,9 @@ function appendChatBubble(text, type) {
 }
 
 // --- 4. LOGIC TEAM RECOMMENDATION ---
-export async function handleFindTeams() {
+async function handleFindTeams() {
     const container = document.getElementById('team-recommendations-grid');
-    container.innerHTML = '<div class="loader-container">Finding best teams...</div>';
+    showLoading(container, 'Comparing teams. This can take up to 30 seconds…');
 
     clearTeamSelection();
     const request = teamRequest;
@@ -298,12 +270,11 @@ export async function handleFindTeams() {
     try {
         const teams = await API.recommendTeams(state.currentTaskId);
         if (request !== teamRequest) return;
-        container.innerHTML = '';
-
         if (teams.length === 0) {
-            container.innerHTML = '<p class="text-center w-full">Không đủ ứng viên có kỹ năng phù hợp và còn công suất trong lịch task.</p>';
+            showEmpty(container, 'Not enough employees have these skills and free hours in the task dates.');
             return;
         }
+        container.innerHTML = '';
 
         teams.forEach(team => {
             const card = document.createElement('button');
@@ -337,7 +308,7 @@ export async function handleFindTeams() {
         });
     } catch (e) {
         if (request !== teamRequest) return;
-        container.innerHTML = `<p class="text-red-500 text-center">Lỗi tìm team: ${escapeHtml(e.message)}</p>`;
+        showError(container, e, handleFindTeams);
     }
 }
 
@@ -358,7 +329,7 @@ function showTeamDetailPanel(teamData) {
 
     // Members List
     document.getElementById('team-members-scroll').innerHTML = teamData.members.map(m => {
-        const initials = m.fullName.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+        const initials = getInitials(m.fullName);
         const badgeClass = m.skillMatch >= 80 ? 'badge-green' : (m.skillMatch >= 50 ? 'badge-yellow' : 'badge-red');
 
         return `
@@ -376,7 +347,7 @@ function showTeamDetailPanel(teamData) {
 
     // Update Footer Status
     const statusText = document.getElementById('ready-status-text');
-    statusText.innerHTML = '<i class="fas fa-check-circle text-green-500"></i> Ready to assign team';
+    statusText.innerHTML = '<i class="ph-duotone ph-check-circle text-green-500"></i> Ready to assign team';
     statusText.className = 'ready-assign-status active';
 
     document.getElementById('assign-team-btn').disabled = false;
@@ -386,31 +357,16 @@ function showTeamDetailPanel(teamData) {
 }
 
 // --- 5. ASSIGN TEAM ---
-export async function handleAssignTeam() {
-    if (!state.selectedTeamMembers || !state.currentTaskId) return;
-
-    const { currentTaskId: taskId, currentTaskName: taskName } = state;
-    const btn = document.getElementById('assign-team-btn');
-    btn.textContent = "Assigning...";
-    btn.disabled = true;
-
-    try {
-        await API.assignTeam(taskId, state.selectedTeamMembers);
-        alert("Gán team thành công! Task chuyển sang In-Progress.");
+async function handleAssignTeam() {
+    const { currentTaskId: taskId, currentTaskName: taskName, selectedTeamMembers: members } = state;
+    if (!members || !taskId) return;
+    const assigned = await runAction(document.getElementById('assign-team-btn'), 'Assigning…', async () => {
+        toast((await API.assignTeam(taskId, members)).message);
+    }, () => {
+        // The task or the employees changed after this search, so the suggestions are out of date.
         if (state.currentTaskId !== taskId) return;
-
-        // Chuyển sang màn hình Detail View của task đó
-        if (typeof openTaskDetailsReadView === 'function') {
-            await openTaskDetailsReadView(taskId, taskName);
-        } else {
-            // Nếu import chéo lỗi thì reload trang
-            window.location.reload();
-        }
-
-    } catch (e) {
-        alert("Lỗi: " + e.message);
-        if (state.currentTaskId !== taskId) return;
-        btn.textContent = "Confirm & Assign Team";
-        btn.disabled = false;
-    }
+        clearTeamSelection();
+        showEmpty(document.getElementById('team-recommendations-grid'), 'These suggestions are out of date. Find teams again.');
+    });
+    if (assigned && state.currentTaskId === taskId) await openTaskDetailsReadView(taskId, taskName);
 }

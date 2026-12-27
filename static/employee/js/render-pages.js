@@ -1,4 +1,5 @@
 import { escapeHtml } from '../../common/client.js';
+import { getInitials } from '../../common/format.js';
 
 /* VAI TRÒ: File "Thợ Vẽ" (View)
   [PHIÊN BẢN ĐẦY ĐỦ - Sửa lỗi Cấu Trúc HTML Khóa Học]
@@ -7,17 +8,6 @@ import { escapeHtml } from '../../common/client.js';
 // === 1. CÁC HÀM RENDER SIDEBAR (Giữ nguyên) ===
 
 function renderSidebarProfile(employeeData) {
-    if (!employeeData) {
-        document.getElementById('profile-name').textContent = 'Lỗi tải dữ liệu (Null)';
-        document.getElementById('profile-title').textContent = '...';
-        document.getElementById('profile-id').textContent = '...';
-        document.getElementById('profile-email').textContent = '...';
-        document.getElementById('profile-department').textContent = '...';
-        document.getElementById('profile-experience').textContent = '...';
-        document.getElementById('profile-status').textContent = '...';
-        document.getElementById('profile-certifications-list').innerHTML = '<li>Lỗi tải</li>';
-        return;
-    }
     document.getElementById('profile-name').textContent = employeeData.personName;
     document.getElementById('profile-title').textContent = employeeData.position;
     document.getElementById('profile-id').textContent = employeeData.personId;
@@ -25,42 +15,19 @@ function renderSidebarProfile(employeeData) {
     document.getElementById('profile-department').textContent = employeeData.department;
     document.getElementById('profile-experience').textContent = `${employeeData.experienceYears} years`;
 
-    // [DÁN KHỐI MỚI NÀY VÀO]
-    // Lấy thẻ badge
+    const available = employeeData.projectStatus === 'Available';
     const statusBadge = document.getElementById('profile-status');
+    statusBadge.textContent = available ? 'Available' : 'Unavailable';
+    statusBadge.className = `status-badge ${available ? 'available' : 'busy'}`;
 
-    // KIỂM TRA LOGIC MỚI THEO YÊU CẦU
-    if (employeeData.projectStatus === 'Available') {
-
-        // 1. Đặt Tên: Available
-        statusBadge.textContent = 'Available';
-
-        // 2. Đặt Màu: Xanh lá
-        statusBadge.classList.remove('in-progress');
-        statusBadge.classList.add('on-project');
-
-    } else { //'On Project'
-
-        statusBadge.textContent = 'Unavailable';
-        statusBadge.classList.remove('on-project');
-        statusBadge.classList.add('in-progress');
-    }
-
-    // Xóa class 'available' cũ (nếu có) để đảm bảo không bị xung đột
-    statusBadge.classList.remove('available');
-// [HẾT KHỐI MỚI]
-
-    const firstName = employeeData.personName.split(' ')[0];
-    document.getElementById('welcome-message').textContent = `Welcome back, ${firstName}`;
-    const initials = employeeData.personName.split(' ').map(n => n[0]).join('').substring(0, 2);
-    document.getElementById('profile-avatar').textContent = initials.toUpperCase();
+    document.getElementById('profile-avatar').textContent = getInitials(employeeData.personName);
     const certList = document.getElementById('profile-certifications-list');
     certList.innerHTML = '';
     if (employeeData.certifications && employeeData.certifications.length > 0) {
         employeeData.certifications.forEach(cert => {
             certList.innerHTML += `
                 <li>
-                    <span class="material-symbols-outlined">workspace_premium</span>
+                    <i class="ph-duotone ph-certificate" aria-hidden="true"></i>
                     ${escapeHtml(cert.name)}
                 </li>
             `;
@@ -70,175 +37,71 @@ function renderSidebarProfile(employeeData) {
     }
 }
 
+const skillGroups = [
+    { label: 'Advanced', from: 4 },
+    { label: 'Proficient', from: 3 },
+    { label: 'Developing', from: 0 },
+];
+
 function renderSidebarSkills(skills) {
-    const container = document.getElementById('skills-list-container');
-
-    // 1. Kiểm tra dữ liệu đầu vào
-    if (!skills || skills.length === 0) {
-        container.innerHTML = '<p style="color:#888; font-size:13px;">Chưa có dữ liệu kỹ năng.</p>';
-        return;
-    }
-    container.innerHTML = '';
-
-    skills.forEach(skill => {
-        // 2. Lọc bỏ dữ liệu rác
-        const rawName = skill.skill_name;
-        if (!rawName || rawName === 'null' || rawName === 'None') {
-            return;
-        }
-
-        // 3. Xử lý Trend (Badge màu xanh/đỏ)
-        // Backend trả về skill.trend (ví dụ: 0.5, 1.0)
-        let trendHtml = '';
-        if (skill.trend && skill.trend > 0) {
-            // Hiển thị dấu + và số điểm (ví dụ: +0.5)
-            trendHtml = `<span class="trend positive" style="background:#dcfce7; color:#166534; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; margin-right:6px;">+${escapeHtml(skill.trend)}</span>`;
-        } else if (skill.trend && skill.trend < 0) {
-            trendHtml = `<span class="trend negative" style="background:#fee2e2; color:#991b1b; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:bold; margin-right:6px;">${escapeHtml(skill.trend)}</span>`;
-        }
-
-        // 4. Xử lý Điểm số (Score)
-        // Lấy điểm từ Neo4j, nếu null thì bằng 0
-        let displayScore = skill.score ? parseFloat(skill.score) : 0;
-
-        // Làm tròn 1 chữ số thập phân cho đẹp (ví dụ 4.0, 4.5)
-        // Nếu là số nguyên thì bỏ .0
-        const formattedScore = Number.isInteger(displayScore) ? displayScore : displayScore.toFixed(1);
-
-        // Tính phần trăm thanh tiến trình (Max là 100%)
-        // Nếu điểm > 5 thì thanh vẫn full 100% chứ không tràn ra ngoài
-        const progressPercent = Math.min((displayScore / 5) * 100, 100);
-
-        // 5. Render HTML
-        container.innerHTML += `
-            <div class="skill-item" style="margin-bottom: 16px;">
-                <div class="skill-info" style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:14px; font-weight:500;">
-                    <span style="color: var(--text-color);">${escapeHtml(rawName)}</span>
-                    <div style="display:flex; align-items:center;">
-                        ${trendHtml}
-                        <span>${formattedScore}/5</span>
-                    </div>
-                </div>
-                <div class="progress-bar" style="height:8px; background:#e5e7eb; border-radius:4px; overflow:hidden;">
-                    <div class="progress" style="width: ${progressPercent}%; height:100%; background:var(--primary-color); transition: width 0.5s ease;"></div>
-                </div>
-            </div>
-        `;
-    });
+    const items = skills.filter(skill => skill.skill_name)
+        .map(skill => ({ name: skill.skill_name, trend: Number(skill.trend) || 0, score: Number(skill.score) || 0 }));
+    document.getElementById('skills-count').textContent = items.length || '';
+    let rest = items;
+    document.getElementById('skills-list-container').innerHTML = skillGroups.map(({ label, from }) => {
+        const group = rest.filter(skill => skill.score >= from);
+        rest = rest.filter(skill => skill.score < from);
+        return group.length ? `<h4>${label}</h4><ul class="skill-levels">${group.map(renderSkillLevel).join('')}</ul>` : '';
+    }).join('') || '<p>No skills recorded yet.</p>';
 }
 
+function renderSkillLevel({ name, score, trend }) {
+    return `
+        <li>
+            <span class="skill-level-name">${escapeHtml(name)}
+                ${trend > 0 ? `<span class="trend" title="Latest increase">+${escapeHtml(trend)}</span>` : ''}</span>
+            <span class="level-meter" style="--level: ${Math.min(score, 5)}" aria-hidden="true"></span>
+            <span class="skill-level-score">${Number.isInteger(score) ? score : score.toFixed(1)}<span class="visually-hidden"> of 5</span></span>
+        </li>`;
+}
 
 // === 2. CÁC HÀM RENDER CONTENT (Giữ nguyên) ===
 
-   function renderProjectHistory(history, possessedSkills = []) {
-    // 1. Kiểm tra lỗi (Giữ nguyên)
-    if (!history) return '<p class="loading-error">Không tải được lịch sử dự án...</p>';
-    if (history.length === 0) {
-        return '<p class="loading-error" style="text-align: center; padding: 20px;">No project history (In-Progress/Completed).</p>';
-    }
+function renderProjectHistory(history, possessedSkills = []) {
+    if (!history.length) return '<div class="state"><i class="ph-duotone ph-tray" aria-hidden="true"></i><p>No project history yet.</p></div>';
+    return `<div class="history-list card">${history.map(project => `
+        <section class="history-project">
+            <header>
+                <h3>${escapeHtml(project.projectName)}</h3>
+                <span>${projectYears(project)}</span>
+            </header>
+            ${project.tasksDone.map(task => renderHistoryTask(task, possessedSkills)).join('')}
+        </section>`).join('')}</div>`;
+}
 
-    const getYearString = ({ pStartDate, pEndDate }) => {
-        const startYear = /^\d{4}(?=-)/.exec(pStartDate)?.[0];
-        const endYear = /^\d{4}(?=-)/.exec(pEndDate)?.[0];
-        if (startYear && endYear && startYear !== endYear) return `(${startYear} – ${endYear})`;
-        return startYear || endYear ? `(${startYear || endYear})` : '';
-    };
-    // 3. Bắt đầu render HTML
-    let html = `<div class="project-list history-list">`;
+function projectYears({ pStartDate, pEndDate }) {
+    const years = [pStartDate, pEndDate].map(date => /^\d{4}(?=-)/.exec(date)?.[0]).filter(Boolean);
+    return [...new Set(years)].join(' – ');
+}
 
-    // 4. Lặp qua từng Project
-    history.forEach(project => {
-        const projectYear = getYearString(project);
-        // const statusClass = project.projectStatus === 'In-Progress' ? 'in-progress' : 'completed'; // <-- KHÔNG CÒN DÙNG
-
-        // 5. Render danh sách Task (Bên trong project)
-        let tasksHtml = '';
-        if (project.tasksDone && project.tasksDone.length > 0) {
-
-            tasksHtml = project.tasksDone.map(task => {
-
-                const taskSkills = task.skills || [];
-
-                // 5.1. Render skill tags (cho mục "Required Skills")
-                const skillsHtml = taskSkills.length > 0
-                    ? taskSkills.map(skill_name => {
-                        const hasSkill = possessedSkills.includes(skill_name);
-                        return `<span class="skill-tag ${hasSkill ? 'matched' : ''}">${escapeHtml(skill_name)}</span>`;
-                      }).join('')
-                    : '<span style="color: var(--text-light); font-size: 13px;">No specific skills required.</span>';
-
-                const feedback = task.feedback
-                    ? escapeHtml(task.feedback)
-                    : 'No feedback available.';
-
-                // 5.3. (MỚI) Render Task Status Badge
-                const taskStatus = task.status || 'N/A';
-                // Sử dụng class 'in-progress' hoặc 'completed' (từ components.css)
-                const taskStatusClass = ['In-Progress', 'In Progress'].includes(taskStatus) ? 'in-progress' : 'completed';
-                const taskStatusBadge = `<span class="status-badge ${taskStatusClass}">${escapeHtml(taskStatus)}${task.archived ? ' · Archived' : ''}</span>`;
-
-                // 5.4. Tạo thẻ <details> cho từng task (ĐÃ SỬA)
-                return `
-                    <details class="task-detail-item">
-                        <summary class="task-summary">
-                            <div class="task-summary-title">
-                                <span class="task-summary-name">
-                                    ${escapeHtml(task.taskName || 'N/A')} (${escapeHtml(task.taskId || 'N/A')})
-                                </span>
-                                ${taskStatusBadge}
-                            </div>
-
-                            <span class="btn-view-details">
-                                View Details
-                                <span class="material-symbols-outlined">expand_more</span>
-                            </span>
-                        </summary>
-                        <div class="task-detail-content">
-                            <ul>
-                                <li>
-                                    <strong>Required Skills:</strong>
-                                    <div class="skill-tag-list">${skillsHtml}</div>
-                                </li>
-                                <li>
-                                    <strong>Task Feedback:</strong>
-                                    <div class="skill-trend-list">
-                                        ${feedback}
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                    </details>
-                `;
-            }).join('');
-
-        } else {
-            tasksHtml = '<p style="padding-left: 10px; color: var(--text-light);">No tasks recorded for this project.</p>';
-        }
-
-        // 6. Gộp lại thành Project Card (ĐÃ SỬA)
-        html += `
-            <div class="history-item">
-                <div class="timeline-marker"></div>
-                <div class="project-card card history-card">
-
-                    <div class="card-header">
-                        <h3>${escapeHtml(project.projectName)} <span style="color: var(--text-light); font-weight: 400; font-size: 16px;">${projectYear}</span></h3>
-                        </div>
-
-                    <div class="tasks-done-list" style="margin-top: 15px;">
-                        <strong style="font-weight: 600; margin-bottom: 8px; display: block;">Tasks:</strong>
-                        <div class="task-accordion-list">
-                            ${tasksHtml}
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        `;
-    });
-
-    html += `</div>`;
-    return html;
+function renderHistoryTask(task, possessedSkills) {
+    const running = ['In-Progress', 'In Progress'].includes(task.status);
+    const skills = (task.skills || []).map(skill =>
+        `<span class="skill-tag ${possessedSkills.includes(skill) ? 'matched' : ''}">${escapeHtml(skill)}</span>`).join('');
+    return `
+        <details class="history-task">
+            <summary>
+                <span class="history-task-name">${escapeHtml(task.taskName || 'Unnamed task')} <span class="record-id" title="${escapeHtml(task.taskId)}">${escapeHtml(task.taskId)}</span></span>
+                <span class="status-badge ${running ? 'in-progress' : 'completed'}">${escapeHtml(task.status)}${task.archived ? ' · Archived' : ''}</span>
+                <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
+            </summary>
+            <dl>
+                <dt>Required skills</dt>
+                <dd class="skill-tag-list">${skills || 'No specific skills required.'}</dd>
+                <dt>Feedback</dt>
+                <dd>${escapeHtml(task.feedback || 'No feedback yet.')}</dd>
+            </dl>
+        </details>`;
 }
 
 // =================================================================
@@ -286,7 +149,7 @@ function _renderMentorsList(mentors) {
                 <div class="mentor-email">${escapeHtml(mentor.mentorEmail)}</div>
             </div>
             <a class="contact-btn" href="mailto:${escapeHtml(encodeURIComponent(mentor.mentorEmail || ''))}">
-                <span class="material-symbols-outlined">mail</span>
+                <i class="ph-duotone ph-envelope-simple" aria-hidden="true"></i>
                 Contact
             </a>
         </div>
@@ -370,11 +233,11 @@ function _renderSkillCard_NEW(skill, allMentors, allCourses) {
         const tName = skill.taskName || 'Unknown Task';
         const tId = skill.taskId || 'N/A';
         const pId = skill.projectId || 'N/A';
-        const displayText = `${escapeHtml(tName)} <span style="color:#999; font-weight:400;">(${escapeHtml(tId)})</span> - ${escapeHtml(pId)}`;
+        const displayText = `${escapeHtml(tName)} <span style="color:var(--sg-muted); font-weight:400;">(${escapeHtml(tId)})</span> - ${escapeHtml(pId)}`;
 
         taskContextHtml = `
-        <div class="task-context" style="margin-top: 6px; font-size: 12px; color: #666; display: flex; align-items: center; gap: 6px;">
-            <span class="material-symbols-outlined" style="font-size: 14px; vertical-align: middle;">assignment</span>
+        <div class="task-context" style="margin-top: 6px; font-size: 12px; color: var(--sg-muted); display: flex; align-items: center; gap: 6px;">
+            <i class="ph-duotone ph-clipboard-text" style="font-size: 14px; vertical-align: middle;" aria-hidden="true"></i>
             <span class="task-context-name">${displayText}</span>
         </div>`;
     }
@@ -400,42 +263,42 @@ function _renderSkillCard_NEW(skill, allMentors, allCourses) {
 
                     <div class="action-menu">
                         <button type="button" class="menu-toggle" aria-label="Learning options" aria-expanded="false">
-                            <span class="material-symbols-outlined" aria-hidden="true">more_vert</span>
+                            <i class="ph-duotone ph-dots-three-vertical" aria-hidden="true"></i>
                         </button>
                         <div class="dropdown-menu">
                             <button type="button" class="menu-item" data-action="mentors">
-                                <span class="material-symbols-outlined" aria-hidden="true">person</span> Mentors
+                                <i class="ph-duotone ph-user" aria-hidden="true"></i> Mentors
                             </button>
                             <button type="button" class="menu-item" data-action="lms">
-                                <span class="material-symbols-outlined" aria-hidden="true">school</span> LMS courses
+                                <i class="ph-duotone ph-graduation-cap" aria-hidden="true"></i> LMS courses
                             </button>
                             <button type="button" class="menu-item" data-action="external">
-                                <span class="material-symbols-outlined" aria-hidden="true">menu_book</span> External courses
+                                <i class="ph-duotone ph-book-open" aria-hidden="true"></i> External courses
                             </button>
                         </div>
                     </div>
 
                 </div>
 
-                <div class="content-section" data-content="mentors" style="margin-top: 15px; border-top: 1px dashed #eee; padding-top: 10px;">
-                    <div style="font-weight: 600; font-size: 13px; color: #2d3436; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
-                        <span class="material-symbols-outlined" style="font-size: 16px; color: #0984e3;">group</span>
+                <div class="content-section" data-content="mentors" style="margin-top: 15px; border-top: 1px dashed var(--sg-line); padding-top: 10px;">
+                    <div style="font-weight: 600; font-size: 13px; color: var(--sg-ink); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+                        <i class="ph-duotone ph-users-three" style="font-size: 16px; color: var(--sg-primary);" aria-hidden="true"></i>
                         Recommended Mentors
                     </div>
                     <div class="mentors-list">${_renderMentorsList(mentorsForThisSkill)}</div>
                 </div>
 
-                <div class="content-section" data-content="lms" style="margin-top: 15px; border-top: 1px dashed #eee; padding-top: 10px;">
-                    <div style="font-weight: 600; font-size: 13px; color: #2d3436; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
-                        <span class="material-symbols-outlined" style="font-size: 16px; color: #00b894;">school</span>
+                <div class="content-section" data-content="lms" style="margin-top: 15px; border-top: 1px dashed var(--sg-line); padding-top: 10px;">
+                    <div style="font-weight: 600; font-size: 13px; color: var(--sg-ink); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+                        <i class="ph-duotone ph-graduation-cap" style="font-size: 16px; color: var(--sg-success);" aria-hidden="true"></i>
                         Internal LMS Courses
                     </div>
                     <div class="courses-list">${_renderLmsCourses(lmsCoursesForThisSkill)}</div>
                 </div>
 
-                <div class="content-section" data-content="external" style="margin-top: 15px; border-top: 1px dashed #eee; padding-top: 10px;">
-                    <div style="font-weight: 600; font-size: 13px; color: #2d3436; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
-                        <span class="material-symbols-outlined" style="font-size: 16px; color: #6c5ce7;">language</span>
+                <div class="content-section" data-content="external" style="margin-top: 15px; border-top: 1px dashed var(--sg-line); padding-top: 10px;">
+                    <div style="font-weight: 600; font-size: 13px; color: var(--sg-ink); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+                        <i class="ph-duotone ph-globe" style="font-size: 16px; color: var(--sg-primary);" aria-hidden="true"></i>
                         External Courses
                     </div>
                     <div class="courses-list">${_renderExternalCourses(externalCoursesForThisSkill)}</div>
@@ -451,7 +314,7 @@ function _renderSkillCard_NEW(skill, allMentors, allCourses) {
 function renderLearningPath(learningData) {
     // 1. Kiểm tra lỗi (như cũ)
     if (!learningData || !learningData.skillsGap || !learningData.mentors || !learningData.courses) {
-        return '<p class="loading-error" style="padding: 20px; text-align: center;">Không tải được lộ trình học tập...</p>';
+        return '<p class="loading-error" style="padding: 20px; text-align: center;">The learning path is not available.</p>';
     }
 
     const { skillsGap, mentors, courses } = learningData;
@@ -469,7 +332,7 @@ function renderLearningPath(learningData) {
     html += `
         <div class="priority-section priority-high">
             <div class="section-title">
-                <div class="icon"><span class="material-symbols-outlined">priority_high</span></div>
+                <div class="icon"><i class="ph-duotone ph-warning-circle" aria-hidden="true"></i></div>
                 <h2>Priority Skills</h2>
             </div>
             <div class="skills-grid">
@@ -484,7 +347,7 @@ function renderLearningPath(learningData) {
     html += `
         <div class="priority-section priority-medium">
             <div class="section-title">
-                <div class="icon"><span class="material-symbols-outlined">group</span></div>
+                <div class="icon"><i class="ph-duotone ph-users-three" aria-hidden="true"></i></div>
                 <h2>Recommended Skills</h2>
             </div>
             <div class="skills-grid">
@@ -499,7 +362,7 @@ function renderLearningPath(learningData) {
     html += `
         <div class="priority-section priority-low">
             <div class="section-title">
-                <div class="icon"><span class="material-symbols-outlined">trending_up</span></div>
+                <div class="icon"><i class="ph-duotone ph-trend-up" aria-hidden="true"></i></div>
                 <h2>Strategic Skills</h2>
             </div>
             <div class="skills-grid">

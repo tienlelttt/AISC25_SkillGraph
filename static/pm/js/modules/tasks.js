@@ -1,30 +1,31 @@
 import { escapeHtml } from '../../../common/client.js';
-// File: static/js/modules/tasks.js
-
+import { formatYMDtoDMY, getInitials } from '../../../common/format.js';
+import { bindForm, confirmAction, runAction, showEmpty, showError, showLoading, toast } from '../../../common/ui.js';
 import { state, setState } from '../state.js';
-import { formatYMDtoDMY, formatDMYtoYMD, getInitials } from '../utils.js';
 import * as API from '../api.js';
 import { switchScreen } from '../router.js';
 import { openAIAssistant } from './ai.js';
 
-// --- Export function để Projects gọi ---
+const teamSizeLabel = size => size === 1 ? '1 member' : `${size || 0} members`;
+
 export async function loadProjectDetails(projectName, projectId) {
     setState('currentProjectId', projectId);
     setState('currentProjectName', projectName);
 
     const titleEl = document.getElementById("detail-project-title");
     const listEl = document.getElementById("detail-task-list");
-    if (titleEl) titleEl.textContent = `Project: ${projectName}`;
-    if (listEl) listEl.innerHTML = '<tr><td colspan="9">Đang tải tasks...</td></tr>';
+    titleEl.textContent = `Project: ${projectName}`;
+    showLoading(listEl, 'Loading tasks…');
 
     try {
-        const tasks = await API.getProjectTasks(projectId); // Dùng ID
-        listEl.innerHTML = "";
-
+        const tasks = await API.getProjectTasks(projectId);
+        // A slow answer must not replace the project opened after it.
+        if (state.currentProjectId !== projectId) return;
         if (tasks.length === 0) {
-            listEl.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:20px;">Dự án này chưa có task nào.</td></tr>';
+            showEmpty(listEl, 'No tasks in this project yet.');
             return;
         }
+        listEl.innerHTML = "";
 
         tasks.forEach((task) => {
             let statusClass = (task.status || "Planning").toLowerCase().replace(" ", "-");
@@ -32,34 +33,30 @@ export async function loadProjectDetails(projectName, projectId) {
 
             const html = `
                 <tr data-task-id="${escapeHtml(task.taskId)}" data-task-name="${escapeHtml(task.taskName)}" data-status="${escapeHtml(task.status)}">
-                    <td>${escapeHtml(task.taskId)}</td>
+                    <td><span class="record-id" title="${escapeHtml(task.taskId)}">${escapeHtml(task.taskId)}</span></td>
                     <td>${escapeHtml(task.taskName)}</td>
                     <td><span class="status-tag ${escapeHtml(statusClass)}">${escapeHtml(task.status)}</span></td>
-                    <td>${task.teamSize || 0} Members</td>
+                    <td>${teamSizeLabel(task.teamSize)}</td>
                     <td>${formatYMDtoDMY(task.startDate)}</td>
                     <td>${formatYMDtoDMY(task.endDate)}</td>
                     <td><a href="#" class="view-details">View Detail</a></td>
-                    <td>${task.status === 'Completed' ? '' : '<button class="btn-edit-task" type="button" aria-label="Edit task"><i class="bi bi-pencil-fill"></i></button>'}</td>
-                    <td><button class="delete-task-btn" type="button" aria-label="Archive task"><i class="bi bi-trash3-fill"></i></button></td>
+                    <td>${task.status === 'Completed' ? '' : '<button class="btn-edit-task" type="button" aria-label="Edit task"><i class="ph-duotone ph-pencil-simple"></i></button>'}</td>
+                    <td><button class="delete-task-btn" type="button" aria-label="Archive task"><i class="ph-duotone ph-trash"></i></button></td>
                 </tr>`;
             listEl.insertAdjacentHTML("beforeend", html);
         });
 
-        listEl.onclick = handleTaskTableClick;
-
     } catch (error) {
-        listEl.innerHTML = `<tr><td colspan="9">Lỗi: ${escapeHtml(error.message)}</td></tr>`;
+        if (state.currentProjectId === projectId) showError(listEl, error, reloadProject);
     }
 }
 
-export function initTasks() {
-    // Nút Add Task
-    document.getElementById("add-task-to-project-btn")?.addEventListener("click", () => openTaskModal('add'));
+const reloadProject = () => loadProjectDetails(state.currentProjectName, state.currentProjectId);
 
-    // Modal Events
-    document.getElementById("modal-close-btn-task")?.addEventListener("click", closeTaskModal);
-    document.getElementById("modal-cancel-btn-task")?.addEventListener("click", closeTaskModal);
-    document.getElementById("modal-save-task-btn")?.addEventListener("click", saveTaskHandler);
+export function initTasks() {
+    document.getElementById("detail-task-list").addEventListener("click", handleTaskTableClick);
+    document.getElementById("add-task-to-project-btn").addEventListener("click", () => openTaskModal());
+    bindForm(document.getElementById("task-form"), 'Saving…', saveTask, reloadProject);
 
     document.querySelectorAll('.back-to-task-list-btn').forEach(button => {
         button.addEventListener('click', async event => {
@@ -84,30 +81,29 @@ export function initTasks() {
         });
     });
 
-    // Edit buttons (Sidebar & Footer)
-    const editHandler = () => {
-        if (state.currentTaskId) openTaskModal('edit', state.currentTaskId);
-    };
-    document.getElementById("task-detail-edit-btn")?.addEventListener('click', editHandler);
-    document.getElementById("task-detail-edit-footer-btn")?.addEventListener('click', editHandler);
+    document.querySelector('.quick-actions').addEventListener('click', handleQuickAction);
+    document.getElementById('task-detail-edit-footer-btn').addEventListener('click', handleQuickAction);
 }
 
 // --- Logic Bảng Task ---
-function handleTaskTableClick(e) {
-    const tr = e.target.closest("tr");
+async function handleTaskTableClick(e) {
+    const tr = e.target.closest("tr[data-task-id]");
     if (!tr) return;
 
     const taskId = tr.dataset.taskId;
     const taskName = tr.dataset.taskName;
     const status = tr.dataset.status;
 
-    if (e.target.closest(".delete-task-btn")) {
-        if (confirm(`Lưu trữ task ${taskName}? Lịch sử công việc sẽ được giữ lại.`)) {
-            API.deleteTask(taskId).then(() => loadProjectDetails(state.currentProjectName, state.currentProjectId))
-                .catch(error => alert(error.message));
-        }
-    } else if (e.target.closest(".btn-edit-task")) {
-        openTaskModal('edit', taskId);
+    const deleteButton = e.target.closest(".delete-task-btn");
+    const editButton = e.target.closest(".btn-edit-task");
+    if (deleteButton) {
+        if (!await confirmAction('Archive this task?', `${taskName} leaves the list. Its work history is kept.`, 'Archive', true)) return;
+        const archived = await runAction(deleteButton, '…', async () => {
+            toast((await API.deleteTask(taskId)).message);
+        }, reloadProject);
+        if (archived) await reloadProject();
+    } else if (editButton) {
+        await runAction(editButton, '…', () => openTaskModal(taskId), reloadProject);
     } else if (e.target.closest(".view-details")) {
         e.preventDefault();
         if (status === "Planning" || status === "Pending") {
@@ -128,21 +124,24 @@ export async function openTaskDetailsReadView(taskId, taskName) {
     document.getElementById("task-detail-title").textContent = taskName;
     const loader = document.getElementById("task-details-loader");
     const content = document.getElementById("task-detail-content-wrapper");
+    const editButton = document.getElementById('task-detail-edit-footer-btn');
 
-    loader.style.display = "block";
-    content.classList.add("hidden-by-loader");
+    showLoading(loader, 'Loading task details…');
+    loader.hidden = false;
+    content.hidden = true;
+    editButton.hidden = true;
 
     try {
         const data = await API.getTaskDetails(taskId);
+        if (state.currentTaskId !== taskId) return;
         const info = data.taskInfo;
         const completed = info.status === 'Completed';
         const running = info.status === 'In-Progress' || info.status === 'In Progress';
-        document.getElementById('task-detail-edit-footer-btn').hidden = completed;
 
         // Fill Info
         document.getElementById("task-detail-start").textContent = formatYMDtoDMY(info.startDate);
         document.getElementById("task-detail-end").textContent = formatYMDtoDMY(info.endDate);
-        document.getElementById("task-detail-team-size").textContent = `${info.teamSize} Members`;
+        document.getElementById("task-detail-team-size").textContent = teamSizeLabel(info.teamSize);
         document.getElementById("task-detail-status").textContent = info.status;
 
         // Badge
@@ -174,7 +173,7 @@ export async function openTaskDetailsReadView(taskId, taskName) {
                                 <p class="text-xs text-gray-500" style="margin:0;">${escapeHtml(m.position || 'Developer')}</p>
                             </div>
                         </div>
-                        <span class="match-score ${scoreClass}">${m.skillMatch == null ? '—' : m.skillMatch + '% Match'}</span>
+                        ${m.skillMatch == null ? '' : `<span class="match-score ${scoreClass}">${m.skillMatch}% Match</span>`}
                         ${running ? `<button type="button" class="btn btn-secondary replace-member-btn" data-id="${escapeHtml(m.employeeId)}" data-name="${escapeHtml(m.fullName)}">Replace</button>` : ''}
                     </div>`;
             });
@@ -182,7 +181,7 @@ export async function openTaskDetailsReadView(taskId, taskName) {
                 button.addEventListener('click', () => showReplacements(button, taskId, taskName));
             });
         } else {
-            teamList.innerHTML = "<p class='text-gray-500 italic'>Chưa có team được gán.</p>";
+            teamList.innerHTML = "<p class='text-gray-500'>No team assigned yet.</p>";
         }
 
         // Skills
@@ -202,20 +201,20 @@ export async function openTaskDetailsReadView(taskId, taskName) {
             let colorClass = "";
 
             if (state === 'done') {
-                iconClass = "fa-check-circle";
+                iconClass = "ph-check-circle";
                 colorClass = "text-green-500";
             } else if (state === 'current') {
-                iconClass = "fa-hourglass-half";
+                iconClass = "ph-hourglass-medium";
                 colorClass = "text-blue-500";
             } else {
-                iconClass = "fa-circle";
+                iconClass = "ph-circle";
                 colorClass = "text-gray-300";
             }
 
             return `
             <div class="progress-step">
                 <div class="step-icon-wrapper" style="display:flex; align-items:flex-start; background:white; z-index:2;">
-                    <i class="fas ${iconClass} ${colorClass}" style="font-size:18px;"></i>
+                    <i class="ph-duotone ${iconClass} ${colorClass}" style="font-size:18px;"></i>
                 </div>
                 <div class="step-content">
                     <p class="step-title" style="font-weight:600; margin:0 0 4px 0;">${label}</p>
@@ -243,184 +242,107 @@ export async function openTaskDetailsReadView(taskId, taskName) {
         const actionsContainer = document.querySelector('.quick-actions');
         let actionButtonsHTML = completed ? '' : `
             <button class="w-full btn btn-primary" id="task-detail-edit-btn">
-                <i class="fas fa-edit mr-2"></i> Edit Task Details
+                <i class="ph-duotone ph-pencil-simple"></i> Edit Task Details
             </button>
         `;
 
         if (running) {
             actionButtonsHTML += `
-                <button class="w-full btn btn-success mt-2" id="task-detail-done-btn" style="background-color: #10b981; color: white; border: none;">
-                    <i class="fas fa-check-circle mr-2"></i> Done Task
+                <button class="w-full btn btn-success" id="task-detail-done-btn">
+                    <i class="ph-duotone ph-check-circle"></i> Done Task
                 </button>
             `;
         }
         actionsContainer.innerHTML = actionButtonsHTML;
-
-        // Re-attach edit event
-        document.getElementById("task-detail-edit-btn")?.addEventListener('click', () => {
-             if (state.currentTaskId) openTaskModal('edit', state.currentTaskId);
-        });
-
-        // Attach Done event
-        const doneBtn = document.getElementById("task-detail-done-btn");
-        if (doneBtn) {
-            doneBtn.addEventListener('click', async () => {
-                if(confirm("Xác nhận hoàn thành Task? Hệ thống sẽ tự động cộng điểm kinh nghiệm cho nhân viên.")) {
-                    await handleCompleteTask(taskId, taskName);
-                }
-            });
-        }
-
-    } catch (e) {
-        console.error(e);
-        alert("Lỗi tải chi tiết: " + e.message);
-    } finally {
-        loader.style.display = "none";
-        content.classList.remove("hidden-by-loader");
+        editButton.hidden = completed;
+        loader.hidden = true;
+        content.hidden = false;
+    } catch (error) {
+        if (state.currentTaskId === taskId) showError(loader, error, () => openTaskDetailsReadView(taskId, taskName));
     }
+}
+
+async function handleQuickAction(event) {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const { currentTaskId: taskId, currentTaskName: taskName } = state;
+    const reload = () => openTaskDetailsReadView(taskId, taskName);
+    if (button.id !== 'task-detail-done-btn') {
+        await runAction(button, 'Opening…', () => openTaskModal(taskId), reload);
+        return;
+    }
+    if (!await confirmAction('Complete this task?', 'Skill scores of the team are updated. This cannot be undone.', 'Complete task')) return;
+    const completed = await runAction(button, 'Completing…', async () => {
+        toast((await API.completeTask(taskId)).message);
+    }, reload);
+    if (completed) await reload();
 }
 
 // --- Replace a member while the task is running ---
 async function showReplacements(button, taskId, taskName) {
     const { id, name } = button.dataset;
     const item = button.closest('.team-member-item');
+    const reload = () => openTaskDetailsReadView(taskId, taskName);
     document.querySelector('.replace-panel')?.remove();
-    button.disabled = true;
-    try {
+    await runAction(button, 'Searching…', async () => {
         const options = await API.getReplacements(taskId, id);
         const panel = document.createElement('div');
         panel.className = 'replace-panel';
-        panel.innerHTML = options.length ? `
+        item.after(panel);
+        if (!options.length) {
+            showEmpty(panel, 'No employee has the skills and enough free hours for the remaining days.');
+            return;
+        }
+        panel.innerHTML = `
             <label for="replacement">Replace ${escapeHtml(name)} with</label>
             <select id="replacement">${options.map(option =>
                 `<option value="${escapeHtml(option.employeeId)}">${escapeHtml(option.fullName)} · ${option.skillMatch}% match · $${escapeHtml(option.costPerHour)}/hr</option>`).join('')}</select>
-            <button type="button" class="btn btn-primary">Replace</button>` : `
-            <p role="status">Không có nhân viên nào đủ kỹ năng và còn công suất cho các ngày còn lại.</p>`;
-        item.after(panel);
-        panel.querySelector('select')?.focus();
-        panel.querySelector('button')?.addEventListener('click', async event => {
-            event.currentTarget.disabled = true;
-            try {
-                await API.replaceMember(taskId, id, panel.querySelector('select').value);
-                await openTaskDetailsReadView(taskId, taskName);
-            } catch (error) {
-                alert(error.message);
-                panel.remove();
-            }
+            <button type="button" class="btn btn-primary">Replace</button>`;
+        const select = panel.querySelector('select');
+        const confirmButton = panel.querySelector('button');
+        select.focus();
+        confirmButton.addEventListener('click', async () => {
+            const replaced = await runAction(confirmButton, 'Replacing…', async () => {
+                toast((await API.replaceMember(taskId, id, select.value)).message);
+            }, reload);
+            if (replaced) await reload();
         });
-    } catch (error) {
-        alert(error.message);
-    } finally {
-        button.disabled = false;
-    }
+    }, reload);
 }
 
-// --- Task Modal (Add/Edit) ---
-function openTaskModal(mode, taskId = null) {
-    const overlay = document.getElementById("modal-overlay-task");
-    const title = document.getElementById("task-modal-title");
-    const idInput = document.getElementById("edit-task-id");
+// --- Task form (add or edit) ---
+const taskField = name => document.getElementById('task-' + name);
 
-    // Reset Form
-    idInput.value = "";
-    document.getElementById("task-name").value = "";
-    document.getElementById("task-team-size").value = "1";
-    document.getElementById("task-workload").value = "40";
-    document.getElementById("task-difficulty").value = "Medium";
-    document.getElementById("task-start-date").value = "";
-    document.getElementById("task-end-date").value = "";
-
-    if (mode === 'add') {
-        title.textContent = "Add New Task";
-        overlay.style.display = "flex";
-    } else {
-        title.textContent = "Edit Task";
-        API.getTaskById(taskId).then(data => {
-            idInput.value = taskId;
-            document.getElementById("task-name").value = data.taskName;
-            document.getElementById("task-team-size").value = data.teamSize;
-            document.getElementById("task-workload").value = data.workloadHours;
-            document.getElementById("task-difficulty").value = data.difficulty;
-            document.getElementById("task-start-date").value = formatYMDtoDMY(data.startDate);
-            document.getElementById("task-end-date").value = formatYMDtoDMY(data.endDate);
-            overlay.style.display = "flex";
-        }).catch(error => alert(error.message));
+async function openTaskModal(taskId = '') {
+    const task = taskId && await API.getTaskById(taskId);
+    document.getElementById('task-form').reset();
+    document.getElementById('task-modal-title').textContent = task ? 'Edit Task' : 'Add New Task';
+    document.getElementById('edit-task-id').value = taskId;
+    if (task) {
+        taskField('name').value = task.taskName;
+        taskField('team-size').value = task.teamSize;
+        taskField('workload').value = task.workloadHours;
+        taskField('difficulty').value = task.difficulty;
+        taskField('start-date').value = task.startDate;
+        taskField('end-date').value = task.endDate;
     }
+    document.getElementById('task-dialog').showModal();
 }
 
-function closeTaskModal() {
-    document.getElementById("modal-overlay-task").style.display = "none";
-}
-
-// --- HÀM SAVE TASK (ĐÃ CHỈNH SỬA) ---
-async function saveTaskHandler() {
-    const projectId = state.currentProjectId;
-    if (!projectId) {
-        alert("Lỗi: Không xác định được Project hiện tại."); return;
-    }
-
-    const taskName = document.getElementById("task-name").value.trim();
-    const teamSize = parseInt(document.getElementById("task-team-size").value) || 1;
-    const workload = Number(document.getElementById("task-workload").value || 0);
-    const difficulty = document.getElementById("task-difficulty").value;
-    const startDateInput = document.getElementById("task-start-date").value;
-    const endDateInput = document.getElementById("task-end-date").value;
-
-    if (!taskName || !startDateInput || !endDateInput) {
-        alert("Vui lòng điền tên Task và ngày tháng bắt buộc (*)."); return;
-    }
-
-    const payload = {
-        taskName: taskName, teamSize: teamSize, workloadHours: workload,
-        difficulty: difficulty,
-        startDate: formatDMYtoYMD(startDateInput), endDate: formatDMYtoYMD(endDateInput)
+async function saveTask() {
+    const taskId = document.getElementById('edit-task-id').value;
+    const task = {
+        taskName: taskField('name').value.trim(),
+        teamSize: Number(taskField('team-size').value),
+        workloadHours: Number(taskField('workload').value),
+        difficulty: taskField('difficulty').value,
+        startDate: taskField('start-date').value,
+        endDate: taskField('end-date').value,
     };
-
-    const editingTaskId = document.getElementById("edit-task-id").value;
-
-    const btn = document.getElementById("modal-save-task-btn");
-    const originalText = btn.textContent;
-    btn.textContent = "Saving...";
-    btn.disabled = true;
-
-    try {
-        const result = editingTaskId
-            ? await API.updateTask(editingTaskId, payload)
-            : await API.createTask(projectId, payload);
-        alert(result.message);
-        document.getElementById("modal-overlay-task").style.display = "none";
-
-        // Cập nhật giao diện
-        if (typeof loadProjectDetails === 'function') {
-            await loadProjectDetails(state.currentProjectName, state.currentProjectId);
-        }
-        const detailsScreen = document.getElementById("task-details");
-        if (detailsScreen.classList.contains("active") && state.currentTaskId === editingTaskId) {
-            if (typeof openTaskDetailsReadView === 'function') {
-                await openTaskDetailsReadView(editingTaskId, taskName);
-            }
-        }
-
-    } catch (error) {
-        console.error(error); alert("Lỗi: " + error.message);
-    } finally {
-        btn.textContent = originalText; btn.disabled = false;
-    }
-}
-
-// --- HÀM COMPLETE TASK (Nút Done) ---
-async function handleCompleteTask(taskId, taskName) {
-    const btn = document.getElementById("task-detail-done-btn");
-    if(btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...'; }
-
-    try {
-        const result = await API.completeTask(taskId);
-
-        alert(result.message);
-        await openTaskDetailsReadView(taskId, taskName);
-
-    } catch (error) {
-        console.error(error); alert("Lỗi: " + error.message);
-        if(btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-check-circle mr-2"></i> Done Task'; }
-    }
+    const result = taskId
+        ? await API.updateTask(taskId, task)
+        : await API.createTask(state.currentProjectId, task);
+    toast(result.message);
+    if (document.getElementById('task-details').classList.contains('active')) openTaskDetailsReadView(taskId, task.taskName);
+    else reloadProject();
 }

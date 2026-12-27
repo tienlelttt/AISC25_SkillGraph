@@ -1,346 +1,54 @@
-/* VAI TRÒ: File "Nội thất Content"
-  CHỨC NĂNG:
-  - (ĐÃ CẬP NHẬT) Sửa vị trí của dấu chấm timeline lên trên cùng.
-  - Định nghĩa kiểu cho các thành phần nằm BÊN TRONG .main-content.
-*/
 
-.tabs-nav {
-    display: flex;
-    /* Dòng gạch xám chính bên dưới */
-    border-bottom: 2px solid var(--border-color);
-    margin-bottom: 24px;
-
-    /* Làm tab dính vào khi cuộn */
-    position: sticky;
-    top: 0;
-    background-color: var(--background-color);
-    z-index: 10;
-}
-
-/* === SỬA LẠI HOÀN TOÀN LOGIC VIỀN TAB (Theo yêu cầu mới) === */
-.tab-item {
-    flex-grow: 1;
-    flex-basis: 0;
-    text-align: center;
-
-    padding: 10px 20px; /* SỬA: Giảm chiều cao (padding) */
-    color: var(--text-light);
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s ease;
-
-    /* Kéo tab xuống 2px để che đi viền xám .tabs-nav */
-    margin-bottom: -2px;
-
-    /* 1. Bỏ TẤT CẢ các viền (trái, phải, trên) */
-    border: none;
-
-    /* 2. Chỉ giữ lại viền DƯỚI, 2px và trong suốt */
-    border-bottom: 2px solid transparent;
-}
-
-/* Tab đầu tiên không cần margin nữa */
-.tab-item:first-child {
-    margin-left: 0;
-}
-
-.tab-item:hover {
-    color: var(--primary-color);
-    background-color: #f0f3f5;
-    /* Khi hover, hiện viền dưới màu xám nhạt */
-    border-bottom-color: var(--border-color);
-}
-
-.tab-item.active {
-    color: var(--primary-color);
-    background-color: var(--white); /* Nền trắng khi active */
-
-    /* 1. Khi active, đổi viền DƯỚI sang MÀU XANH */
-    border-bottom-color: var(--primary-color);
-}
 /* === HẾT PHẦN SỬA LỖI VIỀN TAB === */
 
+.skill-tag-list { display: flex; flex-wrap: wrap; gap: .4rem; }
 
-.page-header {
-    margin-bottom: 16px; /* SỬA: Hoàn tác về 16px (từ 20px) */
-}
-.page-subtitle {
-    font-size: 15px;
-    color: var(--text-light);
-    margin: 0;
-}
-
-/* SỬA: Project Card (Opportunities & History) */
-.project-card {
-    margin-bottom: 16px;
-    padding-top: 20px;
-    padding-bottom: 20px;
-    display: block;
-}
-
-/* SỬA: Xóa bỏ class không dùng đến */
-/* .project-details-column { ... } */
-
-.card-header {
+/* Project history: one surface, a heading per project, one row per task. */
+.history-list.card { margin: 0; padding: .35rem 0; overflow: hidden; }
+.history-project + .history-project { border-top: 1px solid var(--sg-line); }
+.history-project > header {
     display: flex;
+    align-items: baseline;
     justify-content: space-between;
+    gap: 1rem;
+    padding: .9rem 1.25rem .4rem;
+}
+.history-project h3 { font-size: 15px; overflow-wrap: anywhere; }
+.history-project > header span { color: var(--sg-muted); font-size: 13px; white-space: nowrap; }
+.history-project { padding-bottom: .5rem; }
+.history-task summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-.card-header h3 { color: var(--primary-color); }
-.project-card > p, .project-details-column > p {
-    margin-bottom: 10px;
-}
-.project-meta {
-    display: flex;
-    gap: 60px; /* SỬA: Tăng khoảng cách lên 60px cho rõ rệt */
-    font-size: 13px;
-    color: var(--text-light);
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-}
-.project-meta span { display: flex; align-items: center; }
-
-.skills-required { font-size: 14px; margin-bottom: 14px; } /* Đặt lại margin-bottom */
-.skill-tag-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 8px;
-}
-
-.project-actions {
-    text-align: right;
-    margin-top: 16px; /* Khoảng cách với phần skill */
-}
-
-/* PM Feedback Box (History) */
-.feedback-box {
-    background-color: var(--green-light);
-    border: 1px solid var(--green-dark);
-    color: var(--green-dark);
-    padding: 10px 14px;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 500;
-    margin-top: 14px;
-}
-.feedback-box strong { color: var(--green-dark); }
-
-
-/* === SỬA MỚI: CSS CHO TIMELINE (PROJECT HISTORY) === */
-.project-list.history-list {
-    position: relative;
-    /* Tạo đường kẻ timeline chính */
-    border-left: 3px solid var(--primary-color);
-    padding-left: 40px; /* Khoảng cách cho nội dung */
-    margin-left: 20px; /* Khoảng cách từ lề */
-}
-
-.history-item {
-    position: relative;
-    padding-bottom: 16px; /* Khoảng cách giữa các item */
-}
-
-/* Bỏ margin-bottom mặc định của card, vì đã có ở .history-item */
-.project-card.history-card {
-    margin-bottom: 0;
-}
-
-.timeline-marker {
-    position: absolute;
-    width: 14px;
-    height: 14px;
-    background-color: var(--primary-color);
-    border-radius: 50%;
-
-    /* Căn chỉnh dấu chấm */
-    left: -48px;
-
-    /* SỬA: Đổi từ 19px -> 0px để di chuyển dấu chấm
-       lên trên cùng, xóa bỏ "đường dư" */
-    top: 0;
-
-    /* Tạo vòng tròn trắng bên trong (như video) */
-    border: 3px solid var(--background-color);
-    box-shadow: 0 0 0 1px var(--primary-color);
-}
-
-/* ================================================================== */
-/* === KHÔI PHỤC CSS CHO PROJECT HISTORY === */
-/* ================================================================== */
-
-/* === CSS CHO PROJECT HISTORY MỚI (ACCORDION TASK) === */
-
-.task-accordion-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 10px;
-}
-
-.task-detail-item {
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    /* (SỬA) Đổi màu nền sang trắng cho đồng bộ với theme */
-    background-color: var(--white);
-    transition: all 0.2s ease-in-out;
-}
-
-/* Khi accordion được mở */
-.task-detail-item[open] summary {
-    border-bottom: 1px dashed var(--border-color);
-}
-.task-detail-item[open] .btn-view-details .material-symbols-outlined {
-    transform: rotate(180deg);
-}
-
-
-/* (summary) - Dòng tiêu đề task có thể click */
-.task-summary {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 15px;
+    gap: .75rem;
+    min-height: 44px;
+    padding: .4rem 1.25rem;
+    font-size: 14px;
+    list-style: none;
     cursor: pointer;
-    list-style: none; /* Ẩn mũi tên mặc định của Firefox/Safari */
+    transition: background-color .15s;
 }
-.task-summary::-webkit-details-marker {
-    display: none; /* Ẩn mũi tên mặc định của Chrome */
-}
-
-.task-summary-name {
-    font-weight: 500;
-    color: var(--text-color);
-}
-
-.btn-view-details {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--primary-color);
-    background: none;
-    border: none;
-    padding: 4px 8px;
-    border-radius: 6px;
-}
-.btn-view-details .material-symbols-outlined {
-    font-size: 18px;
-    transition: transform 0.2s ease-in-out;
-    margin-right: 0;
-    top: 0;
-}
-.task-summary:hover .btn-view-details {
-    background-color: var(--primary-light);
-}
-
-
-/* (div) - Nội dung chi tiết bị ẩn */
-.task-detail-content {
-    padding: 15px 20px;
-}
-.task-detail-content ul {
-    list-style-type: none;
-    padding-left: 0;
+.history-task summary::-webkit-details-marker { display: none; }
+.history-task summary:hover, .history-task[open] summary { background: #f5f9ff; }
+.history-task summary:focus-visible { outline-offset: -3px; }
+.history-task summary i { color: var(--sg-muted); font-size: 16px; transition: transform .2s; }
+.history-task[open] summary i { transform: rotate(180deg); }
+.history-task-name { overflow-wrap: anywhere; }
+.history-task-name .record-id { margin-left: .35rem; }
+.history-task dl {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: .6rem 1rem;
     margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-.task-detail-content li {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    padding: .75rem 1.25rem 1rem;
+    background: #f5f9ff;
     font-size: 14px;
 }
-.task-detail-content li strong {
-    color: var(--text-color);
-    font-weight: 600;
-}
-.task-detail-content li span {
-    color: var(--text-light);
-    line-height: 1.5;
-}
-.task-detail-content .skill-tag-list {
-    margin-top: 0; /* Ghi đè margin nếu có */
-}
-
-/* ==========================================================
-   CSS BỔ SUNG (LẦN 2) - Task Status & Skill Trend
-   ========================================================== */
-
-/* Sửa lại .task-summary để tiêu đề và nút tách xa nhau */
-.task-summary {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px; /* Thêm khoảng cách giữa 2 bên */
-}
-
-/* (MỚI) Bọc Tên Task + Task ID + Status */
-.task-summary-title {
-    display: flex;
-    align-items: center;
-    gap: 12px; /* Khoảng cách giữa (Tên + ID) và (Status) */
-    flex-grow: 1; /* Cho phép nó co giãn */
-    flex-wrap: wrap; /* Cho phép xuống dòng nếu quá chật */
-    margin-right: 10px; /* Thêm khoảng cách với nút "View Details" */
-}
-
-/* (SỬA) Tên task (bao gồm cả ID) */
-.task-summary-name {
-    font-weight: 500;
-    color: var(--text-color);
-    line-height: 1.4; /* Thêm chiều cao dòng phòng khi wrap */
-}
-
-/* Căn chỉnh lại status-badge khi ở trong summary */
-.task-summary .status-badge {
-    margin-left: 0;
-    flex-shrink: 0;
-}
-
-/* (MỚI) Khung chứa danh sách skill trend */
-.skill-trend-list {
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-/* (MỚI) Từng dòng skill trend (ví dụ: React ... +0.2) */
-.skill-trend-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: var(--background-color);
-    padding: 8px 12px;
-    border-radius: 6px;
-    border: 1px solid var(--border-color);
-    font-size: 14px;
-}
-
-.skill-trend-item span:first-child {
-    font-weight: 500;
-    color: var(--text-color);
-}
-
-/* (MỚI) Sử dụng lại .trend (từ sidebar.css)
-  Chúng ta định nghĩa lại ở đây cho chắc chắn
-*/
-.skill-trend-item .trend {
-    font-weight: bold;
-    padding: 1px 5px;
-    border-radius: 4px;
-    font-size: 11px;
-}
-.skill-trend-item .trend.positive {
-    background-color: var(--green-light);
-    color: var(--green-dark);
+.history-task dt { color: var(--sg-muted); }
+.history-task dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 580px) {
+    .history-task dl { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+    .history-task dd + dt { margin-top: .5rem; }
 }
 
 /* ================================================================== */
@@ -437,18 +145,6 @@
     margin-bottom: 12px;
 }
 
-.skill-info {
-    flex: 1;
-}
-
-.skill-name-row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap; /* Cho phép wrap trên màn hình hẹp */
-    gap: 12px;
-    margin-bottom: 4px;
-}
-
 .skill-name {
     font-size: 1.1rem; /* 17.6px */
     font-weight: 600;
@@ -496,14 +192,6 @@
 .task-context {
     font-size: 0.875rem; /* 14px */
     color: var(--text-light);
-}
-.task-project {
-    font-weight: 500;
-    color: var(--text-color); /* Cho context nổi hơn 1 chút */
-}
-.task-id {
-    font-size: 0.75rem; /* 12px */
-    opacity: 0.8;
 }
 
 /* Action Menu */
@@ -577,7 +265,7 @@
     background: var(--primary-light);
     color: var(--primary-color);
 }
-.menu-item .material-symbols-outlined {
+.menu-item i {
     font-size: 18px;
     margin-right: 0;
     top: 0;
@@ -660,27 +348,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
-
-.contact-btn {
-    /* Tái sử dụng style từ .btn (nhưng nhỏ hơn) */
-    background: var(--primary-color);
-    color: white;
-    border: none;
-    padding: 6px 12px;
-    border-radius: 4px;
-    font-size: 0.75rem; /* 12px */
-    font-weight: 500;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    transition: all 0.2s ease;
-    flex-shrink: 0;
-}
-.contact-btn:hover {
-    background: #003a54; /* Màu hover của --primary-color */
-}
-.contact-btn .material-symbols-outlined {
+.contact-btn i {
     font-size: 14px;
     margin-right: 0;
     top: 0;

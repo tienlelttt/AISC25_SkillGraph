@@ -5,14 +5,7 @@ export const state = {
     currentTaskId: localStorage.getItem('lastTaskId') || null,
     currentTaskName: localStorage.getItem('lastTaskName') || null,
 
-    // Cache dữ liệu
-    teamRecommendationsData: {},
-    allEmployeesData: [],
-
-    // Cache Filters
-    filterSkills: [],
-    filterDepts: [],
-    filterAvail: []
+    selectedTeamMembers: null
 };
 
 export function setState(key, value) {

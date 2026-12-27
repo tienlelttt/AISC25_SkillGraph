@@ -23,9 +23,10 @@ export const saveSkillsBulk = (id, skills) => apiFetch(task(id) + '/save_skills_
 });
 export const chatAnalyze = (id, message, taskName) => apiFetch(task(id) + '/chat_analyze', {
     method: 'POST',
+    changesData: false,
     json: { message, taskName },
 });
-export const recommendTeams = id => apiFetch(task(id) + '/recommend_teams', { method: 'POST' });
+export const recommendTeams = id => apiFetch(task(id) + '/recommend_teams', { method: 'POST', changesData: false });
 export const assignTeam = (id, employeeIds) => apiFetch(task(id) + '/assign_team', {
     method: 'POST',
     json: { employee_ids: employeeIds },

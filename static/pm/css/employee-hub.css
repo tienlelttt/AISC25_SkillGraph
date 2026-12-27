@@ -1,26 +1,10 @@
-/* ======================= */
-/* EMPLOYEE HUB */
-/* ======================= */
-
-/* Tabs */
-.tabs {
-  display: flex; border-bottom: 2px solid var(--border-color); margin-bottom: 24px;
-}
-.tab-link {
-  background: none; border: none; padding: 12px 20px; font-weight: 600; color: var(--secondary-text);
-  cursor: pointer; display: flex; gap: 8px; align-items: center; border-bottom: 2px solid transparent; margin-bottom: -2px;
-}
-.tab-link.active { color: var(--primary-blue); border-bottom-color: var(--primary-blue); }
-.hub-tab-content { display: none; animation: fadeIn 0.3s; }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-.notification-badge { background: var(--primary-blue); color: white; padding: 2px 6px; border-radius: 10px; font-size: 11px; margin-left: 5px;}
 
 /* Filters */
 .filter-bar { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
 .filter-dropdown { position: relative; }
 .filter-btn {
   background: #ffffff;
-  border: 1px solid #e5e7eb; /* Màu viền xám nhạt */
+  border: 1px solid var(--sg-line); /* Màu viền xám nhạt */
   border-radius: 8px;        /* Bo góc */
   padding: 10px 16px;
   display: flex;
@@ -29,13 +13,13 @@
   cursor: pointer;
   min-width: 180px;          /* Độ rộng tối thiểu để nút không bị bé */
   font-size: 14px;
-  color: #374151;
+  color: var(--sg-ink);
   font-weight: 500;
   transition: all 0.2s;
 }
 .filter-btn:hover {
-  border-color: #4f46e5;     /* Hover màu xanh */
-  background-color: #f9fafb;
+  border-color: var(--sg-primary);     /* Hover màu xanh */
+  background-color: var(--sg-bg);
 }
 
 .btn-label {
@@ -45,7 +29,7 @@
 }
 
 .btn-label i {
-  color: #6b7280;
+  color: var(--sg-muted);
 }
 /*Dropdown menu*/
 .dropdown-content {
@@ -54,7 +38,7 @@
   top: 110%;
   left: 0;
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--sg-line);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   border-radius: 8px;
   min-width: 200px;
@@ -71,16 +55,16 @@
   padding: 8px 16px;
   cursor: pointer;
   font-size: 14px;
-  color: #374151;
+  color: var(--sg-ink);
 }
 
 .dropdown-content label:hover {
-  background-color: #f3f4f6;
+  background-color: var(--sg-line);
 }
 
 .dropdown-content input[type="checkbox"] {
   margin-right: 10px;
-  accent-color: #4f46e5;
+  accent-color: var(--sg-primary);
 }
 
 /* Employee Grid */
@@ -95,7 +79,7 @@
   height: 100%; min-height: 420px; position: relative; box-sizing: border-box;
 }
 .employee-card:hover {
-  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1); transform: translateY(-4px); border-color: #d1d5db;
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1); transform: translateY(-4px); border-color: var(--sg-line);
 }
 
 .card-avatar {
@@ -103,120 +87,40 @@
   display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 600; margin-bottom: 16px;
 }
 .card-name { font-size: 18px; font-weight: 700; margin: 0 0 5px 0; color: var(--primary-text); }
-.card-id { font-size: 12px; color: #9ca3af; margin-bottom: 5px; text-transform: uppercase; }
-.card-email { font-size: 13px; color: var(--secondary-text); margin-bottom: 10px; }
+.card-id { font-size: 12px; color: var(--sg-muted); margin-bottom: 5px; text-transform: uppercase; }
 .card-role { font-size: 14px; font-weight: 600; color: var(--primary-blue); margin-bottom: 16px; }
-
-.card-status {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
-  border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 24px;
-}
-.status-available { background-color: #f0fdf4; color: #16a34a; }
-.status-available::before { content: ''; display: block; width: 8px; height: 8px; background-color: #16a34a; border-radius: 50%; }
-.status-project { background-color: #fffbeb; color: #d97706; }
-.status-project::before { content: ''; display: block; width: 8px; height: 8px; background-color: currentColor; border-radius: 50%; }
 
 .card-skills-container {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 30px; width: 100%;
 }
 .skill-pill {
-  background-color: #f3f4f6; border: 1px solid var(--border-color); color: #374151;
+  background-color: var(--sg-line); border: 1px solid var(--border-color); color: var(--sg-ink);
   padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 500; white-space: nowrap;
 }
-.card-view-btn {
-  margin-top: auto; width: 100%; padding: 10px; background: white; border: 1px solid var(--primary-blue);
-  color: var(--primary-blue); border-radius: 8px; font-weight: 600; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-}
-.card-view-btn:hover { background: var(--light-blue); }
 
 /* Verification Table */
 .verification-table {
   width: 100%; overflow-x: auto; background: white; border-radius: 8px;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-top: 20px; border: 1px solid var(--border-color);
 }
-.verification-table table { width: 100%; border-collapse: collapse; min-width: 1000px; }
+.verification-table table { width: 100%; border-collapse: collapse; min-width: 860px; }
 .verification-table th {
   background-color: var(--bg-color); color: var(--secondary-text); font-weight: 700; font-size: 11px;
-  text-transform: uppercase; padding: 16px 24px; border-bottom: 1px solid var(--border-color); text-align: left;
+  text-transform: uppercase; padding: 16px; border-bottom: 1px solid var(--border-color); text-align: left;
 }
 .verification-table td {
-  padding: 16px 24px; border-bottom: 1px solid var(--border-color); vertical-align: middle; font-size: 14px;
-}
-.user-info { display: flex; align-items: center; gap: 12px; }
-.avatar-placeholder {
-  width: 40px; height: 40px; background: #dcfce7; color: #166534; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; font-weight: bold;
+  padding: 16px; border-bottom: 1px solid var(--border-color); vertical-align: middle; font-size: 14px;
 }
 .attachment-link { color: var(--primary-blue); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
-.rating-input { width: 60px; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; text-align: center; }
-.btn-action {
-  border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; color: white;
-}
-.btn-approve { background-color: var(--green-status); }
-.btn-reject { background-color: var(--danger-red); }
+.rating-fields { display: grid; gap: 6px; min-width: 11rem; }
+.rating-fields label { display: flex; align-items: center; justify-content: space-between; color: var(--sg-muted); font-size: 13px; }
+.rating-fields input { width: 5rem; }
 
-/* Simple Details Modal list */
-.details-list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f3f4f6; }
-
-
-/* Modal Container */
-.employee-detail-card {
-    width: 500px;
-    max-width: 95%;
-    padding: 0; /* Reset padding mặc định */
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-/* Header Custom */
-.modal-header-custom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 24px;
-    border-bottom: 1px solid #f0f0f0;
-}
-
+.employee-detail-card { width: 500px; }
 .header-left {
     display: flex;
     align-items: center;
     gap: 12px;
-}
-
-.header-left h2 {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 700;
-    color: #111827;
-}
-
-/* Status Badge trên header */
-.status-badge {
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 20px;
-}
-.status-badge.available { background: #dcfce7; color: #166534; }
-.status-badge.busy { background: #fee2e2; color: #991b1b; }
-
-/* Nút đóng */
-.close-btn-custom {
-    background: none;
-    border: none;
-    font-size: 20px;
-    color: #6b7280;
-    cursor: pointer;
-}
-.close-btn-custom:hover { color: #111827; }
-
-/* Body Custom */
-.modal-body-custom {
-    padding: 20px 24px 30px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
 }
 
 /* Từng dòng thông tin */
@@ -225,35 +129,20 @@
     justify-content: space-between;
     align-items: center;
     padding-bottom: 12px;
-    border-bottom: 1px solid #f3f4f6; /* Đường kẻ mờ */
+    border-bottom: 1px solid var(--sg-line); /* Đường kẻ mờ */
 }
 
-.detail-row.border-none {
-    border-bottom: none;
-}
+.detail-row:last-child { border-bottom: 0; }
 
 .detail-label {
     font-weight: 600;
-    color: #6b7280; /* Màu xám cho nhãn (Person ID, Email...) */
+    color: var(--sg-muted); /* Màu xám cho nhãn (Person ID, Email...) */
     font-size: 14px;
 }
 
 .detail-value {
     font-weight: 500;
-    color: #111827; /* Màu đen đậm cho giá trị */
+    color: var(--sg-ink); /* Màu đen đậm cho giá trị */
     font-size: 14px;
     text-align: right;
-}
-
-.status-unavailable {
-    background-color: #fee2e2; /* Nền đỏ nhạt */
-    color: #991b1b;            /* Chữ đỏ đậm */
-}
-.status-unavailable::before {
-    content: '';
-    display: block;
-    width: 8px;
-    height: 8px;
-    background-color: #991b1b; /* Chấm tròn đỏ */
-    border-radius: 50%;
 }

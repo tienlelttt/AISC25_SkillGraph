@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <style>
+    path { fill: none; stroke: #6f94e8; stroke-width: 2; stroke-dasharray: 5 7; animation: flow 3s linear infinite; }
+    circle { animation: pulse 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    circle:nth-of-type(2n) { animation-delay: -1.3s; }
+    circle:nth-of-type(3n) { animation-delay: -2.6s; }
+    @keyframes flow { to { stroke-dashoffset: -24; } }
+    @keyframes pulse { 50% { transform: scale(1.12); } }
+    @media (prefers-reduced-motion: reduce) { path, circle { animation: none; } }
+  </style>
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5b8bff"/><stop offset="1" stop-color="#2456e6"/></linearGradient>
+    <linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5fd6d3"/><stop offset="1" stop-color="#0c8ca8"/></linearGradient>
+    <linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd98f"/><stop offset="1" stop-color="#ff9d6c"/></linearGradient>
+  </defs>
+  <path d="M240 180 110 95M240 180 365 80M240 180 95 255M240 180 385 250M240 180 235 315M110 95 230 45M230 45 365 80M365 80 430 160M430 160 385 250M95 255 235 315M110 95 50 175M50 175 95 255"/>
+  <circle cx="240" cy="180" r="38" fill="url(#b)"/>
+  <circle cx="110" cy="95" r="24" fill="url(#t)"/>
+  <circle cx="365" cy="80" r="28" fill="url(#w)"/>
+  <circle cx="95" cy="255" r="28" fill="url(#w)"/>
+  <circle cx="385" cy="250" r="30" fill="url(#t)"/>
+  <circle cx="235" cy="315" r="18" fill="url(#b)"/>
+  <circle cx="230" cy="45" r="15" fill="url(#b)"/>
+  <circle cx="430" cy="160" r="13" fill="url(#b)"/>
+  <circle cx="50" cy="175" r="12" fill="url(#t)"/>
+</svg>
