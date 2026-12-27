@@ -5,6 +5,8 @@ Xem [hướng dẫn chạy thử](../README.md#chạy-thử-trên-máy) để c�
 ## Cấu hình ứng dụng
 
 - Ứng dụng đọc biến môi trường theo thứ tự ưu tiên từ tiến trình, `.env.local` đến `.env`. Neo4j driver được dùng chung theo vòng đời ứng dụng. Đặt `SESSION_COOKIE_SECURE=true` khi triển khai qua HTTPS.
+- Ứng dụng chạy ở `127.0.0.1:5000`. Đổi bằng biến `HOST` và `PORT`. Chỉ chạy một tiến trình, vì bộ đếm đăng nhập sai nằm trong bộ nhớ.
+- Mật khẩu và khóa thật chỉ nằm trong `.env.local`. Nếu lỡ đưa lên GitHub, đổi hoặc hủy khóa đó ngay. Xóa tệp ở commit sau là chưa đủ vì giá trị vẫn còn trong lịch sử.
 - Giao diện gọi API bằng đường dẫn tương đối, ví dụ `/api/v1/login`, để dùng cùng tên miền và cổng với ứng dụng.
 - Đặt `GEMINI_API_KEY` để bật gợi ý kỹ năng. Có thể chọn mô hình bằng `GEMINI_MODEL`. [Google AI Studio](https://aistudio.google.com/app/apikey)
 - Khi thêm kỹ năng chuẩn, cập nhật [từ điển kỹ năng](../data/reference/skill_ontology.csv) để ứng dụng đối chiếu kết quả từ Gemini.
@@ -24,6 +26,19 @@ Xem [hướng dẫn chạy thử](../README.md#chạy-thử-trên-máy) để c�
 
 - Dùng `docker compose --env-file .env.local ps` để xem trạng thái container. Endpoint [health](http://127.0.0.1:5000/health) truy vấn Neo4j và trả HTTP 503 khi cơ sở dữ liệu không khả dụng.
 - Dữ liệu Neo4j nằm trong volume `skillgraph-aisc25_data`. Tùy chọn Compose `restart: unless-stopped` cho phép khởi động lại dịch vụ khi Docker chạy lại, trừ khi container đã được dừng thủ công. Khởi động dịch vụ bằng `docker compose --env-file .env.local up -d --wait`. Tùy chọn `docker compose down -v` xóa cả volume dữ liệu. [Docker volumes](https://docs.docker.com/engine/storage/volumes/), [Docker restart policies](https://docs.docker.com/engine/containers/start-containers-automatically/)
+
+## Xử lý lỗi thường gặp
+
+| Hiện tượng | Cách xử lý |
+| --- | --- |
+| `docker compose` báo không kết nối được Docker | Mở Docker Desktop, đợi đến khi báo đang chạy rồi chạy lại lệnh |
+| `Set NEO4J_PASSWORD in .env.local` | Điền `NEO4J_PASSWORD` trong `.env.local` và thêm `--env-file .env.local` vào lệnh |
+| Đăng nhập báo `Database is temporarily unavailable` | Chạy `docker compose --env-file .env.local up -d --wait`, rồi mở lại trang |
+| Cổng 17474 hoặc 17687 đang được dùng | Đặt `SKILLGRAPH_HTTP_PORT` và `SKILLGRAPH_BOLT_PORT` trong `.env.local`, rồi sửa cổng trong `NEO4J_URI` cho khớp cổng Bolt |
+| Cổng 5000 đang được dùng | Đặt `PORT` trong `.env.local`, ví dụ `PORT=5050` |
+| Đổi `NEO4J_PASSWORD` xong thì không kết nối được | Mật khẩu chỉ được đặt khi tạo volume. Điền lại mật khẩu cũ, hoặc đổi trong Neo4j bằng `ALTER CURRENT USER SET PASSWORD` trước |
+| PM đăng nhập nhưng không thấy dự án | Dự án chưa có người phụ trách. Admin gán trên web hoặc chạy `manage_db.py projects --manager <email PM>` |
+| Quên mật khẩu | Admin đặt lại trên web. Nếu là Admin, chạy lại lệnh `manage_db.py account --email <email> --admin` |
 
 ## Sao lưu và phục hồi
 

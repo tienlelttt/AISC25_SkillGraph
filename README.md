@@ -33,11 +33,13 @@ Python và FastAPI cho API, Neo4j cho đồ thị tri thức, Gemini cho phân t
 
 ## Chạy thử trên máy
 
-Cần Python 3.11 trở lên và Docker có Compose. Chạy các lệnh PowerShell sau từ thư mục dự án.
+Cần Git, Python 3.11 trở lên và Docker Desktop. Mở Docker Desktop, đợi đến khi báo đang chạy, rồi dùng PowerShell.
 
 ### 1. Cài đặt và cấu hình
 
 ```powershell
+git clone https://github.com/tienlelttt/AISC25_SkillGraph.git
+cd AISC25_SkillGraph
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 if (-not (Test-Path -LiteralPath .env.local)) {
@@ -45,13 +47,14 @@ if (-not (Test-Path -LiteralPath .env.local)) {
 }
 ```
 
-Đặt mật khẩu riêng cho `NEO4J_PASSWORD` trong `.env.local` trước khi khởi động Neo4j lần đầu. Điền thêm `GEMINI_API_KEY` nếu muốn bật gợi ý kỹ năng bằng AI. PM luôn có thể thêm kỹ năng thủ công.
+Đặt mật khẩu riêng, tối thiểu 8 ký tự, cho `NEO4J_PASSWORD` trong `.env.local` trước khi khởi động Neo4j lần đầu. Điền thêm `GEMINI_API_KEY` nếu muốn bật gợi ý kỹ năng bằng AI. PM luôn có thể thêm kỹ năng thủ công. Tệp `.env.local` chứa mật khẩu và khóa thật nên chỉ giữ trên máy, không đưa lên GitHub.
 
 ### 2. Nạp dữ liệu mẫu, tạo tài khoản và chạy SkillGraph
 
 ```powershell
 docker compose --env-file .env.local up -d --wait
 .\.venv\Scripts\python.exe manage_db.py seed
+.\.venv\Scripts\python.exe manage_db.py account --email admin@skillgraph.vn --name "Admin" --admin
 .\.venv\Scripts\python.exe manage_db.py account --email pm@skillgraph.vn --name "Project Manager"
 .\.venv\Scripts\python.exe manage_db.py projects --manager pm@skillgraph.vn
 .\.venv\Scripts\python.exe main.py
@@ -59,7 +62,24 @@ docker compose --env-file .env.local up -d --wait
 
 Với dữ liệu thật, thay lệnh `seed` bằng [lệnh nhập nhân viên từ CSV](docs/van-hanh.md#quản-trị-neo4j-và-tài-khoản).
 
-Nhập mật khẩu tài khoản PM theo lời nhắc, tối thiểu 12 ký tự. Sau đó mở [SkillGraph](http://127.0.0.1:5000) và đăng nhập bằng tài khoản vừa tạo.
+Nhập mật khẩu riêng cho từng tài khoản theo lời nhắc, tối thiểu 12 ký tự. Sau đó mở [SkillGraph](http://127.0.0.1:5000) và đăng nhập. Mỗi vai trò vào một trang riêng.
+
+| Vai trò | Dùng để | Cách có tài khoản |
+| --- | --- | --- |
+| Admin | Quản lý nhân viên, tài khoản và PM phụ trách dự án | Lệnh `account --admin` ở trên |
+| Project Manager | Quản lý dự án của mình, lập đội, duyệt chứng chỉ | Lệnh `account` ở trên hoặc Admin tạo trên web |
+| Employee | Xem hồ sơ, lộ trình học và gửi chứng chỉ | Admin tạo trên web |
+
+### 3. Mở lại những lần sau
+
+Mở Docker Desktop, rồi chạy hai lệnh sau từ thư mục dự án. Dữ liệu và tài khoản cũ vẫn còn, không cần nạp lại.
+
+```powershell
+docker compose --env-file .env.local up -d --wait
+.\.venv\Scripts\python.exe main.py
+```
+
+Nhấn `Ctrl+C` để dừng ứng dụng. Chạy `docker compose --env-file .env.local stop` nếu muốn dừng cả Neo4j. Khi gặp lỗi, xem [xử lý lỗi thường gặp](docs/van-hanh.md#xử-lý-lỗi-thường-gặp).
 
 ## Kiểm thử
 
