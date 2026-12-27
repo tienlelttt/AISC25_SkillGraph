@@ -12,3 +12,6 @@ export const getInitials = (fullName) => {
     if (parts.length >= 2) return (parts[0][0] + parts.at(-1)[0]).toUpperCase();
     return parts[0].substring(0, 2).toUpperCase();
 };
+
+// For searching: Vietnamese text matches with or without its accents.
+export const plain = text => text.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase();

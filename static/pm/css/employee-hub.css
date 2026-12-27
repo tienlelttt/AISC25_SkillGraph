@@ -1,36 +1,6 @@
 
 /* Filters */
-.filter-bar { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
 .filter-dropdown { position: relative; }
-.filter-btn {
-  background: #ffffff;
-  border: 1px solid var(--sg-line); /* Màu viền xám nhạt */
-  border-radius: 8px;        /* Bo góc */
-  padding: 10px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-  min-width: 180px;          /* Độ rộng tối thiểu để nút không bị bé */
-  font-size: 14px;
-  color: var(--sg-ink);
-  font-weight: 500;
-  transition: all 0.2s;
-}
-.filter-btn:hover {
-  border-color: var(--sg-primary);     /* Hover màu xanh */
-  background-color: var(--sg-bg);
-}
-
-.btn-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.btn-label i {
-  color: var(--sg-muted);
-}
 /*Dropdown menu*/
 .dropdown-content {
   display: none;
@@ -48,6 +18,7 @@
   padding: 8px 0;
 }
 .dropdown-content.show { display: block; }
+.filter-dropdown:last-child .dropdown-content { left: auto; right: 0; }
 
 .dropdown-content label {
   display: flex;

@@ -134,5 +134,9 @@
     .task-detail-content { padding: .75rem; }
     .detail-grid { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
     .ready-assign-status { margin: 0; font-size: .75rem; }
+    .filter-dropdown, .filter-select { flex: 1 1 auto; }
+    .filter-btn { width: 100%; justify-content: space-between; }
+    .filter-select select { width: 100%; }
+    .filter-search { flex-basis: 100%; }
     .form-row { grid-template-columns: minmax(0, 1fr); }
 }
