@@ -1,6 +1,7 @@
 
 import uuid
 from collections import defaultdict
+from datetime import date
 
 from fastapi import HTTPException
 
@@ -118,16 +119,19 @@ def validate_schedule_change(tx, task, proposed):
         return
 
     task_id = task["taskId"]
-    employee_ids = tx.run(
+    joined = dict(tx.run(
         """
-        MATCH (p:Person)-[:WORK_ON|WORKED_ON]->(:Task {taskId: $id})
-        RETURN DISTINCT p.personId
+        MATCH (p:Person)-[w:WORK_ON|WORKED_ON]->(:Task {taskId: $id})
+        RETURN p.personId, max(w.joinedDate)
         """,
         id=task_id,
-    ).value()
-    lock_employees(tx, employee_ids)
-    if employees_over_capacity(tx, employee_ids, proposed, task_id):
-        raise HTTPException(409, "The new schedule would exceed an assigned employee's capacity.")
+    ).values())
+    lock_employees(tx, list(joined))
+    for day in set(joined.values()):
+        part = proposed.remaining(day.to_native()) if day else proposed
+        members = [person for person, start in joined.items() if start == day]
+        if part and employees_over_capacity(tx, members, part, task_id):
+            raise HTTPException(409, "The new schedule would exceed an assigned employee's capacity.")
 
 
 def archive_task(tx, task_id):
@@ -185,6 +189,95 @@ def assign_team(tx, task_id, employee_ids):
         id=task_id,
         members=scores,
     ).consume()
+
+
+def replacement_context(tx, task, leaving):
+    """Return the members who stay and the schedule a replacement would take over."""
+    if task.get("status") not in ACTIVE_STATUSES:
+        raise HTTPException(409, "Members can only be replaced while the task is in progress.")
+    members = tx.run(
+        "MATCH (p:Person)-[:WORK_ON|WORKED_ON]->(:Task {taskId: $id}) RETURN DISTINCT p.personId",
+        id=task["taskId"],
+    ).value()
+    if leaving not in members:
+        raise HTTPException(409, "This employee is not on the task team.")
+    schedule = Schedule.from_values(
+        task.get("tStartDate"), task.get("tEndDate"), task.get("workloadHours"), task.get("teamSize")
+    )
+    schedule = schedule and schedule.remaining(date.today())
+    if schedule is None:
+        raise HTTPException(409, "The task is past its end date. Extend the schedule first.")
+    return members, schedule
+
+
+def find_replacements(tx, task_id, leaving):
+    task = tx.run("MATCH (t:Task {taskId: $id}) WHERE t.archivedAt IS NULL RETURN t", id=task_id).single()
+    if not task:
+        raise HTTPException(404, "Task not found.")
+    members, schedule = replacement_context(tx, task["t"], leaving)
+    data = get_task_requirements_and_candidates(task_id, tx=tx, schedule=schedule)
+    options = [
+        {
+            "employeeId": row["person_id"], "fullName": row["person_name"],
+            "position": row["position"] or "Developer", "costPerHour": row["cost"],
+            "skillMatch": calculate_final_match_score([row["person_id"]], [row], data["requirements"]),
+        }
+        for row in data["candidates"] if row["person_id"] not in members
+    ]
+    return sorted(options, key=lambda item: (-item["skillMatch"], item["costPerHour"], item["employeeId"]))
+
+
+def replace_member(tx, task_id, leaving, joining, manager):
+    members, schedule = replacement_context(tx, lock_task(tx, task_id), leaving)
+    if joining in members:
+        raise HTTPException(409, "This employee is already on the task team.")
+    lock_employees(tx, [leaving, joining])
+    data = get_task_requirements_and_candidates(task_id, tx=tx, employee_ids=[joining], schedule=schedule)
+    if data["capacity_conflicts"]:
+        raise HTTPException(409, "The new member does not have enough capacity for the remaining days.")
+    if not data["candidates"]:
+        raise HTTPException(409, "The new member is unavailable or lacks a related skill.")
+    # LEFT_TASK keeps the history without counting toward the team, capacity or skill points.
+    tx.run(
+        """
+        MATCH (t:Task {taskId: $id})
+        MATCH (old:Person {personId: $leaving})-[w:WORK_ON|WORKED_ON]->(t)
+        WITH t, old, collect(w) AS links, max(w.skillMatch) AS skillMatch
+        MERGE (old)-[left:LEFT_TASK]->(t)
+        SET left.skillMatch = skillMatch, left.leftDate = $today, left.replacedBy = $manager,
+            left.feedback = $feedback
+        FOREACH (w IN links | DELETE w)
+        WITH t
+        MATCH (new:Person {personId: $joining})
+        CREATE (new)-[:WORK_ON {skillMatch: $score, joinedDate: $today}]->(t)
+        WITH t, new
+        MATCH (new)-[earlier:LEFT_TASK]->(t)
+        DELETE earlier
+        """,
+        id=task_id, leaving=leaving, joining=joining, manager=manager, today=date.today(),
+        feedback=f"Left the team on {date.today():%d/%m/%Y}.",
+        score=calculate_final_match_score([joining], data["candidates"], data["requirements"]),
+    ).consume()
+
+
+def project_costs(session, task_id):
+    """Budget and estimated cost of the assigned tasks for each active project of a task."""
+    # shortcut: a replaced member is not split out of the cost, add dated rates if costs must match payroll.
+    return session.run(
+        """
+        MATCH (p:Project)-[:CONTAIN_TASK]->(:Task {taskId: $id})
+        WHERE p.archivedAt IS NULL AND p.budget > 0
+        OPTIONAL MATCH (p)-[:CONTAIN_TASK]->(t:Task)
+        WHERE t.taskId <> $id AND (t.status = 'Completed' OR
+              (t.archivedAt IS NULL AND t.status IN ['In-Progress', 'In Progress']))
+        OPTIONAL MATCH (member:Person)-[:WORK_ON|WORKED_ON]->(t)
+        WITH DISTINCT p, t, member
+        WITH p, sum(coalesce(toFloat(member.costPerHour), 0) * coalesce(t.workloadHours, 0) /
+                    CASE WHEN coalesce(t.teamSize, 1) > 0 THEN coalesce(t.teamSize, 1) ELSE 1 END) AS committed
+        RETURN p.budget AS budget, committed
+        """,
+        id=task_id,
+    ).data()
 
 
 def complete_task(tx, task_id):

@@ -132,6 +132,11 @@ class AssignTeamRequest(BaseModel):
         return self
 
 
+class ReplaceMemberRequest(BaseModel):
+    leavingId: Identifier
+    joiningId: Identifier
+
+
 class DecisionRequest(BaseModel):
     requestId: Identifier
     action: Literal["Approve", "Reject"]

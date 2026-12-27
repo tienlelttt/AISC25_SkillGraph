@@ -31,6 +31,12 @@ export const assignTeam = (id, employeeIds) => apiFetch(task(id) + '/assign_team
     json: { employee_ids: employeeIds },
 });
 
+export const getReplacements = (id, employeeId) => apiFetch(task(id) + '/replacements/' + encodeURIComponent(employeeId));
+export const replaceMember = (id, leavingId, joiningId) => apiFetch(task(id) + '/replace_member', {
+    method: 'POST',
+    json: { leavingId, joiningId },
+});
+
 export const getFilters = () => apiFetch('/api/filters');
 export const getEmployees = () => apiFetch('/api/employees');
 export const getPendingRequests = () => apiFetch('/api/pending-requests');

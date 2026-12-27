@@ -2,6 +2,7 @@ import { escapeHtml } from '../../../common/client.js';
 import * as API from '../api.js';
 import { state, setState } from '../state.js';
 import { switchScreen } from '../router.js';
+import { formatMoney } from '../utils.js';
 import { openTaskDetailsReadView } from './tasks.js'; // Import chéo để chuyển màn hình sau khi assign
 
 let savedSkills = '[]';
@@ -317,7 +318,9 @@ export async function handleFindTeams() {
                     <strong class="coverage-score">${team.skillMatch}%</strong>
                     <span>Skill match</span>
                     <strong class="coverage-cost">${escapeHtml(team.cost)}</strong>
+                    <span>Estimated ${formatMoney(team.estimatedCost)}</span>
                 </span>
+                ${team.budgetWarning ? '<span class="budget-warning">⚠ Over project budget</span>' : ''}
                 <span class="coverage-description">${escapeHtml(team.description)}</span>
             `;
 
@@ -347,6 +350,10 @@ function showTeamDetailPanel(teamData) {
         <div class="summary-row"><span>Match:</span> <strong>${teamData.skillMatch}%</strong></div>
         <div class="summary-row"><span>Size:</span> <strong>${teamData.teamSize}</strong></div>
         <div class="summary-row"><span>Cost:</span> <strong>${teamData.cost}</strong></div>
+        <div class="summary-row"><span>Estimated cost:</span> <strong>${formatMoney(teamData.estimatedCost)}</strong></div>
+        ${teamData.budgetWarning ? `<p class="budget-warning">⚠ With this team, assigned work would cost
+            ${formatMoney(teamData.budgetWarning.projected)}, over the ${formatMoney(teamData.budgetWarning.budget)} budget.
+            You can still assign it.</p>` : ''}
     `;
 
     // Members List
