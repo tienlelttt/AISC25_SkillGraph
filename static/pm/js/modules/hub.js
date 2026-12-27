@@ -1,14 +1,15 @@
 import { escapeHtml } from '../../../common/client.js';
-import { getInitials } from '../../../common/format.js';
+import { getInitials, plain } from '../../../common/format.js';
 import { confirmAction, runAction, showEmpty, showError, showLoading, toast } from '../../../common/ui.js';
 import * as API from '../api.js';
 
 const byId = id => document.getElementById(id);
 const dropdowns = ['skills-dropdown', 'dept-dropdown', 'avail-dropdown'];
+const filterNames = ['Skills', 'Departments', 'Availability'];
 let employees = [];
 
 export function initHub() {
-    byId('employee-grid-container').addEventListener('click', event => {
+    byId('employee-list').addEventListener('click', event => {
         const button = event.target.closest('[data-employee]');
         if (button) showEmployee(button.dataset.employee);
     });
@@ -25,11 +26,12 @@ export function initHub() {
         }
     });
     for (const id of dropdowns) byId(id).addEventListener('change', handleFilterChange);
+    byId('hub-search').addEventListener('input', renderEmployees);
 }
 
 // --- Employees ---
 export async function loadEmployees() {
-    const grid = byId('employee-grid-container');
+    const grid = byId('employee-list');
     showLoading(grid, 'Loading employees…');
     try {
         const [filters, result] = await Promise.all([API.getFilters(), API.getEmployees()]);
@@ -64,42 +66,87 @@ function selectedValues(id) {
 }
 
 function renderEmployees() {
-    const grid = byId('employee-grid-container');
-    const [skills, departments, availability] = dropdowns.map(selectedValues);
+    const grid = byId('employee-list');
+    const selected = dropdowns.map(selectedValues);
+    const [skills, departments, availability] = selected;
+    // The button says what is selected, so a filter in use is not mistaken for "All".
+    selected.forEach((values, index) => {
+        document.querySelector(`[data-dropdown="${dropdowns[index]}"] .btn-label span`).textContent = !values
+            ? `All ${filterNames[index]}`
+            : values.length === 1 ? values[0] : `${filterNames[index]}: ${values.length}`;
+    });
+    const search = plain(byId('hub-search').value.trim());
     const matches = employees.filter(employee =>
-        (!skills || employee.skills?.some(skill => skills.includes(skill)))
+        plain([employee.personName, employee.personId, employee.gmail, employee.position, employee.department].join(' ')).includes(search)
+        && (!skills || employee.skills?.some(skill => skills.includes(skill)))
         && (!departments || departments.includes(employee.department))
         && (!availability || availability.includes(employee.status)));
+    byId('hub-count').innerHTML = `<b>${matches.length}</b> ${matches.length < employees.length ? `of ${employees.length} ` : ''}people`;
     if (matches.length) grid.innerHTML = matches.map(renderEmployee).join('');
-    else showEmpty(grid, employees.length ? 'No employees match these filters.' : 'No employees yet.');
+    else showEmpty(grid, employees.length ? 'No employees match.' : 'No employees yet.');
 }
 
+// A skill can be stored without a level.
+const score = level => Number(level).toFixed(1);
+
 function renderEmployee(employee) {
-    const available = employee.status === 'Available';
+    const skills = (employee.skillLevels || []).toSorted((a, b) => b.level - a.level);
     return `
-        <div class="employee-card">
-            <div class="card-avatar" aria-hidden="true">${escapeHtml(getInitials(employee.personName))}</div>
-            <h3 class="card-name">${escapeHtml(employee.personName)}</h3>
-            <span class="card-id">${escapeHtml(employee.personId)}</span>
-            <p class="card-role">${escapeHtml(employee.department)}</p>
-            <div class="card-status ${available ? 'status-available' : 'status-unavailable'}">${escapeHtml(employee.status)}</div>
-            <div class="card-skills-container">${(employee.skills || []).map(skill => `<span class="skill-pill">${escapeHtml(skill)}</span>`).join('')}</div>
-            <button type="button" class="card-view-btn" data-employee="${escapeHtml(employee.personId)}">View Details</button>
-        </div>`;
+        <article class="employee-card">
+            <header>
+                <div class="card-avatar" aria-hidden="true">${escapeHtml(getInitials(employee.personName))}</div>
+                <h3><button type="button" class="card-name" data-employee="${escapeHtml(employee.personId)}">${escapeHtml(employee.personName)}</button></h3>
+                <span>${escapeHtml(employee.personId)}</span>
+                <p>${escapeHtml(employee.department || 'Unknown')}</p>
+                <span class="status-badge ${employee.status === 'Available' ? 'available' : 'busy'}">${escapeHtml(employee.status)}</span>
+            </header>
+            <ul class="card-skills">${skills.map(renderSkill).join('') || '<li>No skill ratings</li>'}</ul>
+        </article>`;
+}
+
+function renderSkill({ skill, level }) {
+    const step = level >= 4 ? 'strong' : level >= 3 ? 'good' : '';
+    return `<li class="${step}">${escapeHtml(skill)} <b>${score(level)}</b></li>`;
+}
+
+function renderSkillGraph({ personName, skillLevels }) {
+    const levels = skillLevels || [];
+    const dots = levels.map(({ skill, level }, index) => {
+        const angle = 2 * Math.PI * index / levels.length - Math.PI / 2;
+        const at = reach => [Math.cos(angle), Math.sin(angle)].map(part => (62 + reach * part).toFixed(1));
+        return { skill, level, side: Math.cos(angle), end: at(26 + level * 5), label: at(37 + level * 5) };
+    });
+    return `
+        <svg viewBox="-70 -16 264 156">
+            <polygon points="${dots.map(dot => dot.end.join()).join(' ')}"/>
+            ${dots.map(({ end: [x, y] }) => `<line x1="62" y1="62" x2="${x}" y2="${y}"/>`).join('')}
+            ${dots.map(({ end: [x, y], level }) => `<circle cx="${x}" cy="${y}" r="${(2 + level * .7).toFixed(1)}"/>`).join('')}
+            ${dots.map(renderSkillLabel).join('') || '<text x="62" y="100" text-anchor="middle">No skill ratings</text>'}
+        </svg>
+        <div class="card-avatar" aria-hidden="true">${escapeHtml(getInitials(personName))}</div>`;
+}
+
+function renderSkillLabel({ skill, level, side, label: [x, y] }) {
+    const anchor = Math.abs(side) < .2 ? 'middle' : side > 0 ? 'start' : 'end';
+    // A name of several words takes two lines, so it fits beside the graph.
+    // Above the top dot both lines move up; below the bottom dot they move down.
+    const lift = anchor !== 'middle' ? -1 : y < 62 ? -6 : 5;
+    const words = skill.split(' ');
+    const last = words.pop();
+    const first = words.length ? `<tspan>${escapeHtml(words.join(' '))} </tspan><tspan x="${x}" dy="9">` : '<tspan>';
+    return `<text x="${x}" y="${y}" dy="${words.length ? lift : 3}" text-anchor="${anchor}">${first}${escapeHtml(last)} </tspan><tspan class="level">${score(level)}</tspan></text>`;
 }
 
 function showEmployee(id) {
     const employee = employees.find(item => item.personId === id);
     const show = (field, value) => { byId('modal-emp-' + field).textContent = value; };
     show('name', employee.personName);
+    show('role', [employee.position, employee.department].filter(Boolean).join(' · '));
     show('id', employee.personId);
     show('email', employee.gmail || 'N/A');
-    show('position', employee.position || 'Unknown');
-    show('dept', employee.department || 'Unknown');
     show('exp', `${employee.experienceYears || 0} years`);
     byId('modal-emp-cert').innerHTML = (employee.certification || 'None').split(',').map(name => escapeHtml(name.trim())).join('<br>');
-    byId('modal-emp-competency').innerHTML = (employee.skillLevels || [])
-        .map(({ skill, level }) => `${escapeHtml(skill)} <strong>${escapeHtml(level)}</strong>`).join('<br>') || 'No skill ratings';
+    byId('modal-emp-graph').innerHTML = renderSkillGraph(employee);
     const status = byId('modal-emp-status');
     status.textContent = employee.status;
     status.className = `status-badge ${employee.status === 'Available' ? 'available' : 'busy'}`;

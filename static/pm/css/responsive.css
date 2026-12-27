@@ -44,13 +44,11 @@
     letter-spacing: -.03em;
     overflow-wrap: anywhere;
 }
-.project-grid,
-.employee-grid {
+.project-grid {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
     gap: 1rem;
 }
-.pm-page .project-card,
-.pm-page .employee-card {
+.pm-page .project-card {
     min-width: 0;
     border-color: var(--sg-line);
     box-shadow: var(--sg-shadow);
@@ -134,6 +132,9 @@
     .task-detail-content { padding: .75rem; }
     .detail-grid { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
     .ready-assign-status { margin: 0; font-size: .75rem; }
+    #employee-profile { flex-direction: column; }
+    #employee-profile > :is(.skill-graph, .profile-body) { flex: none; }
+    .profile-body header { padding-right: 0; }
     .filter-dropdown, .filter-select { flex: 1 1 auto; }
     .filter-btn { width: 100%; justify-content: space-between; }
     .filter-select select { width: 100%; }

@@ -87,31 +87,35 @@
         </section>
 
         <section id="employee-hub-view" class="screen">
-          <header class="main-header"><h2>Employee Hub</h2></header>
+          <header class="main-header"><h2>Employee Hub</h2><p id="hub-count" role="status"></p></header>
           <div class="filter-bar">
+            <div class="filter-search">
+              <i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i>
+              <input type="search" id="hub-search" placeholder="Search employees" aria-label="Search employees">
+            </div>
             <div class="filter-dropdown">
               <button type="button" class="filter-btn" data-dropdown="skills-dropdown" aria-expanded="false" aria-controls="skills-dropdown">
-                <span class="btn-label"><i class="ph-duotone ph-sparkle" aria-hidden="true"></i> All Skills</span>
+                <span class="btn-label"><i class="ph-duotone ph-sparkle" aria-hidden="true"></i> <span>All Skills</span></span>
                 <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
               </button>
               <div id="skills-dropdown" class="dropdown-content"></div>
             </div>
             <div class="filter-dropdown">
               <button type="button" class="filter-btn" data-dropdown="dept-dropdown" aria-expanded="false" aria-controls="dept-dropdown">
-                <span class="btn-label"><i class="ph-duotone ph-buildings" aria-hidden="true"></i> All Departments</span>
+                <span class="btn-label"><i class="ph-duotone ph-buildings" aria-hidden="true"></i> <span>All Departments</span></span>
                 <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
               </button>
               <div id="dept-dropdown" class="dropdown-content"></div>
             </div>
             <div class="filter-dropdown">
               <button type="button" class="filter-btn" data-dropdown="avail-dropdown" aria-expanded="false" aria-controls="avail-dropdown">
-                <span class="btn-label"><i class="ph-duotone ph-user-check" aria-hidden="true"></i> All Availability</span>
+                <span class="btn-label"><i class="ph-duotone ph-user-check" aria-hidden="true"></i> <span>All Availability</span></span>
                 <i class="ph-duotone ph-caret-down" aria-hidden="true"></i>
               </button>
               <div id="avail-dropdown" class="dropdown-content"></div>
             </div>
           </div>
-          <div class="employee-grid" id="employee-grid-container"></div>
+          <div class="employee-grid" id="employee-list"></div>
         </section>
 
         <section id="verifications-view" class="screen">
@@ -406,23 +410,22 @@
       </form>
     </dialog>
 
-    <dialog id="employee-dialog" class="modal-content-container employee-detail-card" aria-labelledby="modal-emp-name">
-      <form method="dialog">
-        <div class="modal-header">
-          <div class="header-left">
+    <dialog id="employee-dialog" class="modal-content-container" aria-labelledby="modal-emp-name">
+      <form method="dialog" id="employee-profile">
+        <button type="submit" class="btn btn-icon" aria-label="Close employee details"><i class="ph-duotone ph-x" aria-hidden="true"></i></button>
+        <div class="skill-graph" id="modal-emp-graph"></div>
+        <div class="profile-body">
+          <header>
             <h3 id="modal-emp-name"></h3>
             <span id="modal-emp-status" class="status-badge"></span>
-          </div>
-          <button type="submit" class="btn btn-icon" aria-label="Close employee details"><i class="ph-duotone ph-x" aria-hidden="true"></i></button>
-        </div>
-        <div class="modal-body">
-          <div class="detail-row"><span class="detail-label">Employee ID</span><span class="detail-value" id="modal-emp-id"></span></div>
-          <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value" id="modal-emp-email"></span></div>
-          <div class="detail-row"><span class="detail-label">Position</span><span class="detail-value" id="modal-emp-position"></span></div>
-          <div class="detail-row"><span class="detail-label">Department</span><span class="detail-value" id="modal-emp-dept"></span></div>
-          <div class="detail-row"><span class="detail-label">Skill levels</span><span class="detail-value" id="modal-emp-competency"></span></div>
-          <div class="detail-row"><span class="detail-label">Experience</span><span class="detail-value" id="modal-emp-exp"></span></div>
-          <div class="detail-row"><span class="detail-label">Certifications</span><span class="detail-value" id="modal-emp-cert"></span></div>
+          </header>
+          <p id="modal-emp-role"></p>
+          <dl>
+            <dt>Employee ID</dt><dd id="modal-emp-id"></dd>
+            <dt>Email</dt><dd id="modal-emp-email"></dd>
+            <dt>Experience</dt><dd id="modal-emp-exp"></dd>
+            <dt>Certifications</dt><dd id="modal-emp-cert"></dd>
+          </dl>
         </div>
       </form>
     </dialog>
