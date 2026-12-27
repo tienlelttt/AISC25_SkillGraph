@@ -28,6 +28,11 @@ def lock_task(tx, task_id):
     return record["t"]
 
 
+def check_project_dates(project_start, project_end, start, end):
+    if (project_start and start < project_start.to_native()) or (project_end and end > project_end.to_native()):
+        raise HTTPException(422, f"Task dates must be within the project, from {project_start} to {project_end}.")
+
+
 def require_planning(task):
     if (task.get("status") or "Planning") not in ASSIGNABLE_STATUSES:
         raise HTTPException(409, "This operation requires a task in planning.")

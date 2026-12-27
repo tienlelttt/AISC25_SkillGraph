@@ -279,7 +279,7 @@ def test_displayed_availability_matches_assignment_rule(graph_clients):
         return next(row["availabilityPercent"] for row in rows if row["personId"] == person["id"])
 
     before = availability()
-    project = create_test_project(pm)
+    project = create_test_project(pm, start.isoformat(), end.isoformat())
     _, task = add_test_task(pm, project, person["skill"], start=start.isoformat(), end=end.isoformat(), hours=9)
     assert pm.post(task + "/assign_team", json={"employee_ids": [person["id"]]}).status_code == 200
     expected = 100 * Schedule(start, end, 9, 1).hours_per_person_day / 8
@@ -334,11 +334,11 @@ def test_gemini_network_failures_offer_manual_entry(failure):
     assert "manually" in caught.value.detail
 
 
-def create_test_project(pm):
+def create_test_project(pm, start="2027-01-01", end="2027-01-31", budget=0):
     response = pm.post("/api/createProject", json={
         "projectName": f"Regression {secrets.token_hex(4)}", "clientName": "Test",
         "projectDesc": "Capacity and archival tests",
-        "startDate": "2027-01-01", "endDate": "2027-01-31",
+        "startDate": start, "endDate": end, "budget": budget,
     })
     assert response.status_code == 200, response.text
     return response.json()["projectId"]
@@ -559,6 +559,54 @@ def add_test_employee(admin, skill, **changes):
     return employee
 
 
+def test_projects_belong_to_one_manager(graph_clients, admin_client):
+    pm, employee, person = graph_clients
+    admin = admin_client
+    project = create_test_project(pm)
+    _, task = add_test_task(pm, project, person["skill"])
+    email, password = f"other-{secrets.token_hex(5)}@skillgraph.test", secrets.token_urlsafe(24)
+    account = {"email": email, "password": password, "role": "Project Manager", "displayName": "Other PM"}
+    assert admin.post("/api/admin/accounts", json=account).status_code == 200
+    assert admin.post("/api/admin/accounts", json=account).status_code == 422
+
+    other = TestClient(app)
+    assert sign_in(other, email, password).status_code == 200
+    for client in (pm, employee):
+        assert client.get("/api/admin/projects").status_code == 403
+        assert client.get("/admin.html", follow_redirects=False).status_code == 303
+    assert admin.get("/admin.html").status_code == 200
+    assert admin.get("/api/projects").status_code == 403
+
+    def denied(client):
+        edit = {"taskName": "x", "startDate": "2027-01-01", "endDate": "2027-01-02"}
+        return {response.status_code for response in (
+            client.get(f"/api/project/{project}/tasks"), client.post(f"/api/project/{project}/addTask", json=edit),
+            client.delete(f"/api/project/{project}"), client.get(task), client.put(task, json=edit),
+            client.get(task + "/details_view"), client.post(task + "/recommend_teams"),
+            client.post(task + "/assign_team", json={"employee_ids": [person["id"]]}),
+            client.post(task + "/complete"), client.delete(task),
+        )}
+
+    assert denied(other) == {404}
+    assert project not in {row["projectId"] for row in other.get("/api/projects").json()}
+
+    # A project manager does not learn what the employee does in other projects.
+    assert pm.post(task + "/assign_team", json={"employee_ids": [person["id"]]}).status_code == 200
+    history = f"/api/v1/employees/{person['id']}/project-history"
+    assert pm.get(history).json() and not other.get(history).json()
+
+    def overview():
+        return next(row for row in admin.get("/api/admin/projects").json() if row["projectId"] == project)
+
+    assert overview()["managerName"] == "Test PM"
+    assert [(row["personId"], row["working"]) for row in overview()["members"]] == [(person["id"], True)]
+    moved = admin.put(f"/api/admin/projects/{project}/manager", json={"email": email})
+    assert moved.status_code == 200, moved.text
+    assert overview()["managerEmail"] == email
+    assert denied(pm) == {404}
+    assert other.delete(f"/api/project/{project}").status_code == 200
+
+
 def test_admin_imports_csv(graph_clients, admin_client):
     admin, pid = admin_client, f"QA-{secrets.token_hex(4)}"
     head = "personId,personName,gmail,costPerHour\n"
@@ -572,3 +620,18 @@ def test_admin_imports_csv(graph_clients, admin_client):
     assert send(head.encode()).status_code == 422
     assert send(good).status_code == 200
     assert pid in {row["personId"] for row in admin.get("/api/admin/employees").json()}
+
+
+def test_projects_without_a_manager_get_one(graph_clients):
+    pm, _, _ = graph_clients
+    project = create_test_project(pm)
+    email = pm.get("/api/v1/session").json()["personId"]
+    with create_driver() as driver, driver.session(database=DATABASE) as session:
+        session.run("MATCH ()-[m:MANAGES]->(:Project {projectId: $id}) DELETE m", id=project).consume()
+        assert project not in {row["projectId"] for row in pm.get("/api/projects").json()}
+        with pytest.raises(ValueError, match="active project manager"):
+            assign_unmanaged_projects(session, "missing@example.test")
+        assert assign_unmanaged_projects(session, email.upper()) >= 1
+        assert assign_unmanaged_projects(session, email) == 0
+    assert project in {row["projectId"] for row in pm.get("/api/projects").json()}
+    assert pm.delete(f"/api/project/{project}").status_code == 200

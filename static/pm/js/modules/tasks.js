@@ -39,7 +39,7 @@ export async function loadProjectDetails(projectName, projectId) {
                     <td>${formatYMDtoDMY(task.startDate)}</td>
                     <td>${formatYMDtoDMY(task.endDate)}</td>
                     <td><a href="#" class="view-details">View Detail</a></td>
-                    <td><button class="btn-edit-task" type="button" aria-label="Edit task"><i class="bi bi-pencil-fill"></i></button></td>
+                    <td>${task.status === 'Completed' ? '' : '<button class="btn-edit-task" type="button" aria-label="Edit task"><i class="bi bi-pencil-fill"></i></button>'}</td>
                     <td><button class="delete-task-btn" type="button" aria-label="Archive task"><i class="bi bi-trash3-fill"></i></button></td>
                 </tr>`;
             listEl.insertAdjacentHTML("beforeend", html);
@@ -135,6 +135,9 @@ export async function openTaskDetailsReadView(taskId, taskName) {
     try {
         const data = await API.getTaskDetails(taskId);
         const info = data.taskInfo;
+        const completed = info.status === 'Completed';
+        const running = info.status === 'In-Progress' || info.status === 'In Progress';
+        document.getElementById('task-detail-edit-footer-btn').hidden = completed;
 
         // Fill Info
         document.getElementById("task-detail-start").textContent = formatYMDtoDMY(info.startDate);
@@ -234,13 +237,13 @@ export async function openTaskDetailsReadView(taskId, taskName) {
 
         // === QUICK ACTIONS (NÚT DONE) ===
         const actionsContainer = document.querySelector('.quick-actions');
-        let actionButtonsHTML = `
+        let actionButtonsHTML = completed ? '' : `
             <button class="w-full btn btn-primary" id="task-detail-edit-btn">
                 <i class="fas fa-edit mr-2"></i> Edit Task Details
             </button>
         `;
 
-        if (info.status === 'In-Progress' || info.status === 'In Progress') {
+        if (running) {
             actionButtonsHTML += `
                 <button class="w-full btn btn-success mt-2" id="task-detail-done-btn" style="background-color: #10b981; color: white; border: none;">
                     <i class="fas fa-check-circle mr-2"></i> Done Task

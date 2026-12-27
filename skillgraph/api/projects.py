@@ -1,21 +1,23 @@
 import uuid
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from skillgraph.api.auth import Driver, require_pm
+from skillgraph.api.auth import Driver, require_owner, require_pm
 from skillgraph.config import DATABASE
 from skillgraph.schemas import AddTaskRequest, CreateProjectRequest
-from skillgraph.services.task_service import archive_task
+from skillgraph.services.task_service import archive_task, check_project_dates
 
-router = APIRouter(prefix="/api", dependencies=[Depends(require_pm)])
+router = APIRouter(prefix="/api", dependencies=[Depends(require_owner)])
+Manager = Annotated[dict, Depends(require_pm)]
 
 
 @router.get("/projects")
-def get_projects(driver: Driver):
+def get_projects(driver: Driver, account: Manager):
     with driver.session(database=DATABASE) as session:
         return session.run(
             """
-            MATCH (p:Project)
+            MATCH (:Account {email: $email})-[:MANAGES]->(p:Project)
             WHERE p.archivedAt IS NULL
             OPTIONAL MATCH (p)-[:CONTAIN_TASK]->(t:Task)
             WHERE t.archivedAt IS NULL
@@ -28,7 +30,8 @@ def get_projects(driver: Driver):
                    CASE WHEN total > 0 THEN 100.0 * done / total ELSE 0 END AS progressPercent,
                    total AS totalRequired, done AS totalSatisfied
             ORDER BY p.projectName, p.projectId
-            """
+            """,
+            email=account["email"],
         ).data()
 
 
@@ -38,12 +41,14 @@ def write_tasks(tx, project_id, tasks):
         MATCH (p:Project {projectId: $id})
         SET p.writeLock = true
         REMOVE p.writeLock
-        RETURN p.projectId AS id, p.archivedAt AS archivedAt
+        RETURN p.archivedAt AS archivedAt, p.pStartDate AS startDate, p.pEndDate AS endDate
         """,
         id=project_id,
     ).single()
     if not row or row["archivedAt"] is not None:
         raise HTTPException(404, "Project not found.")
+    for task in tasks:
+        check_project_dates(row["startDate"], row["endDate"], task["startDate"], task["endDate"])
     if tasks:
         tx.run(
             """
@@ -60,7 +65,7 @@ def write_tasks(tx, project_id, tasks):
 
 
 @router.post("/createProject")
-def create_project(project: CreateProjectRequest, driver: Driver):
+def create_project(project: CreateProjectRequest, driver: Driver, account: Manager):
     project_id = f"P-{uuid.uuid4().hex}"
     tasks = [
         {**task.model_dump(), "taskId": f"{project_id}-T{index}"}
@@ -70,13 +75,14 @@ def create_project(project: CreateProjectRequest, driver: Driver):
     def write(tx):
         tx.run(
             """
-            CREATE (:Project {
+            MATCH (a:Account {email: $email})
+            CREATE (a)-[:MANAGES {assignedAt: datetime(), assignedBy: $email}]->(:Project {
                 projectId: $id, projectName: $projectName, clientName: $clientName,
                 description: $projectDesc, domain: $domain, budget: $budget,
                 pStartDate: $startDate, pEndDate: $endDate, status: 'Planning'
             })
             """,
-            id=project_id, **project.model_dump(exclude={"tasks"}),
+            id=project_id, email=account["email"], **project.model_dump(exclude={"tasks"}),
         ).consume()
         write_tasks(tx, project_id, tasks)
 
