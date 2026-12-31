@@ -22,14 +22,27 @@
 | 7 | Người duyệt chứng chỉ (BR-40) | PM nào cũng duyệt được |
 | 8 | Dự án có sẵn chưa có người phụ trách (BR-07) | Admin gán PM. Trước đó chỉ Admin thấy |
 
-## 7.3 Hạn chế chưa có kế hoạch
+## 7.3 Chốt ngày 30/12/2026
+
+| Số | Vấn đề | Quyết định |
+| --- | --- | --- |
+| 1 | Nhập CSV với tệp nhân viên trống (BR-44) | Báo lỗi, không lưu điểm kỹ năng của tệp còn lại |
+| 2 | Người có hơn 50 thông báo chưa đọc (BR-41) | Mở danh sách là đánh dấu đã đọc tất cả, vẫn hiển thị 50 tin mới nhất |
+| 3 | Khóa học nội bộ chưa có trang riêng (BR-48) | Nút ghi rõ **Open public resource** vì liên kết mở tài liệu công khai |
+
+## 7.4 Hạn chế chưa có kế hoạch
 
 - Không sửa được thông tin dự án sau khi tạo. Khách hàng, mô tả và ngân sách được lưu nhưng không hiển thị lại.
+- Không khôi phục được dự án và task đã lưu trữ.
+- Người dùng không tự đổi mật khẩu, không có chức năng quên mật khẩu. Admin đặt lại mật khẩu.
+- Không sửa được tên, email, vai trò của tài khoản Admin và PM, không xóa được tài khoản. Email của Employee đổi theo hồ sơ.
 - Nhân viên không nhận thông báo khi được giao task và không xem lại được các yêu cầu chứng chỉ đã gửi.
+- Chưa có hệ thống học nội bộ. Cả 85 khóa ở mục **LMS courses** mở tài liệu công khai. Trong 145 khóa bên ngoài, 2 khóa mở thẳng trang khóa học, 143 khóa mở trang tìm kiếm hoặc danh mục.
+- Nút liên hệ mentor chỉ mở ứng dụng email. Hệ thống không gửi thư và không lưu lần liên hệ.
 - Chỉ lưu lần chuyển PM gần nhất, không lưu lịch sử các PM trước.
 - Admin chưa sửa được điểm kỹ năng trên web, chỉ nhập điểm ban đầu bằng tệp CSV.
 - Chi phí ước tính không tách phần của người đã rời đội, nên chỉ dùng để cảnh báo.
 - Công suất chưa tính ngày lễ và ngày nghỉ phép.
-- Khi gợi ý người hướng dẫn, hệ thống không xét người đó còn thời gian hay không.
+- Khi gợi ý mentor, hệ thống không xét người đó còn thời gian hay không.
 
 [← Mô hình dữ liệu](06_mo_hinh_du_lieu.md) · [Mục lục](README.md)

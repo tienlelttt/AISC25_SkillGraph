@@ -70,7 +70,7 @@ Ví dụ BR-25 đến BR-27: task 80 giờ, 2 người, 10 ngày làm việc, m�
 | BR-38 | Hoàn thành hoặc duyệt lại cùng một mục không cộng điểm lần hai. | Có | `services/task_service.py`, `api/certificates.py` |
 | BR-39 | Minh chứng chứng chỉ là tệp PDF, tối đa 5 MiB. | Có | `api/certificates.py` |
 | BR-40 | PM duyệt hoặc từ chối một lần. Khi duyệt, PM chọn kỹ năng và cộng 0 đến 5 điểm. Đã quyết định thì không đổi được. | Có | `api/certificates.py` |
-| BR-41 | Mỗi quyết định tạo một thông báo cho nhân viên. Thông báo đã đọc vẫn được giữ, màn hình hiển thị 50 thông báo mới nhất. | Có | `api/certificates.py` |
+| BR-41 | Mỗi quyết định tạo một thông báo cho nhân viên. Màn hình hiển thị 50 thông báo mới nhất. Mở danh sách sẽ đánh dấu đã đọc mọi thông báo, kể cả tin cũ hơn. Thông báo đã đọc vẫn được giữ. | Có | `api/certificates.py` |
 | BR-42 | Duyệt với 0 điểm chỉ ghi nhận chứng chỉ, không thêm kỹ năng mới ở mức 0. | Có | `api/certificates.py` |
 
 Ví dụ BR-35 và BR-37: task Hard yêu cầu Python ưu tiên 3 cộng 0,20 × 1,5 = 0,30. Người đang có 4,9 chỉ tăng 0,1 và dừng ở 5.
@@ -80,11 +80,11 @@ Ví dụ BR-35 và BR-37: task Hard yêu cầu Python ưu tiên 3 cộng 0,20 ×
 | Mã | Quy tắc | Trạng thái | Nguồn |
 | --- | --- | --- | --- |
 | BR-43 | Hồ sơ nhân viên bắt buộc có mã, tên, email và đơn giá mỗi giờ. Email không trùng nhau. | Có | `schemas.py`, `tools/database_admin.py` |
-| BR-44 | Nhập CSV lại sẽ cập nhật hồ sơ, giữ nguyên chứng chỉ và điểm kỹ năng đã có. Tệp có một lỗi thì không lưu dòng nào. | Có | `tools/database_admin.py` |
-| BR-45 | Nhân viên nghỉ việc được chuyển sang ngừng hoạt động, không bị xóa. Tài khoản bị khóa và không còn trong danh sách ứng viên. | Có | `api/admin.py` |
+| BR-44 | Nhập CSV lại sẽ cập nhật hồ sơ, giữ nguyên chứng chỉ và điểm kỹ năng đã có. Tệp nhân viên trống hoặc có một lỗi thì không lưu dòng nào, kể cả điểm kỹ năng. | Có | `tools/database_admin.py` |
+| BR-45 | Nhân viên nghỉ việc được chuyển sang ngừng hoạt động, không bị xóa. Tài khoản bị khóa và không còn trong danh sách ứng viên. Mở lại hoạt động không tự mở khóa tài khoản. | Có | `api/admin.py` |
 | BR-46 | Nhân viên còn task đang chạy phải được thay trong đội trước khi ngừng hoạt động. | Có | `api/admin.py` |
 | BR-47 | Lộ trình học lấy kỹ năng thiếu theo thứ tự: task đang làm, task đang đề xuất nhân viên vào đội, nhu cầu chung của các task còn mở (tối đa 3). Kỹ năng trùng giữ ở nhóm đứng trước. | Có | `services/employee_profiles.py` |
-| BR-48 | Mỗi kỹ năng thiếu có tối đa 3 người hướng dẫn đang hoạt động, đạt mức yêu cầu, và các khóa học từ [danh mục](../../data/reference/courses.json). | Có | `services/employee_profiles.py`, `services/course_catalog.py` |
+| BR-48 | Mỗi kỹ năng thiếu có tối đa 3 mentor đang hoạt động, đạt mức yêu cầu, và các khóa học từ [danh mục](../../data/reference/courses.json). | Có | `services/employee_profiles.py`, `services/course_catalog.py` |
 | BR-49 | Nhóm nhu cầu chung chỉ gợi ý kỹ năng mà nhân viên hoặc đồng nghiệp cùng vị trí đã có. | Có | `services/employee_profiles.py` |
 
 [← Tổng quan](01_tong_quan.md) · [Mục lục](README.md) · [Yêu cầu chức năng →](03_yeu_cau_chuc_nang.md)
