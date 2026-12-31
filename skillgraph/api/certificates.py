@@ -187,9 +187,10 @@ def read_notifications(personId: str, driver: Driver):
             REMOVE p.notificationLock
             WITH p
             MATCH (p)-[:HAS_NOTIF]->(n:Notification)
-            WITH n ORDER BY n.date DESC LIMIT 50
             WITH n, n.readAt IS NULL AS unread
             SET n.readAt = coalesce(n.readAt, datetime())
+            // Limit after marking, so messages too old to be listed do not stay unread.
+            WITH n, unread ORDER BY n.date DESC LIMIT 50
             RETURN n.message AS message, n.date.epochMillis AS date, unread
             ORDER BY n.date DESC
             """,

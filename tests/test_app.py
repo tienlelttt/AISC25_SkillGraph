@@ -250,13 +250,22 @@ def test_evidence_download_and_single_approval(graph_clients):
         approved = pm.post("/api/process-request", json=decision)
         assert approved.status_code == 200, approved.text
     assert rid not in {row["requestId"] for row in pm.get("/api/pending-requests").json()}
+    with create_driver() as driver, driver.session(database=DATABASE) as session:
+        session.run(
+            """
+            MATCH (p:Person {personId: $id}) UNWIND range(1, 50) AS days
+            CREATE (p)-[:HAS_NOTIF]->(:Notification {message: 'Older', date: datetime() - duration({days: days})})
+            """,
+            id=person["id"],
+        ).consume()
     endpoint = f"/api/notifications/{person['id']}"
     # Counting does not mark anything as read. Opening the list does.
     unread = [employee.get(endpoint + "/unread").json()["unread"] for _ in range(2)]
-    assert unread[0] == unread[1] >= 1
+    assert unread[0] == unread[1] >= 51
     assert employee.get("/api/notifications/someone-else/unread").status_code == 403
     first, second = (employee.post(endpoint).json() for _ in range(2))
-    assert employee.get(endpoint + "/unread").json() == {"unread": max(0, unread[0] - 50)}
+    assert employee.get(endpoint + "/unread").json() == {"unread": 0}
+    assert len(first) == 50
     assert first[0]["unread"] is True
     assert "Test certificate" in first[0]["message"]
     assert second == [{**item, "unread": False} for item in first]
