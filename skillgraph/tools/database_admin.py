@@ -156,6 +156,8 @@ def import_employees(session, people_path, skills_path=None):
 
 def import_employee_records(session, people_file, skills_file=None):
     people = employee_rows(*people_file, EmployeeRow, ("personId",))
+    if not people:
+        raise ValueError(f"{people_file[0]}: the file has no records.")
     ratings = employee_rows(*skills_file, EmployeeSkillRow, ("personId", "skill_name")) if skills_file else []
     return len(people), len(ratings), write_employees(session, people, ratings)
 

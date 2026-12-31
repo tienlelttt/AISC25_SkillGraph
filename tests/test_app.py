@@ -523,6 +523,13 @@ def test_employee_import_rejects_invalid_rows(tmp_path):
         with pytest.raises(ValueError, match=message):
             import_employees(None, write_csv(tmp_path / "people.csv", rows))
 
+    # A file without records stops the import before the skill ratings are saved.
+    empty = tmp_path / "empty.csv"
+    empty.write_text(",".join(valid), encoding="utf-8")
+    skills = write_csv(tmp_path / "skills.csv", [{"personId": "E1", "skill_name": "Python", "levelSkill": 3}])
+    with pytest.raises(ValueError, match="no records"):
+        import_employees(None, empty, skills)
+
 
 def test_employee_import_keeps_scores_and_certificates(graph_clients, tmp_path):
     pm, _, person = graph_clients

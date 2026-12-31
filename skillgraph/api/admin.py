@@ -79,8 +79,6 @@ def import_employee_files(driver: Driver, people: UploadFile, skills: UploadFile
 
     with admin_session(driver) as session:
         count, ratings, unlisted = import_employee_records(session, read(people), read(skills) if skills else None)
-    if not count:
-        raise HTTPException(422, "The employee file has no records.")
     return {"message": f"Imported {count} employees and {ratings} skill ratings.", "unlistedSkills": unlisted}
 
 
