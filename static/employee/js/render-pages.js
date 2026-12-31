@@ -132,7 +132,7 @@ function _renderMentorsList(mentors) {
  */
 function renderCourseLink(course) {
     if (!course.url) return '<span class="course-link-unavailable">Link unavailable</span>';
-    const labels = { course: 'Open course', search: 'Find course', catalog: 'Browse catalog', resource: 'Open resource' };
+    const labels = { course: 'Open course', search: 'Find course', catalog: 'Browse catalog', resource: 'Open public resource' };
     const label = labels[course.linkKind] || 'Open';
     return `<a class="btn btn-primary" href="${escapeHtml(course.url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 }
