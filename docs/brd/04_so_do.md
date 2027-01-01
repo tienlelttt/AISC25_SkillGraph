@@ -42,33 +42,117 @@ Sơ đồ tổng quát có đủ 24 use case. Mỗi nhóm có một sơ đồ ch
 
 ## 4.2 Hoạt động
 
-### UC06 Hoàn thành task
+Trong sơ đồ hoạt động, mỗi làn là một bên tham gia, hộp vuông ở làn Neo4j là nút hoặc quan hệ được đọc, ghi.
 
-![Hoạt động hoàn thành task](../hinh/brd/03_hd_uc06.png)
+**Nhóm Tài khoản:** [UC01](#uc01-đăng-nhập-đăng-xuất), [UC02](#uc02-tra-cứu-tài-khoản), [UC03](#uc03-quản-lý-tài-khoản)
 
-### UC07 Xác định kỹ năng cho task
+**Nhóm Dự án:** [UC04](#uc04-tra-cứu-dự-án), [UC05](#uc05-quản-lý-dự-án), [UC06](#uc06-chuyển-pm-phụ-trách), [UC07](#uc07-quản-lý-task), [UC08](#uc08-hoàn-thành-task)
 
-![Hoạt động xác định kỹ năng](../hinh/brd/03_hd_uc07.png)
+**Nhóm Kỹ năng và AI:** [UC09](#uc09-xác-định-kỹ-năng-cho-task), [UC10](#uc10-gợi-ý-kỹ-năng-bằng-ai)
 
-### UC08 Tìm và giao đội
+**Nhóm Phân công:** [UC11](#uc11-tìm-và-giao-đội), [UC12](#uc12-đổi-thành-viên)
 
-![Hoạt động tìm và giao đội](../hinh/brd/03_hd_uc08.png)
+**Nhóm Nhân viên:** [UC13](#uc13-tra-cứu-nhân-viên), [UC14](#uc14-quản-lý-hồ-sơ-nhân-viên), [UC15](#uc15-nhập-nhân-viên-từ-csv), [UC16](#uc16-ngừng-hoặc-mở-lại-hoạt-động), [UC17](#uc17-xem-hồ-sơ-năng-lực), [UC18](#uc18-xem-thông-báo), [UC19](#uc19-gửi-chứng-chỉ), [UC20](#uc20-duyệt-chứng-chỉ)
 
-### UC09 Đổi thành viên
+**Nhóm Lộ trình học:** [UC21](#uc21-xem-lộ-trình-học), [UC22](#uc22-xem-và-liên-hệ-mentor), [UC23](#uc23-xem-khóa-học-đề-xuất)
 
-![Hoạt động đổi thành viên](../hinh/brd/03_hd_uc09.png)
+**Nhóm Dữ liệu:** [UC24](#uc24-vận-hành-dữ-liệu)
 
-### UC10 Quản lý nhân viên
+### UC01 Đăng nhập, đăng xuất
 
-![Hoạt động quản lý nhân viên](../hinh/brd/03_hd_uc10.png)
+![Hoạt động UC01 Đăng nhập, đăng xuất](../hinh/brd/03_hd_uc01.png)
 
-### UC13 và UC14 Gửi và duyệt chứng chỉ
+### UC02 Tra cứu tài khoản
 
-![Hoạt động gửi và duyệt chứng chỉ](../hinh/brd/03_hd_uc13_uc14.png)
+![Hoạt động UC02 Tra cứu tài khoản](../hinh/brd/03_hd_uc02.png)
 
-### UC15 Xem lộ trình học
+### UC03 Quản lý tài khoản
 
-![Hoạt động xem lộ trình học](../hinh/brd/03_hd_uc15.png)
+![Hoạt động UC03 Quản lý tài khoản](../hinh/brd/03_hd_uc03.png)
+
+### UC04 Tra cứu dự án
+
+![Hoạt động UC04 Tra cứu dự án](../hinh/brd/03_hd_uc04.png)
+
+### UC05 Quản lý dự án
+
+![Hoạt động UC05 Quản lý dự án](../hinh/brd/03_hd_uc05.png)
+
+### UC06 Chuyển PM phụ trách
+
+![Hoạt động UC06 Chuyển PM phụ trách](../hinh/brd/03_hd_uc06.png)
+
+### UC07 Quản lý task
+
+![Hoạt động UC07 Quản lý task](../hinh/brd/03_hd_uc07.png)
+
+### UC08 Hoàn thành task
+
+![Hoạt động UC08 Hoàn thành task](../hinh/brd/03_hd_uc08.png)
+
+### UC09 Xác định kỹ năng cho task
+
+![Hoạt động UC09 Xác định kỹ năng cho task](../hinh/brd/03_hd_uc09.png)
+
+### UC10 Gợi ý kỹ năng bằng AI
+
+![Hoạt động UC10 Gợi ý kỹ năng bằng AI](../hinh/brd/03_hd_uc10.png)
+
+### UC11 Tìm và giao đội
+
+![Hoạt động UC11 Tìm và giao đội](../hinh/brd/03_hd_uc11.png)
+
+### UC12 Đổi thành viên
+
+![Hoạt động UC12 Đổi thành viên](../hinh/brd/03_hd_uc12.png)
+
+### UC13 Tra cứu nhân viên
+
+![Hoạt động UC13 Tra cứu nhân viên](../hinh/brd/03_hd_uc13.png)
+
+### UC14 Quản lý hồ sơ nhân viên
+
+![Hoạt động UC14 Quản lý hồ sơ nhân viên](../hinh/brd/03_hd_uc14.png)
+
+### UC15 Nhập nhân viên từ CSV
+
+![Hoạt động UC15 Nhập nhân viên từ CSV](../hinh/brd/03_hd_uc15.png)
+
+### UC16 Ngừng hoặc mở lại hoạt động
+
+![Hoạt động UC16 Ngừng hoặc mở lại hoạt động](../hinh/brd/03_hd_uc16.png)
+
+### UC17 Xem hồ sơ năng lực
+
+![Hoạt động UC17 Xem hồ sơ năng lực](../hinh/brd/03_hd_uc17.png)
+
+### UC18 Xem thông báo
+
+![Hoạt động UC18 Xem thông báo](../hinh/brd/03_hd_uc18.png)
+
+### UC19 Gửi chứng chỉ
+
+![Hoạt động UC19 Gửi chứng chỉ](../hinh/brd/03_hd_uc19.png)
+
+### UC20 Duyệt chứng chỉ
+
+![Hoạt động UC20 Duyệt chứng chỉ](../hinh/brd/03_hd_uc20.png)
+
+### UC21 Xem lộ trình học
+
+![Hoạt động UC21 Xem lộ trình học](../hinh/brd/03_hd_uc21.png)
+
+### UC22 Xem và liên hệ mentor
+
+![Hoạt động UC22 Xem và liên hệ mentor](../hinh/brd/03_hd_uc22.png)
+
+### UC23 Xem khóa học đề xuất
+
+![Hoạt động UC23 Xem khóa học đề xuất](../hinh/brd/03_hd_uc23.png)
+
+### UC24 Vận hành dữ liệu
+
+![Hoạt động UC24 Vận hành dữ liệu](../hinh/brd/03_hd_uc24.png)
 
 ## 4.3 Tuần tự
 
