@@ -6,7 +6,39 @@ Sơ đồ kiến trúc nằm ở [Tổng quan](01_tong_quan.md#15-kiến-trúc),
 
 ## 4.1 Use case
 
+Sơ đồ tổng quát có đủ 24 use case. Mỗi nhóm có một sơ đồ chi tiết, trong đó các thao tác như thêm, sửa, khóa là phần mở rộng của use case chính.
+
+### Tổng quát
+
 ![Use case tổng quát](../hinh/brd/02_uc_tong_quat.png)
+
+### Use case nhóm Tài khoản
+
+![Use case nhóm Tài khoản](../hinh/brd/02_uc_tai_khoan.png)
+
+### Use case nhóm Dự án
+
+![Use case nhóm Dự án](../hinh/brd/02_uc_du_an.png)
+
+### Use case nhóm Kỹ năng và AI
+
+![Use case nhóm Kỹ năng và AI](../hinh/brd/02_uc_ky_nang_ai.png)
+
+### Use case nhóm Phân công
+
+![Use case nhóm Phân công](../hinh/brd/02_uc_phan_cong.png)
+
+### Use case nhóm Nhân viên
+
+![Use case nhóm Nhân viên](../hinh/brd/02_uc_nhan_vien.png)
+
+### Use case nhóm Lộ trình học
+
+![Use case nhóm Lộ trình học](../hinh/brd/02_uc_lo_trinh.png)
+
+### Use case nhóm Dữ liệu
+
+![Use case nhóm Dữ liệu](../hinh/brd/02_uc_du_lieu.png)
 
 ## 4.2 Hoạt động
 
