@@ -10,7 +10,7 @@ SkillGraph lưu nhân viên, kỹ năng, dự án và task trong một đồ th�
 
 - gợi ý đội phù hợp theo kỹ năng, chi phí và công suất còn lại;
 - cập nhật điểm kỹ năng của nhân viên từ task đã hoàn thành và chứng chỉ đã duyệt;
-- chỉ ra kỹ năng còn thiếu, kèm khóa học và người hướng dẫn.
+- chỉ ra kỹ năng còn thiếu, kèm khóa học và mentor.
 
 ## 1.2 Phạm vi
 
@@ -35,26 +35,41 @@ Quyền theo vai trò:
 
 | Chức năng | Admin | PM | Employee |
 | --- | --- | --- | --- |
-| Tài khoản | Tạo, đặt lại mật khẩu, khóa | Không | Không |
-| Hồ sơ nhân viên | Thêm, sửa, nhập CSV, ngừng hoạt động | Xem | Xem hồ sơ của mình |
-| Dự án và task | Xem PM, nhân viên của mọi dự án và chuyển người phụ trách | Dự án của mình | Task của mình trong lịch sử |
+| Tài khoản | Tra cứu, tạo, đặt lại mật khẩu, khóa, mở khóa | Không | Không |
+| Hồ sơ nhân viên | Tra cứu, thêm, sửa, nhập CSV, ngừng và mở lại hoạt động | Tra cứu người đang hoạt động | Xem hồ sơ của mình |
+| Dự án và task | Tra cứu mọi dự án, chuyển người phụ trách | Dự án của mình | Task của mình trong lịch sử |
+| Kỹ năng của task, gợi ý AI | Không | Dự án của mình | Không |
 | Giao và đổi thành viên | Không | Dự án của mình | Không |
 | Chứng chỉ | Không | Duyệt yêu cầu của mọi nhân viên | Gửi của mình |
-| Lộ trình học | Không | Không | Của mình |
+| Thông báo | Không | Không | Của mình |
+| Lộ trình học, mentor, khóa học | Không | Không | Của mình |
+
+Use case theo vai trò:
+
+| Vai trò | Số use case | Use case |
+| --- | --- | --- |
+| Admin | 9 | UC01 đến UC04, UC06, UC13 đến UC16 |
+| PM | 11 | UC01, UC04, UC05, UC07 đến UC13, UC20 |
+| Employee | 7 | UC01, UC17 đến UC19, UC21 đến UC23 |
+| Người vận hành | 1 | UC24 |
+
+UC01 dùng chung cho ba vai trò, UC04 và UC13 dùng chung cho Admin và PM. Gemini API là tác nhân phụ của UC10.
 
 Ví dụ: Lan và Minh đều là PM. Lan chỉ thấy dự án của Lan. Nếu Minh mở thẳng đường dẫn một dự án của Lan, hệ thống từ chối. Khi Minh lập đội, Minh biết An đã hết giờ nhưng không thấy An đang làm dự án nào của Lan.
 
-## 1.4 Bảy module
+## 1.4 Bảy nhóm chức năng
 
-| Module | Nhánh | Use case | Mã nguồn chính |
-| --- | --- | --- | --- |
-| Tài khoản | `feature/auth` | UC01, UC02 | `skillgraph/api/auth.py`, `skillgraph/api/admin.py`, `skillgraph/application.py` |
-| Dự án | `feature/project` | UC03 đến UC06 | `skillgraph/api/projects.py`, `skillgraph/api/tasks.py`, `skillgraph/services/task_service.py` |
-| Phân công | `feature/assignment` | UC08, UC09 | `skillgraph/services/capacity.py`, `skillgraph/services/team_optimizer.py` |
-| AI | `feature/ai` | UC07 | `skillgraph/services/skill_analysis.py` |
-| Nhân viên | `feature/employee` | UC10 đến UC14 | `skillgraph/api/admin.py`, `skillgraph/api/profiles.py`, `skillgraph/api/certificates.py`, `skillgraph/services/employee_profiles.py` |
-| Lộ trình học | `feature/learning-path` | UC15 | `skillgraph/services/course_catalog.py`, `skillgraph/services/employee_profiles.py` |
-| Dữ liệu | `feature/data` | UC16 | `skillgraph/tools/database_admin.py`, `compose.yaml`, `scripts` |
+Hệ thống có 24 use case, chia thành 7 nhóm. Mỗi nhóm ứng với một module và một nhánh Git.
+
+| Nhóm | Nhánh | Use case | Tính năng | Mã nguồn chính |
+| --- | --- | --- | --- | --- |
+| Tài khoản | `feature/auth` | UC01 đến UC03 | Đăng nhập, tra cứu, tạo, đặt lại mật khẩu, khóa | `skillgraph/api/auth.py`, `skillgraph/api/admin.py`, `skillgraph/application.py` |
+| Dự án | `feature/project` | UC04 đến UC08 | Tra cứu, tạo, lưu trữ dự án, chuyển PM, quản lý và hoàn thành task | `skillgraph/api/projects.py`, `skillgraph/api/tasks.py`, `skillgraph/api/admin.py`, `skillgraph/services/task_service.py` |
+| Kỹ năng và AI | `feature/ai` | UC09, UC10 | Chọn kỹ năng cho task, gợi ý bằng Gemini | `skillgraph/api/tasks.py`, `skillgraph/services/skill_analysis.py` |
+| Phân công | `feature/assignment` | UC11, UC12 | Tìm đội, giao đội, đổi thành viên | `skillgraph/services/capacity.py`, `skillgraph/services/team_optimizer.py`, `skillgraph/services/task_service.py` |
+| Nhân viên | `feature/employee` | UC13 đến UC20 | Tra cứu, hồ sơ, nhập CSV, ngừng hoạt động, thông báo, chứng chỉ | `skillgraph/api/admin.py`, `skillgraph/api/profiles.py`, `skillgraph/api/certificates.py`, `skillgraph/services/employee_profiles.py` |
+| Lộ trình học | `feature/learning-path` | UC21 đến UC23 | Kỹ năng còn thiếu, mentor, khóa học | `skillgraph/services/employee_profiles.py`, `skillgraph/services/course_catalog.py` |
+| Dữ liệu | `feature/data` | UC24 | Khởi tạo, sao lưu, phục hồi, kiểm tra dịch vụ | `skillgraph/tools/database_admin.py`, `compose.yaml`, `scripts` |
 
 ## 1.5 Kiến trúc
 
@@ -62,7 +77,7 @@ Ví dụ: Lan và Minh đều là PM. Lan chỉ thấy dự án của Lan. Nếu
 
 - `skillgraph/api` nhận yêu cầu HTTP, kiểm tra phiên và vai trò.
 - `skillgraph/services` chứa quy tắc nghiệp vụ. Một số truy vấn đơn giản được viết ngay trong `skillgraph/api`.
-- `skillgraph/tools` là lệnh quản trị, kết nối thẳng tới Neo4j.
+- `skillgraph/tools` là lệnh quản trị, kết nối thẳng tới Neo4j. `skillgraph/api` dùng lại các hàm tạo tài khoản và ghi, nhập nhân viên ở đây.
 - Các thay đổi liên quan với nhau được ghi trong cùng một giao dịch Neo4j.
 - Giao diện là HTML trong `templates`, CSS và JavaScript trong `static`. Máy chủ phát cả giao diện lẫn API.
 
